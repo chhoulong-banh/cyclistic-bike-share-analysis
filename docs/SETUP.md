@@ -334,7 +334,7 @@ Station reach (re-run 2026-12-04): S2 226,128 (11.8%) = Station-only 147,530 + C
 ```
 
 ## 16. Level 3 chart for the final report (Act)
-Draws `docs/img/l3_targets.svg` from the two Level 3 exports. No database and no extra packages. It stops without writing if the rank order, channel values or counts no longer match the chart's design (MASTER_PLAN §8, 2026-12-04).
+Draws `docs/img/l3_targets.svg` from the two Level 3 exports and `l2_segment_sizes.csv` (both rush-hour windows). No database and no extra packages. It stops without writing if the rank order, channel values or counts no longer match the chart's design (MASTER_PLAN §8, 2026-12-04).
 
 **🪟 Windows**
 ```

@@ -3,7 +3,8 @@
 
 Phase:        Act (final report)
 Usage:        python scripts/07_chart_l3.py
-Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py)
+Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py),
+              exports/l2_segment_sizes.csv (scripts/05_export_l2.py) for both rush-hour windows
 Output:       docs/img/l3_targets.svg — replaced each run
 Side effects: none — reads two committed CSVs, never the database.
 
@@ -22,6 +23,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCORING = REPO_ROOT / "exports" / "l3_scoring.csv"
 REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
+SIZES = REPO_ROOT / "exports" / "l2_segment_sizes.csv"
 OUT = REPO_ROOT / "docs" / "img" / "l3_targets.svg"
 
 # Colour standard (MASTER_PLAN Decision Log 2026-12-04), validated with the dataviz palette validator:
@@ -29,6 +31,19 @@ OUT = REPO_ROOT / "docs" / "img" / "l3_targets.svg"
 COLOUR = {"High": "#1F5FAD", "Medium": "#6FA6E8"}   # colour standard: channel High / Medium (Decision Log 2026-12-04)
 TEXT, TEXT_2, GRID, SURFACE = "#14213D", "#4A5568", "#D6DCE6", "#FBFBF8"   # ink, soft text, rule, paper
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
+
+
+def window_totals(member_like: int) -> tuple:
+    """2025 casual unique totals on both rush-hour windows (l2_segment_sizes.csv).
+    Checks that the four segments add up exactly to the wider-window total."""
+    rows = [r for r in read(SIZES) if r["trip_year"] == "2025" and r["member_casual"] == "casual"
+            and r["segment"].startswith("Unique total")]
+    wide = [r for r in rows if r["h1_window"].startswith("decided")]
+    narrow = [r for r in rows if r["h1_window"].startswith("literal")]
+    assert len(wide) == 1 and len(narrow) == 1, "unique totals missing from l2_segment_sizes.csv"
+    assert int(wide[0]["trips"]) == member_like, "the four segments do not add up to the wider-window total"
+    base = int(wide[0]["rider_type_trips"])
+    return 100.0 * int(narrow[0]["trips"]) / base, 100.0 * member_like / base
 
 
 def read(path: Path) -> list:
@@ -73,7 +88,7 @@ def build() -> str:
     # ---- layout: mirrors docs/img/l3_targets_editable.pptx (scripts/08_chart_l3_pptx.py) ----
     W, H = 1100, 560
     left, right = 250, 690                  # plot x-range
-    top, row_h, bar_h = 168, 78, 40
+    top, row_h, bar_h = 186, 78, 40
     xmax = 25.0
     x = lambda v: left + (right - left) * v / xmax
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -84,13 +99,14 @@ def build() -> str:
         f'<text x="{xx}" y="{yy}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{escape(s)}</text>')
 
     t(40, 46, "The biggest group of member-like casual trips is not the best first target", 26, weight="700")
-    t(40, 80, f"{member_like_pct:.1f}% of 2025 casual trips look member-like ({member_like:,} trips, not riders), "
-              "split into four segments that do not overlap, sorted by rank.", 15, TEXT_2)
-    t(40, 120, "How easily Cyclistic can reach it [A]:", 14, TEXT_2)
+    lo, hi = window_totals(member_like)
+    t(40, 78, f"{lo:.1f}–{hi:.1f}% of 2025 casual trips look member-like, depending on the rush-hour window (trips, not riders).", 15, TEXT_2)
+    t(40, 100, f"On the wider window ({member_like:,} trips) they split into four segments that do not overlap, sorted by rank:", 15, TEXT_2)
+    t(40, 136, "How easily Cyclistic can reach it [A]:", 14, TEXT_2)
     lx = 300
     for name in ("High", "Medium"):
-        out.append(f'<rect x="{lx}" y="106" width="16" height="16" fill="{COLOUR[name]}"/>')
-        t(lx + 24, 120, name, 14)
+        out.append(f'<rect x="{lx}" y="122" width="16" height="16" fill="{COLOUR[name]}"/>')
+        t(lx + 24, 136, name, 14)
         lx += 110
 
     # value axis: gridlines every 5%, labels on top (as in the PowerPoint chart)
@@ -130,7 +146,7 @@ def build() -> str:
 
     t(40, H - 40, "Size = share of 2025 casual trips. Size floors: a segment needs ≥ 3% (second test ≥ 5%) to be a candidate. "
                   "Channel is an analyst assumption [A]; ties are reported, not broken by size.", 12, TEXT_2)
-    t(40, H - 20, "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, l3_station_reach.csv", 12, TEXT_2)
+    t(40, H - 20, "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, l3_station_reach.csv, l2_segment_sizes.csv", 12, TEXT_2)
     out.append("</svg>")
     return "\n".join(out)
 

@@ -3,7 +3,8 @@
 
 Phase:        Act (final report / presentation)
 Usage:        python scripts/08_chart_l3_pptx.py      (needs: pip install python-pptx)
-Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py)
+Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py),
+              exports/l2_segment_sizes.csv (scripts/05_export_l2.py) for both rush-hour windows
 Output:       docs/img/l3_targets_editable.pptx — one 16:9 slide with a NATIVE PowerPoint bar chart
               (right-click → Edit Data to change values; click a bar to recolour it; every text
               box is editable). Replaced each run.
@@ -21,12 +22,26 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCORING = REPO_ROOT / "exports" / "l3_scoring.csv"
 REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
+SIZES = REPO_ROOT / "exports" / "l2_segment_sizes.csv"
 OUT = REPO_ROOT / "docs" / "img" / "l3_targets_editable.pptx"
 
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
 COLOUR = {"High": "1F5FAD", "Medium": "6FA6E8"}               # colour standard, same as the SVG
 TEXT, TEXT_2 = "14213D", "4A5568"
 FONT = "Calibri"
+
+
+def window_totals(member_like: int) -> tuple:
+    """2025 casual unique totals on both rush-hour windows (l2_segment_sizes.csv).
+    Checks that the four segments add up exactly to the wider-window total."""
+    rows = [r for r in read(SIZES) if r["trip_year"] == "2025" and r["member_casual"] == "casual"
+            and r["segment"].startswith("Unique total")]
+    wide = [r for r in rows if r["h1_window"].startswith("decided")]
+    narrow = [r for r in rows if r["h1_window"].startswith("literal")]
+    assert len(wide) == 1 and len(narrow) == 1, "unique totals missing from l2_segment_sizes.csv"
+    assert int(wide[0]["trips"]) == member_like, "the four segments do not add up to the wider-window total"
+    base = int(wide[0]["rider_type_trips"])
+    return 100.0 * int(narrow[0]["trips"]) / base, 100.0 * member_like / base
 
 
 def read(path: Path) -> list:
@@ -102,8 +117,9 @@ def build() -> None:
         return box
 
     text(0.5, 0.4, 12.3, 0.6, "The biggest group of member-like casual trips is not the best first target", 26, bold=True, name="Title")
-    text(0.5, 1.05, 12.3, 0.4, f"{100 * member_like / casual:.1f}% of 2025 casual trips look member-like ({member_like:,} trips, not riders), "
-                               "split into four segments that do not overlap, sorted by rank.", 14, TEXT_2, name="Subtitle")
+    lo, hi = window_totals(member_like)
+    text(0.5, 1.0, 12.3, 0.5, f"{lo:.1f}–{hi:.1f}% of 2025 casual trips look member-like, depending on the rush-hour window (trips, not riders). "
+                              f"On the wider window ({member_like:,} trips) they split into four segments, sorted by rank:", 13, TEXT_2, name="Subtitle")
 
     # legend (single-series chart has no native legend for per-bar colours)
     lx = 0.5
@@ -175,7 +191,7 @@ def build() -> None:
 
     text(0.5, 6.85, 12.3, 0.45, ["Size = share of 2025 casual trips. Size floors: a segment needs ≥ 3% (second test ≥ 5%) to be a candidate. "
                                  "Channel is an analyst assumption [A]; ties are reported, not broken by size.",
-                                 "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, l3_station_reach.csv"],
+                                 "Source: Divvy trip data (Motivate International Inc. licence) · exports/l3_scoring.csv, l3_station_reach.csv, l2_segment_sizes.csv"],
          10, TEXT_2, name="Footnote")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

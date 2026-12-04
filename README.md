@@ -3,14 +3,16 @@
 **Where and when do casual riders already ride like members — so marketing knows where to focus first?**
 
 ## The Answer
-_To be filled with verified numbers on completion (see plan, Section 1)._
+About **1 in 3 casual trips in 2025** already look like member trips: weekday rush hours, or at the stations and on the routes members dominate — **26.6% to 33.5%** of casual trips, depending on how wide the rush-hour window is drawn. The recommended first target is the **22 member-heavy stations**: one campaign there reaches **11.8% of casual trips** and almost all of the two highest-ranked segments. All six results held in 2024. **Proposed test:** an offer at 11 of the 22 stations in June–August, measured by new annual memberships against the other 11.
+
+**Read the [final report](docs/final_report.md)** (top three recommendations, test design, data needed, limits) · trips, not riders.
 
 > **Plan:** [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) is the source of truth.
 > **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability check only).
 >
 > **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) (page 1 *How they ride*, page 2 *When and where*)
 >
-> Status: 🚧 Ask ✅ · Prepare ✅ (11,413,562 raw rows loaded and reconciled to source) · Process ✅ (10,983,564 clean trips; every exclusion counted) · Analyse Level 1 ✅ + dashboard page 1 ✅ — **Publish milestone 1** · Analyse Level 2 ✅ + dashboard page 2 ✅ — **Publish milestone 2** · Level 3 (Recommend) in progress — segments scored ([results §4](docs/analysis_results.md#4-level-3--which-segments-are-the-strongest-conversion-targets-2025)) and test proposed ([§5](docs/analysis_results.md#5-level-3--how-moreno-could-test-it-a)). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
+> Status: ✅ Ask · Prepare (11,413,562 raw rows reconciled) · Process (10,983,564 clean trips, every exclusion counted) · Analyse Levels 1–3 · Share (dashboard, 2 pages) · Act ([final report](docs/final_report.md)) — **Publish milestone 3**. Open: presenting it to one person (Definition of Done). The original guided-capstone work is preserved on branch `archive/v1-guided-junior`.
 
 ## Role
 **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -36,7 +38,7 @@ Work runs **locally** (VS Code + Python) against **Azure PostgreSQL**. Results a
 ## Repository map
 The single list of what is in this repo. Every new file is added here in the same change.
 
-**Read in this order:** README → `docs/project_charter.md` → `docs/data_notes.md` → `docs/analysis_results.md` → [`docs/final_report.md`](docs/final_report.md).
+**Read in this order:** README → [`docs/final_report.md`](docs/final_report.md) (the answer) → `docs/analysis_results.md` (every number and its query) → `docs/project_charter.md` → `docs/data_notes.md`.
 **Run in this order:** follow [`docs/SETUP.md`](docs/SETUP.md) — scripts are numbered `00` → `01` → `02`.
 
 | Path | What it is | Phase |
@@ -69,7 +71,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `scripts/04_export_l1.py` | Exports the Level 1 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | `scripts/05_export_l2.py` | Exports the Level 2 summary tables to `exports/` (read-only; checks the files add up to all clean trips) | Analyse → Share |
 | `scripts/06_score_l3.py` | Level 3: exports the piece and tourist tables and scores each piece with criterion v2 → `exports/l3_*.csv` (read-only; writes nothing if a check fails) | Analyse → Recommend |
-| `scripts/07_chart_l3.py` | Draws the Level 3 chart for the final report from `l3_scoring.csv` + `l3_station_reach.csv` → `docs/img/l3_targets.svg` (no database; stops if the data no longer matches the chart's design) | Act |
+| `scripts/07_chart_l3.py` | Draws the Level 3 chart for the final report from `l3_scoring.csv`, `l3_station_reach.csv` and `l2_segment_sizes.csv` → `docs/img/l3_targets.svg` (no database; stops if the data no longer matches the chart's design) | Act |
 | `scripts/08_chart_l3_pptx.py` | Same chart as an **editable** PowerPoint slide (native chart: right-click → Edit Data) → `docs/img/l3_targets_editable.pptx` (no database; same checks) | Act |
 | **Code — SQL** (`sql/`, run in number order) | | |
 | `sql/00_schemas.sql` | Schemas: `raw` (as received), `ref` (decisions), `clean` (results, incl. Analyse summary tables `l1_*`) | Prepare |

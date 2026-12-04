@@ -104,6 +104,9 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-05 | **Deck rebuilt for the executive audience** (Moreno presenting to the executive team): ordered by how they decide — opportunity → when → where → why not the biggest group → three moves → the decision → needs and risks; technical slides (method, scoring chart, H1–H3 table) moved to an appendix. Slides use rounded plain numbers (1 in 3, 6 in 10, about half, 1 in 8, 1 in 5) with exact figures in speaker notes and the appendix; no codes ([A], segment names, H1–H3, floors) in the main slides. Report unchanged | The previous deck followed the analysis order (Level 1 → 2 → 3) and analyst labels; executives need the decision and its reason, not the scoring method |
+| 2026-12-05 | **Full audit before hand-over, all findings fixed in one pass:** headlines state **26.6–33.5%** (both rush-hour windows, per analysis_results §2.2) in the report, README, deck and both charts (scripts now read `l2_segment_sizes.csv` and check the four segments add up to the wider-window total); report §5 = **top three recommendations** (where, when, next) + **decision requested**; report §1 uses the 2025 trip count (5,399,823 = 1,915,756 casual + 3,484,067 member); appendix adds the AI reflection required by §7.2; deck restructured (plain test slide + appendix table, segment definitions, top-three and decision slides); README Answer filled, report first in reading order; `prompts/06_act.md` written; ai_log rows 30–34 | The case study requires top three recommendations; executives need a decision to approve; the project's own rules (range in headlines, AI reflection, every AI error logged) were not yet met |
+| 2026-12-04 | **Deck theme (presentation chrome only, never data):** teal `#4095A5` accent (number badges, card tint `#E7F2F4`), deep teal `#1F4F58` behind text (dark slides, table headers, eyebrows), lime `#F2FC67` for the statement slide background and highlights on deep teal. Data colours unchanged (colour standard row). Layouts varied: statement slide, split slide, numbered steps | User's choice of theme colours. Contrast checked: teal behind white body text is 3.3:1 (too faint), so text sits on the darker `#1F4F58` (8.7:1); lime is never used as text on white (1.07:1) |
 | 2026-12-04 | **Colour standard — one meaning per colour, in every output** (dashboard, report charts, editable chart, Word report, deck): Casual `#257DE0` · Member `#F47230` · Channel High `#1F5FAD` · Channel Medium `#6FA6E8` · Pass `#1B6E3A` / Fail `#B3261E` (always with the word) · Ink `#14213D` · Soft text `#4A5568` · Paper `#FBFBF8` · Tint `#EEF3FB` · Rule `#D6DCE6`. Level 3 chart labels in plain words ("Ranked 1st", "Too small to target") derived from the ranks. Fonts unchanged: Calibri in Office files, Space Grotesk + Inter in the deck. Dashboard steps: tableau_build_guide Part O | Blue meant *casual* on the dashboard but *High channel* in the report chart — a reader moving between them would misread one. Pairs checked with the dataviz palette validator (casual/member CVD ΔE 26.6; High/Medium 22.6); orange and light blue are below 3:1 on white, so every mark carries a written label. Analyst labels ("rank 1 (tie) at 3% floor") were not readable by executives in 5 seconds |
 | 2026-12-04 | **No notebook — Colab viewer dropped.** §2 cap, §3 tools, §3.1 environment updated; README and charter synced; O3 (Colab → Azure) closed as not needed | Its job — let a reviewer see results without a database — is already done by the live dashboard, the standalone final report, the committed exports and the scripts that rebuild every chart. A plan item that won't be built makes the plan look unfinished |
 | 2026-12-04 | **Final report cap = body only:** the 1,500-word limit applies to the report body (1,482 words); the appendix (22-station list, sources for reviewers; 186 words) is reference material and not counted | An appendix is looked up, not read through; keeping the station list and sources out of the body keeps the report standalone without cutting findings |
@@ -171,14 +174,14 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
 
 ## 9. Definition of Done (whole project)
-- [ ] The Answer (Section 1) is filled with verified numbers
-- [ ] 2-minute test: a stranger can restate question, answer, recommendation from the README
-- [ ] 20-minute test: any dashboard number traces to a SQL file
-- [ ] README answers the business question in the first 5 lines
+- [x] The Answer (Section 1) is filled with verified numbers (README + final report, 2026-12-05; states both rush-hour windows)
+- [ ] 2-minute test: a stranger can restate question, answer, recommendation from the README — *do with the presentation*
+- [ ] 20-minute test: any dashboard number traces to a SQL file — *pick 3 dashboard numbers, trace each via analysis_results to its SQL*
+- [x] README answers the business question in the first 5 lines
 - [x] Dashboard live on Tableau Public
 - [x] Raw→clean reconciliation published ([data_notes §9](data_notes.md): raw = removed + kept, total and per rider type)
-- [ ] All three levels published
-- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (29 rows, 14 caught)
+- [x] All three levels published (analysis_results §1–§5, final report, dashboard; milestone 3 on push)
+- [x] AI log has ≥ 10 entries, ≥ 3 caught errors (34 rows, 19 caught)
 - [x] 2024 stability check published (analysis_results §3 + the dashboard Scorecard)
 - [ ] I've presented it out loud in ≤ 5 minutes to one real person and taken feedback
 
