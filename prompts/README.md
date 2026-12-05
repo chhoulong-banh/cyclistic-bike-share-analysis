@@ -16,3 +16,4 @@ Format per prompt:
 | Analyse | `04_analyse.md` |
 | Share | `05_share.md` |
 | Act | `06_act.md` |
+| v3 analyst team (Phase 0–1) | `07_v3_analyst_team.md` |
