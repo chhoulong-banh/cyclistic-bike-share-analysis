@@ -55,6 +55,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **Report** | | |
 | [`docs/final_report.md`](docs/final_report.md) | Final report for Moreno (standalone, ≤ 1,500-word body): answer, findings, recommendation, test, data needs, limits | Act |
 | `docs/final_report.docx` | Word copy built from `final_report.md` (same text and chart) — for sharing outside GitHub | Act |
+| `docs/final_deck.pptx` | Presentation for Moreno and the executive team (8 slides + 3 appendix): opportunity, when, where, three moves, the decision requested | Act |
 | [`docs/img/l3_targets.svg`](docs/img/l3_targets.svg) | Level 3 chart used in the report (built by `scripts/07_chart_l3.py`) | Act |
 | `docs/img/l3_targets_editable.pptx` | Same chart as an editable PowerPoint slide (built by `scripts/08_chart_l3_pptx.py`) | Act |
 | [`docs/tableau_build_guide.md`](docs/tableau_build_guide.md) | Click-by-click guide to rebuild both dashboard pages in Tableau Public (fixed names, text standard), with a check value per sheet | Share |
