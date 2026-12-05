@@ -48,6 +48,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **Plan** | | |
 | [`docs/project_charter.md`](docs/project_charter.md) | Business task, stakeholders, hypotheses + thresholds, scope, approval | Ask |
 | [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) | How the project runs: tools, levels, milestones, AI workflow, **Decision Log** | All |
+| [`docs/V3_CHALLENGE.md`](docs/V3_CHALLENGE.md) | v3 (this branch): Claude as the analyst team, the owner as Moreno — roles, rules, approval gates, AI-record honesty rule | All |
 | **Data** | | |
 | [`docs/data_notes.md`](docs/data_notes.md) | Source, licence, ROCCC, definitions, limitations, R1–R10 summary | Prepare |
 | [`docs/raw_checks_results.md`](docs/raw_checks_results.md) | Full R1–R10 output (counts only) — evidence behind `data_notes.md` | Prepare |
