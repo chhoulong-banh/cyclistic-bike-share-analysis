@@ -1,20 +1,20 @@
 # v3 Phase 1 — Audit of v2
 
-> Attribution correction (2026-12-06): Claude drafted the analyst work. Codex drafted the Lily Moreno/executive roleplay responses in the review conversation; the owner supplied direction and relayed analyst updates. Earlier references to owner-authored challenges must be read with this correction. Simulated approval messages are not independent evidence of owner review or business authorisation. The owner explicitly authorised committing this checkpoint; Phase 2 remains pending. See [review handoff](v3_review_handoff.md).
+> Attribution correction (2026-12-06): Claude drafted the analyst work. Codex drafted the Lily Moreno/executive roleplay responses in the review conversation; the owner supplied direction and relayed analyst updates. Earlier references to owner-authored challenges must be read with this correction. Simulated approval messages are not independent evidence of owner review or business authorisation. The owner explicitly authorised committing this checkpoint; Phase 2 remains pending. See [review handoff](../project/working_rules.md).
 
 Status: **Closed 2026-12-06 by the owner (as Lily Moreno), with the limitations in §5.** Keep / rework / drop direction approved 2026-12-06.
 Hats: Junior + QA + Senior (Claude) · Method: existing files and outputs only; nothing reloaded, recleaned or re-run.
 Verification wording: **"traced to saved output"** = matched to a saved query/export and run date, not independently recomputed. Agreement between two documents is **consistency evidence**, not an independent check.
 
 ## 1. Six-step working structure (accepted 2026-12-06)
-v3 phases are approval gates; the six steps remain the analysis process. Phase 0 → Ask · Phase 1 → audits Prepare, Process, Analyze, Share · Phase 2 → Analyze (only if a gap justifies it) · Phase 3 → Analyze → Act · Phase 4 → Share · Phase 5 → Share / Act verification.
+v3 phases are approval gates; the six steps remain the analysis process. Phase 0 → Ask · Phase 1 → audits Prepare, Process, Analyse, Share · Phase 2 → Analyse (only if a gap justifies it) · Phase 3 → Analyse → Act · Phase 4 → Share · Phase 5 → Share / Act verification.
 
 | Step | Purpose | v2 evidence reused | v3 reviewed / changed | Unresolved → gate | Status |
 |---|---|---|---|---|---|
-| **Ask** | Business task, stakeholders, success criteria, scope, limits | `project_charter.md` — H1–H3 thresholds approved 2026-11-30; the H1 window used was set 2026-12-02 **after** the hour profile was seen (literal window reported beside it) | [Decision brief](v3_decision_brief.md) (2026-12-05) + [Ask addendum](v3_ask_addendum.md) (2026-12-06): task, analysis success criteria, hypothesis history | None open | v2-done · **v3 complete (approved)** |
+| **Ask** | Business task, stakeholders, success criteria, scope, limits | `project_charter.md` — H1–H3 thresholds approved 2026-11-30; the H1 window used was set 2026-12-02 **after** the hour profile was seen (literal window reported beside it) | [Decision brief](../1_ask/decision_brief.md) (2026-12-05) + [Ask addendum](../1_ask/decision_brief.md) (2026-12-06): task, analysis success criteria, hypothesis history | None open | v2-done · **v3 complete (approved)** |
 | **Prepare** | Provenance, licence, ROCCC, suitability | `data_notes.md` §1–8, raw checks R1–R10, load reconciliation (11,413,562 rows) | Traced; publisher pages checked read-only (§4) | Three source-documentation gaps (§4) — recorded as **limitations**; implications stated in §5 | v2-done · v3-audited · gaps open as limitations |
 | **Process** | Cleaning decisions and QA | `data_notes.md` §9–11: C1–C8 counted, exact reconciliation overall and per rider type, post-clean checks, station decisions as reference data | Traced, nothing re-run. Kept, including the stated bias (cleaning removed 5.7% of casual vs 2.7% of member trips) | Cleaning applies its specified exclusions; it does not resolve the publisher's own processing history (§4 G3) | v2-done · v3-audited · **Keep** |
-| **Analyze** | Describe differences; evidence for the v3 decision | Level 1 (`sql/04`), Level 2 + 2024 check (`sql/05`, `exports/l2_scorecard.csv`), Level 3 sizes and reach (`sql/06`, exports) | Labels corrected (§2); Level 3 ranking dropped; one figure withdrawn (§3) | v3 analysis against the brief → **Phase 2** (questions first), **Phase 3** | v2-done · **Rework** (labels) · v3 analysis **not done** |
+| **Analyse** | Describe differences; evidence for the v3 decision | Level 1 (`sql/04`), Level 2 + 2024 check (`sql/05`, `exports/l2_scorecard.csv`), Level 3 sizes and reach (`sql/06`, exports) | Labels corrected (§2); Level 3 ranking dropped; one figure withdrawn (§3) | v3 analysis against the brief → **Phase 2** (questions first), **Phase 3** | v2-done · **Rework** (labels) · v3 analysis **not done** |
 | **Share** | One message per audience | Dashboard (2 pages), report (.md/.docx), deck, README | Dashboard inspected read-only (§3): **inspected values matched saved outputs; underlying filters and calculations were not verified**. Report, deck, README contain claims beyond evidence (§2) | Rebuild → **Phase 4**; verify → **Phase 5** | v2-done · v3-audited · **Rework** |
 | **Act** | Decision support for a simulated decision | v2 §5 test plan — dropped as a recommendation; its data-needs list reused as input | — | Simulated decision (a)/(b)/(c) + proposed evaluation approach → **Phase 3**; defend → **Phase 5**. Real implementation and measured outcomes are **outside this project** | **Not done** |
 
@@ -40,7 +40,7 @@ v3 phases are approval gates; the six steps remain the analysis process. Phase 0
 | v2 §5 test plan | Drop as recommendation | Made Moreno's choices (timing, 11/22 split, offer, channel); data-needs list reused |
 | Report, README, deck | Rework (Phase 4) | Claim locations below |
 | `ai_log.md` | Rework | "Time saved/lost" blank in rows 1–34 → left as is, not reconstructed; v3 rows use "not recorded" |
-| Charter hypotheses | Keep as history | See [Ask addendum](v3_ask_addendum.md) §3 |
+| Charter hypotheses | Keep as history | See [Ask addendum](../1_ask/decision_brief.md) §3 |
 
 **Claim locations (exact):**
 | Claim | Where |

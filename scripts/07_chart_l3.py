@@ -5,10 +5,10 @@ Phase:        Act (final report)
 Usage:        python scripts/07_chart_l3.py
 Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py),
               exports/l2_segment_sizes.csv (scripts/05_export_l2.py) for both rush-hour windows
-Output:       docs/img/l3_targets.svg — replaced each run
+Output:       docs/archive/v2_l3_targets.svg — replaced each run
 Side effects: none — reads two committed CSVs, never the database.
 
-Design (MASTER_PLAN Decision Log 2026-12-04): bars sorted by RANK, not size; coloured by
+Design (master_plan Decision Log 2026-12-04): bars sorted by RANK, not size; coloured by
 channel [A] (High / Medium) with the channel also written as text (never colour alone);
 callout cards for the 22-station campaign, Time-only and Route-only;
 subtitle says the bars are member-like casual TRIPS, not riders. Layout and wording mirror the editable
@@ -24,9 +24,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCORING = REPO_ROOT / "exports" / "l3_scoring.csv"
 REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
 SIZES = REPO_ROOT / "exports" / "l2_segment_sizes.csv"
-OUT = REPO_ROOT / "docs" / "img" / "l3_targets.svg"
+OUT = REPO_ROOT / "docs" / "archive" / "v2_l3_targets.svg"   # historical v2 chart (moved 2026-12-06)
 
-# Colour standard (MASTER_PLAN Decision Log 2026-12-04), validated with the dataviz palette validator:
+# Colour standard (master_plan Decision Log 2026-12-04), validated with the dataviz palette validator:
 # High/Medium CVD ΔE 22.6; Medium is below 3:1 contrast → every bar carries a visible value label.
 COLOUR = {"High": "#1F5FAD", "Medium": "#6FA6E8"}   # colour standard: channel High / Medium (Decision Log 2026-12-04)
 TEXT, TEXT_2, GRID, SURFACE = "#14213D", "#4A5568", "#D6DCE6", "#FBFBF8"   # ink, soft text, rule, paper
@@ -85,7 +85,7 @@ def build() -> str:
         assert rows[p]["r_channel"] in COLOUR, f"{p}: channel {rows[p]['r_channel']!r} has no colour"
     member_like_pct = 100.0 * member_like / casual
 
-    # ---- layout: mirrors docs/img/l3_targets_editable.pptx (scripts/08_chart_l3_pptx.py) ----
+    # ---- layout: mirrors docs/archive/v2_l3_targets_editable.pptx (scripts/08_chart_l3_pptx.py) ----
     W, H = 1100, 560
     left, right = 250, 690                  # plot x-range
     top, row_h, bar_h = 186, 78, 40

@@ -4,7 +4,7 @@
 
 ## 1. Export for a tool that cannot connect to the database
 **Phase / task:** Share — feed a dashboard tool that only reads files.
-**Used for:** [`scripts/04_export_l1.py`](../scripts/04_export_l1.py), [`exports/`](../exports/) · [ai_log](../ai_log.md) row 17
+**Used for:** [`scripts/04_export_l1.py`](../scripts/04_export_l1.py), [`exports/`](../exports) · [ai_log](../ai_log.md) row 17
 
 **Prompt template**
 ```
@@ -19,7 +19,7 @@ Then show that <verdict values> can be recomputed exactly from the exported file
 
 ## 2. Build guide for a first-time user of a tool
 **Phase / task:** Share — get a chart built correctly by someone new to the tool.
-**Used for:** [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) rows 18, 24
+**Used for:** [`docs/5_share/dashboard_build_reference.md`](../docs/5_share/dashboard_build_reference.md) · [ai_log](../ai_log.md) rows 18, 24
 
 **Prompt template**
 ```
@@ -34,7 +34,7 @@ Show the text here before writing it into any file.
 
 ## 3. Review a published dashboard as the stakeholder
 **Phase / task:** Share — find what stops a stranger from reading the dashboard.
-**Used for:** Part G fixes in [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) row 19
+**Used for:** Part G fixes in [`docs/5_share/dashboard_build_reference.md`](../docs/5_share/dashboard_build_reference.md) · [ai_log](../ai_log.md) row 19
 
 **Prompt template**
 ```
@@ -60,7 +60,7 @@ file only after I approve; commit only when I say "commit". Treat "save", "recor
 
 ## 5. Write dashboard text for the real reader
 **Phase / task:** Share — make every page readable in seconds by the people who will actually look at it.
-**Used for:** text standard in [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) (top) and Part G · [ai_log](../ai_log.md) row 25
+**Used for:** text standard in [`docs/5_share/dashboard_build_reference.md`](../docs/5_share/dashboard_build_reference.md) (top) and Part G · [ai_log](../ai_log.md) row 25
 
 **Prompt template**
 ```
@@ -75,7 +75,7 @@ standard to every page, and list what each existing page must change.
 
 ## 6. Publish a multi-page workbook without duplicates
 **Phase / task:** Share — publish several dashboard pages behind one stable link.
-**Used for:** Part N in [`docs/tableau_build_guide.md`](../docs/tableau_build_guide.md) · [ai_log](../ai_log.md) row 26
+**Used for:** Part N in [`docs/5_share/dashboard_build_reference.md`](../docs/5_share/dashboard_build_reference.md) · [ai_log](../ai_log.md) row 26
 
 **Prompt template**
 ```

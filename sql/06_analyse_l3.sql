@@ -16,9 +16,9 @@
                                            has_a_station: trip counts
  Expected:     every check passes; then result tables L3-1 … L3-3
  Time:         roughly 3–6 min on Azure B1ms (reads clean.trips once)
- Result recorded in: docs/analysis_results.md §4, on 2026-12-04 (run 2026-12-03)
+ Result recorded in: docs/4_analyse/analysis_results.md §4, on 2026-12-04 (run 2026-12-03)
 
- Definitions — fixed in docs/MASTER_PLAN.md Decision Log on 2026-12-03, BEFORE this file was run
+ Definitions — fixed in docs/project/master_plan.md Decision Log on 2026-12-03, BEFORE this file was run
  - S1, S2, S3      = exactly as sql/05_analyse_l2.sql (same expressions, same l2_ tables).
  - Pieces (each trip in exactly one, checked in this order):
      Core          = S1 AND (S2 OR S3)          (= S4)

@@ -80,7 +80,7 @@ def warn_missing_settings() -> None:
     if missing:
         print(f"Note: {local.relative_to(REPO_ROOT).as_posix()} is missing settings listed in "
               f".env.example: {', '.join(missing)}\n"
-              "      Copy them from .env.example (see docs/SETUP.md step 3).")
+              "      Copy them from .env.example (see docs/project/setup.md step 3).")
 
 
 def load_env() -> None:

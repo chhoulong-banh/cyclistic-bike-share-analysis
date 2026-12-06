@@ -20,7 +20,7 @@
    CHICAGO LOCAL time, stored as TIMESTAMP WITHOUT TIME ZONE so no session setting can shift them.
  - built_at is audit time (timestamptz), shown in the viewer's zone (DB_TIMEZONE).
 
- Rules (approved 2026-11-30, see MASTER_PLAN Decision Log)
+ Rules (approved 2026-11-30, see master_plan Decision Log)
    C1  exclude e-scooters                                   (scope)
    C2  keep one copy of duplicate ride_id (earliest file)   (R3: May/Jun 2024 overlap)
    C3  keep 1 min <= ride_length <= 24 h                    (R4, R6, R7)

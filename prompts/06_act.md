@@ -4,7 +4,7 @@
 
 ## 1. Audit the deliverables against the brief
 **Phase / task:** Act — before calling the work finished.
-**Used for:** final fixes to [`docs/final_report.md`](../docs/final_report.md) and the deck · [ai_log](../ai_log.md) rows 33, 34
+**Used for:** final fixes to [`docs/5_share/final_report.md`](../docs/5_share/final_report.md) and the deck · [ai_log](../ai_log.md) rows 33, 34
 
 **Prompt template**
 ```

@@ -27,4 +27,4 @@ Shows how directing and verifying AI changed the method, not just the result.
 | Designed R1–R10 and the load stress test | `.env` parser cut passwords at `#` (caught by asking how to quote values) |
 | Spotted the licence limit on republishing raw data | Loader assumed tables existed; setup had no "empty database" path (caught by a from-scratch review) |
 
-Details: [`ai_log.md`](../ai_log.md) rows 6–10 · decisions: [`MASTER_PLAN.md` Decision Log](MASTER_PLAN.md#8-decision-log).
+Details: [`ai_log.md`](../../ai_log.md) rows 6–10 · decisions: [`MASTER_PLAN.md` Decision Log](../project/master_plan.md#8-decision-log).

@@ -16,7 +16,7 @@ licence and the project's private-handling policy.
 
 Design
 - Counts are exported, not percentages: Tableau computes the shares, so filters work,
-  and the dashboard can be checked against docs/analysis_results.md §1.
+  and the dashboard can be checked against docs/4_analyse/analysis_results.md §1.
 - Medians come from clean.l1_ride_length: they cannot be rebuilt from counts.
 - A few readable columns are added (month, season, day_name, is_weekend) using the
   data_notes §5 definitions, so the dashboard needs no business logic of its own.
@@ -41,7 +41,7 @@ EXPORT_DIR = REPO_ROOT / "exports"
 
 REQUIRED = ["clean.l1_trip_counts", "clean.l1_ride_length", "clean.rule_log"]
 
-# Definitions as in docs/data_notes.md §5 (seasons, weekend = Sat + Sun, 1 = Sunday).
+# Definitions as in docs/2_prepare/data_notes.md §5 (seasons, weekend = Sat + Sun, 1 = Sunday).
 TRIP_COUNTS_SQL = """
 SELECT
     trip_year,

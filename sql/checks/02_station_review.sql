@@ -18,7 +18,7 @@
                sql/02_ref_station_map.sql (e.g. "Public Rack - Mobile Ave" matched "mobile"
                only because of the street name, and is kept).
                scripts/03_clean.py runs the same search and lists only names with no decision yet.
- Result recorded in: docs/data_notes.md §5b and ref.station_map evidence, on 2026-11-30
+ Result recorded in: docs/2_prepare/data_notes.md §5b and ref.station_map evidence, on 2026-11-30
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.

@@ -11,7 +11,7 @@ Commands run in the VS Code terminal from the **repo root**.
 | Activate virtual env | `.venv\Scripts\activate` | `source .venv/bin/activate` |
 | Copy a file | `copy a b` | `cp a b` |
 | Add `private/` to git exclude | `Add-Content .git\info\exclude "private/"` | `echo private/ >> .git/info/exclude` |
-| Path separator | `docs\raw_checks_results.md` | `docs/raw_checks_results.md` |
+| Path separator | `docs\raw_checks_results.md` | `docs/2_prepare/raw_checks_results.md` |
 | Example data folder | `"D:\Data\divvy"` | `"$HOME/Data/divvy"` |
 
 Everything else (git, pip, the scripts) is the same. Where a step differs, it shows **🪟 Windows** and **🍎 macOS / Linux** blocks — use only the one for your OS. Steps with one block are the same on both.
@@ -126,9 +126,9 @@ python scripts\01_raw_checks.py check "<data_dir>" "<work_dir>\raw.duckdb" docs\
 **🍎 macOS / Linux**
 ```
 python3 scripts/01_raw_checks.py load  "<data_dir>" "<work_dir>/raw.duckdb"
-python3 scripts/01_raw_checks.py check "<data_dir>" "<work_dir>/raw.duckdb" docs/raw_checks_results.md
+python3 scripts/01_raw_checks.py check "<data_dir>" "<work_dir>/raw.duckdb" docs/2_prepare/raw_checks_results.md
 ```
-Compare your results with `docs/raw_checks_results.md` (total 11,413,562 rows).
+Compare your results with `docs/2_prepare/raw_checks_results.md` (total 11,413,562 rows).
 
 ## 7. Load raw data to the database (Prepare)
 **7a.** Tables must exist first: step 4c (`scripts/00_setup_db.py`). The loader checks this and stops with a message if they are missing.
@@ -193,7 +193,7 @@ Reconciliation ✅  raw 11,413,562 = removed + kept
 Coordinates present but not numeric (set to NULL): 0
 Stations to review: none
 ```
-Your numbers should match exactly if you use the same 24 source files (see `docs/data_notes.md` §9).
+Your numbers should match exactly if you use the same 24 source files (see `docs/2_prepare/data_notes.md` §9).
 - Re-running is safe: the clean tables are rebuilt; `raw.trips` is never changed.
 - If the build fails, nothing changes (previous clean tables stay as they were).
 - Use `clean.trips` for analysis. Excluded rows stay in `clean.trips_all` with their reason.
@@ -233,7 +233,7 @@ python scripts\run_sql.py sql\04_analyse_l1.sql --allow-write
 ```
 python3 scripts/run_sql.py sql/04_analyse_l1.sql --allow-write
 ```
-Expected output: no `STOPPED:` line, then 7 result tables (M1 trips · M2 ride length · M3 day of week · M4 month · M5 start hour · M6 bike type + stations · H3 verdict). Your numbers should match `docs/analysis_results.md` §1 exactly if you use the same 24 source files.
+Expected output: no `STOPPED:` line, then 7 result tables (M1 trips · M2 ride length · M3 day of week · M4 month · M5 start hour · M6 bike type + stations · H3 verdict). Your numbers should match `docs/4_analyse/analysis_results.md` §1 exactly if you use the same 24 source files.
 - `STOPPED: Check 3a…3d failed` means the summary does not match `clean.trips` — do not use the numbers; the message says which check and by how much.
 - Re-running is safe: only the two `l1_` tables are rebuilt; `clean.trips` is never changed.
 
@@ -254,8 +254,8 @@ exports/l1_trip_counts.csv: 40,394 rows, 10,983,564 trips (= clean.trips ✅)
 exports/l1_ride_length.csv: 28 rows, 'all' slices = 10,983,564 trips ✅
 ```
 - In Tableau Public: **Connect → Text file** → `exports/l1_trip_counts.csv`; add `l1_ride_length.csv` as a second data source for medians.
-- First time in Tableau? Click-by-click steps with a check value per sheet: [`docs/tableau_build_guide.md`](tableau_build_guide.md).
-- Shares must be computed from `trip_count` (e.g. `SUM([trip_count])` as % of total per rider type), never typed in. Check: 2025 casual weekend share = 37.2% (`docs/analysis_results.md` §1.1).
+- First time in Tableau? Click-by-click steps with a check value per sheet: [`docs/5_share/dashboard_build_reference.md`](../5_share/dashboard_build_reference.md).
+- Shares must be computed from `trip_count` (e.g. `SUM([trip_count])` as % of total per rider type), never typed in. Check: 2025 casual weekend share = 37.2% (`docs/4_analyse/analysis_results.md` §1.1).
 - Re-run after any re-run of step 10. Unchanged data gives identical files.
 
 ## 12. Level 2 analysis (Analyse)
@@ -269,7 +269,7 @@ python scripts\run_sql.py sql\05_analyse_l2.sql --allow-write
 ```
 python3 scripts/run_sql.py sql/05_analyse_l2.sql --allow-write
 ```
-Expected output: no `STOPPED:` line, then 8 result tables, L2-1 … L2-8. Your numbers should match `docs/analysis_results.md` §2–§3 exactly if you use the same 24 source files.
+Expected output: no `STOPPED:` line, then 8 result tables, L2-1 … L2-8. Your numbers should match `docs/4_analyse/analysis_results.md` §2–§3 exactly if you use the same 24 source files.
 - `STOPPED: Check 4… failed` means a summary does not match the data — do not use the numbers; the message says which check and by how much.
 - Re-running is safe: only the three `l2_` tables are rebuilt; `clean.trips` is never changed. Re-run only if `clean.trips` is rebuilt or a Level 2 definition changes (Decision Log).
 
@@ -293,7 +293,7 @@ exports/l2_segment_sizes.csv: 32 rows (8 segments per year × rider type) ✅
 exports/l2_scorecard.csv: 12 rows (6 verdicts per year) ✅
 ```
 - Re-run after any re-run of step 12. Unchanged data gives identical files.
-- In Tableau Public: **Data → New Data Source → Text file** → `l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv` ([guide](tableau_build_guide.md) Part I). `l2_segment_counts.csv` and `l2_member_corridors.csv` are for checks and Level 3; they aren't charted.
+- In Tableau Public: **Data → New Data Source → Text file** → `l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv` ([guide](../5_share/dashboard_build_reference.md) Part I). `l2_segment_counts.csv` and `l2_member_corridors.csv` are for checks and Level 3; they aren't charted.
 
 ## 14. Level 3 pieces and tourist share (Analyse)
 Splits every clean trip into exactly one piece (Core, Station-only, Route-only, Time-only, None), flags trips touching that year's top-10 casual stations, and checks the pieces against the Level 2 table (3a–3d). One transaction: if a check fails, nothing is kept. Roughly 3–6 min on Azure B1ms.
@@ -314,7 +314,7 @@ Expected output: no `STOPPED:` line, then 3 result tables, L3-1 … L3-3. In L3-
 ```
 
 ## 15. Level 3 scoring (Recommend)
-Exports the Level 3 tables and applies criterion v2 (MASTER_PLAN §8). Read-only in the database; if any check fails, no file is written.
+Exports the Level 3 tables and applies criterion v2 (master_plan §8). Read-only in the database; if any check fails, no file is written.
 
 **🪟 Windows**
 ```
@@ -334,7 +334,7 @@ Station reach (re-run 2026-12-04): S2 226,128 (11.8%) = Station-only 147,530 + C
 ```
 
 ## 16. Level 3 chart for the final report (Act)
-Draws `docs/img/l3_targets.svg` from the two Level 3 exports and `l2_segment_sizes.csv` (both rush-hour windows). No database and no extra packages. It stops without writing if the rank order, channel values or counts no longer match the chart's design (MASTER_PLAN §8, 2026-12-04).
+Draws `docs/archive/v2_l3_targets.svg` from the two Level 3 exports and `l2_segment_sizes.csv` (both rush-hour windows). No database and no extra packages. It stops without writing if the rank order, channel values or counts no longer match the chart's design (master_plan §8, 2026-12-04).
 
 **🪟 Windows**
 ```
@@ -344,10 +344,10 @@ python scripts\07_chart_l3.py
 ```
 python3 scripts/07_chart_l3.py
 ```
-Expected output: `docs/img/l3_targets.svg written`. Re-run after any re-run of step 15.
+Expected output: `docs/archive/v2_l3_targets.svg written`. Re-run after any re-run of step 15.
 
 ## 17. Editable PowerPoint version of the chart (Act, optional)
-Writes `docs/img/l3_targets_editable.pptx`: one slide with a native PowerPoint chart you can change yourself (right-click the chart → **Edit Data**; click a bar to recolour it; every text box is editable). Needs `python-pptx` (in `requirements.txt`). Same checks as step 16. The 3% / 5% floors are written as text, not drawn lines, so they stay correct after editing.
+Writes `docs/archive/v2_l3_targets_editable.pptx`: one slide with a native PowerPoint chart you can change yourself (right-click the chart → **Edit Data**; click a bar to recolour it; every text box is editable). Needs `python-pptx` (in `requirements.txt`). Same checks as step 16. The 3% / 5% floors are written as text, not drawn lines, so they stay correct after editing.
 
 **🪟 Windows**
 ```
@@ -357,7 +357,7 @@ python scripts\08_chart_l3_pptx.py
 ```
 python3 scripts/08_chart_l3_pptx.py
 ```
-Expected output: `docs/img/l3_targets_editable.pptx written`. Re-running overwrites any manual edits — save your edited copy under another name.
+Expected output: `docs/archive/v2_l3_targets_editable.pptx written`. Re-running overwrites any manual edits — save your edited copy under another name.
 
 ## Troubleshooting
 | Symptom | Fix |

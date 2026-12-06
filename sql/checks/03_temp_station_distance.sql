@@ -13,12 +13,12 @@
                                paste this whole file -> Run
                     (if the window is on another database, the guard below STOPS it)
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
- Rule:         merge names only if the docks are <= 200 m apart (MASTER_PLAN Decision Log)
+ Rule:         merge names only if the docks are <= 200 m apart (master_plan Decision Log)
  Method:       average start coordinates per station name; flat-earth distance
                (111,000 m per degree, longitude scaled by cos(latitude)) — accurate enough at this scale.
  Note:         the 2026-11-30 run used a plain cast; this version also skips non-numeric
                coordinates (none exist in this data, so the result is the same).
- Result recorded in: docs/data_notes.md §5b and ref.station_map, on 2026-11-30
+ Result recorded in: docs/2_prepare/data_notes.md §5b and ref.station_map, on 2026-11-30
                (2 temporary names had no permanent match; Kildare Ave was 448 m away → no merges)
 */
 

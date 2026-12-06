@@ -3,7 +3,7 @@
 > This file is the single source of truth. If work doesn't trace to a line here, it doesn't get built.
 > Change this plan deliberately (commit message starts with `plan:`), never silently.
 >
-> **v3 status (2026-12-06):** the v2 Level 3 method (§4 row 3, criterion v2 in §8) and its campaign recommendation are **historical**. The current decision is **outcome (b): gather prerequisites before selecting a pilot** — [`v3_decision_support.md`](v3_decision_support.md). v3 framework: [`V3_CHALLENGE.md`](V3_CHALLENGE.md) (gates and rules), [`v3_decision_brief.md`](v3_decision_brief.md), [`v3_ask_addendum.md`](v3_ask_addendum.md), [`v3_phase1_audit.md`](v3_phase1_audit.md). The six analytical steps (Ask → Act) remain the process; v3 phases are approval gates (§5.1).
+> **v3 status (2026-12-06):** the v2 Level 3 method (§4 row 3, criterion v2 in §8) and its campaign recommendation are **historical**. The current decision is **outcome (b): gather prerequisites before selecting a pilot** — [`decision_support.md`](../6_act/decision_support.md). v3 framework: [`working_rules.md`](working_rules.md) (gates and rules), [`decision_brief.md`](../1_ask/decision_brief.md), [`decision_brief.md (Part 2)`](../1_ask/decision_brief.md), [`audit.md`](../4_analyse/audit.md). The six analytical steps (Ask → Act) remain the process; v3 phases are approval gates (§5.1).
 
 ## Role
 *v2 role framing (kept):* **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
@@ -74,39 +74,40 @@ It selected a target by size and assumed reachability, which conflicts with the 
 ## 4. The Three Levels
 | Level | Question | Deliverable | Done when |
 |---|---|---|---|
-| **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | H3 verdict (3 parts, pass/fail) and metrics M1–M6 recorded in `docs/analysis_results.md`, each with its source query and run date · every casual figure labelled "share of valid casual bike trips" · dashboard page 1 shows only numbers from that file · README status updated → Publish milestone 1 |
-| **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | H1 and H2 verdicts against charter §6 thresholds (H1 with literal-window sensitivity; H2 with station coverage) · segments S1–S4 defined in plain English **before** the data, each sized as % of 2025 casual trips (never riders), with overlaps and the unique total · ≥ 1 segment combines where (stations/corridors) and when (day/hour) · 2024 stability table (H1–H3, held/shifted, one line of interpretation) · all recorded in `docs/analysis_results.md` §2–§3 with source query and run date · dashboard page 2 only from that file → **Publish milestone 2** |
+| **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | H3 verdict (3 parts, pass/fail) and metrics M1–M6 recorded in `docs/4_analyse/analysis_results.md`, each with its source query and run date · every casual figure labelled "share of valid casual bike trips" · dashboard page 1 shows only numbers from that file · README status updated → Publish milestone 1 |
+| **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | H1 and H2 verdicts against charter §6 thresholds (H1 with literal-window sensitivity; H2 with station coverage) · segments S1–S4 defined in plain English **before** the data, each sized as % of 2025 casual trips (never riders), with overlaps and the unique total · ≥ 1 segment combines where (stations/corridors) and when (day/hour) · 2024 stability table (H1–H3, held/shifted, one line of interpretation) · all recorded in `docs/4_analyse/analysis_results.md` §2–§3 with source query and run date · dashboard page 2 only from that file → **Publish milestone 2** |
 | **3 Recommend** *(historical v2)* | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size and reachability (shown separately, not combined; criterion v2 in §8); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
-| **3 Decision support** *(current v3)* | Does the evidence justify proposing a conversion pilot; which opportunity first; what must be confirmed first? | [`v3_decision_support.md`](v3_decision_support.md): candidate opportunities (unranked), critical unknowns with holding functions, one labelled recommendation, hypothetical prerequisite-check order | Outcome chosen by the brief's rule — **(b) confirmed 2026-12-06** · every figure traced to a saved output with unit and denominator · no costs, targets, dates or campaign commitments |
+| **3 Decision support** *(current v3)* | Does the evidence justify proposing a conversion pilot; which opportunity first; what must be confirmed first? | [`decision_support.md`](../6_act/decision_support.md): candidate opportunities (unranked), critical unknowns with holding functions, one labelled recommendation, hypothetical prerequisite-check order | Outcome chosen by the brief's rule — **(b) confirmed 2026-12-06** · every figure traced to a saved output with unit and denominator · no costs, targets, dates or campaign commitments |
 
 **Known limitation to state up front:** no rider IDs → individual conversion cannot be observed. Level 2/3 estimate around this; they don't pretend otherwise.
 
 ## 5. Phases & Milestones (~10 hrs/week)
 | Wk | Phase | Output | Exit criteria |
 |---|---|---|---|
-| 1 | Ask | `docs/project_charter.md`: question, stakeholders, success metrics, out-of-scope | Every section earns its place; §1 readable alone; reviewed |
-| 1–2 | Prepare | Data downloaded, loaded to Postgres, `docs/data_notes.md` (source, licence, ROCCC, limitations) | Raw row count recorded per month |
+| 1 | Ask | `docs/1_ask/project_charter.md`: question, stakeholders, success metrics, out-of-scope | Every section earns its place; §1 readable alone; reviewed |
+| 1–2 | Prepare | Data downloaded, loaded to Postgres, `docs/2_prepare/data_notes.md` (source, licence, ROCCC, limitations) | Raw row count recorded per month |
 | 2–3 | Process | `sql/02_ref_station_map.sql`, `sql/03_clean.sql`, `scripts/03_clean.py` → `clean.trips`, `clean.rule_log` | Reconciliation table: raw → each rule → clean |
 | 3–4 | Analyse L1 + Share L1 | Metrics SQL, dashboard page 1, README v1 | **Publish milestone 1** |
 | 5 | Analyse L2 | Segmentation SQL (`sql/05_analyse_l2.sql`), results §2–§3, dashboard page 2 with hypothesis scorecard | **Publish milestone 2** |
-| 6 | L3 + Act | Scoring (`sql/06_analyse_l3.sql` + `scripts/06_score_l3.py`), results §4, test proposal §5 (`docs/analysis_results.md`), final report with one Level 3 chart | **Publish milestone 3** |
+| 6 | L3 + Act | Scoring (`sql/06_analyse_l3.sql` + `scripts/06_score_l3.py`), results §4, test proposal §5 (`docs/4_analyse/analysis_results.md`), final report with one Level 3 chart | **Publish milestone 3** |
 
 *Weeks 1–6 above are the v2 schedule (complete; week 6 outputs now historical as a decision basis).*
 
 ### 5.1 v3 approval gates (2026-12-05 →)
+*Current status lives in the [README](../../README.md#status--the-single-source-of-current-status-2026-12-06); this table records the gate history.*
 | Gate | Serves step(s) | Output | Status (2026-12-06) |
 |---|---|---|---|
 | 0 Kick-off and framing | Ask | Decision brief + Ask addendum | **Done** (owner-approved) |
 | 1 Audit of v2 | Prepare, Process, Analyze, Share | Keep / rework / drop, dashboard inspection, source gaps G1–G3 | **Closed with limitations** |
 | 2 Evidence gaps | Analyze | A1 station-set comparison | **A1 done** (owner-run; outputs accepted as descriptive evidence) · **A2 deferred** |
-| 3 Decision support | Analyze → Act | `v3_decision_support.md` | **Outcome (b) confirmed**; no implementation approved |
-| 4 Deliverables | Share | One file at a time, each approved | **In progress:** `analysis_results.md` updated; this plan aligned. Remaining: `data_notes.md` (next), `final_report.md`, README (incl. map entries — not listed: `docs/v3_ask_addendum.md`, `docs/v3_decision_brief.md`, `docs/v3_decision_support.md`, `docs/v3_phase1_audit.md`, `docs/v3_review_handoff.md`, `scripts/09_v3_a1_station_sets.py`, `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv`; covered only by the `prompts/` "…" row: `prompts/06_act.md`, `prompts/07_v3_analyst_team.md`), dashboard, deck, Word report (after owner-edit check), `ai_log.md` + prompts, `V3_CHALLENGE.md` |
+| 3 Decision support | Analyze → Act | `decision_support.md` | **Outcome (b) confirmed**; no implementation approved |
+| 4 Deliverables | Share | One file at a time, each approved | **In progress:** `analysis_results.md` updated; this plan aligned. Remaining: `data_notes.md` (next), `final_report.md`, README (incl. map entries — not listed: `docs/1_ask/decision_brief.md`, `docs/1_ask/decision_brief.md`, `docs/6_act/decision_support.md`, `docs/4_analyse/audit.md`, `docs/project/working_rules.md`, `scripts/09_v3_a1_station_sets.py`, `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv`; covered only by the `prompts/` "…" row: `prompts/06_act.md`, `prompts/07_v3_analyst_team.md`), dashboard, deck, Word report (after owner-edit check), `ai_log.md` + prompts, `working_rules.md` |
 | 5 Verify and defend | Share / Act | Every number traced; red-team questions; 5-minute dry run | Not started |
 
 Act in this project = a simulated decision and a proposed evaluation approach. Real implementation and measured business outcomes are outside scope.
 
 ## 6. Repo Structure
-The single source of truth is the **[Repository map in the README](../README.md#repository-map)** — one line per file, with read and run order. It is not repeated here, so it cannot go out of date.
+The single source of truth is the **[Repository map in the README](../../README.md#repository-map)** — one line per file, with read and run order. It is not repeated here, so it cannot go out of date.
 Rule: any new file or folder is added to that map in the same change.
 
 ## 7. AI-Augmented Analyst Workflow
@@ -134,7 +135,7 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - Before each push, run a quick secret scan on staged changes.
 
 ### 7.4 v3 attribution rule
-Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** (two separate activities: AI-generated simulated review, and implementation of owner-authorised corrections to `analysis_results.md` — neither is independent or human validation), **owner** (actual instructions and approvals). Approval wording drafted by an AI is not an approval until the owner gives it. See the correction note in `ai_log.md` and `docs/v3_review_handoff.md`.
+Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** (two separate activities: AI-generated simulated review, and implementation of owner-authorised corrections to `analysis_results.md` — neither is independent or human validation), **owner** (actual instructions and approvals). Approval wording drafted by an AI is not an approval until the owner gives it. See the correction note in `ai_log.md` and `docs/project/working_rules.md`.
 
 ### 7.5 v3 verification rule (current; replaces the §7.2 recompute rule for v3 work)
 - **Traceability stays mandatory:** every reused result keeps its source query or script, run date and saved output.
@@ -232,7 +233,7 @@ Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** 
 - [ ] 20-minute test: any dashboard number traces to a SQL file — *pick 3 dashboard numbers, trace each via analysis_results to its SQL*
 - [x] README answers the business question in the first 5 lines
 - [x] Dashboard live on Tableau Public
-- [x] Raw→clean reconciliation published ([data_notes §9](data_notes.md): raw = removed + kept, total and per rider type)
+- [x] Raw→clean reconciliation published ([data_notes §9](../2_prepare/data_notes.md): raw = removed + kept, total and per rider type)
 - [x] All three levels published (analysis_results §1–§5, final report, dashboard; milestone 3 on push)
 - [x] AI log has ≥ 10 entries, ≥ 3 caught errors (34 rows, 19 caught)
 - [x] 2024 stability check published (analysis_results §3 + the dashboard Scorecard)

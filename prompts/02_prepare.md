@@ -4,7 +4,7 @@
 
 ## 1. Design raw-data checks before cleaning
 **Phase / task:** Prepare — decide what to check on the raw files before changing anything.
-**Used for:** [`scripts/01_raw_checks.py`](../scripts/01_raw_checks.py) → [`docs/raw_checks_results.md`](../docs/raw_checks_results.md) · [ai_log](../ai_log.md) row 7
+**Used for:** [`scripts/01_raw_checks.py`](../scripts/01_raw_checks.py) → [`docs/2_prepare/raw_checks_results.md`](../docs/2_prepare/raw_checks_results.md) · [ai_log](../ai_log.md) row 7
 
 **Prompt template**
 ```
@@ -39,7 +39,7 @@ safe re-runs, and a log that reconciles to my source row counts.
 
 ## 3. Review setup from scratch
 **Phase / task:** Prepare — catch "works on my machine" assumptions.
-**Used for:** [`scripts/00_setup_db.py`](../scripts/00_setup_db.py), [`docs/SETUP.md`](../docs/SETUP.md) steps 4b–4c · [ai_log](../ai_log.md) row 10
+**Used for:** [`scripts/00_setup_db.py`](../scripts/00_setup_db.py), [`docs/project/setup.md`](../docs/project/setup.md) steps 4b–4c · [ai_log](../ai_log.md) row 10
 
 **Prompt template**
 ```

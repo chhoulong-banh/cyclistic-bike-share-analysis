@@ -16,7 +16,7 @@
 
 ## 2. Licence
 - Licence: [Divvy Data License Agreement](https://www.divvybikes.com/data-license-agreement) (verified 2026-11-30; re-read 2026-12-06). Allows copying, modifying and distributing the data within your own product, service or analysis. [E] Including the data as source material in analyses, reports or studies is permitted when they are published or distributed **for non-commercial purposes** (re-read 2026-12-06). [E]
-- **Attribution conflict (G1, §12):** the current agreement names Lyft Bikes and Scooters, LLC as licensor and the City of Chicago as data owner; `docs/final_report.md` attributes the licence to Motivate International Inc. Whether an earlier agreement or attribution applied historically is **unresolved** [U]. No compliance conclusion is drawn from the absence of an attribution clause.
+- **Attribution conflict (G1, §12):** the current agreement names Lyft Bikes and Scooters, LLC as licensor and the City of Chicago as data owner; `docs/5_share/final_report.md` attributes the licence to Motivate International Inc. Whether an earlier agreement or attribution applied historically is **unresolved** [U]. No compliance conclusion is drawn from the absence of an attribution clause.
 - Prohibited: hosting or distributing the data **as a stand-alone dataset**. [E]
 - Licence can be revoked at any time. [E]
 - **This project:** raw files are **not** republished. Viewers are linked to the download page above. The repo holds only a small sample and aggregates used within this study. (Decision Log, 2026-11-30)
@@ -53,7 +53,7 @@
 
 ## 5b. Station decisions (reference data)
 Stored as rows in `ref.station_map` (seed: `sql/02_ref_station_map.sql`), each with reason, evidence and date. The cleaning SQL contains no station names.
-Queries: [`sql/checks/02_station_review.sql`](../sql/checks/02_station_review.sql), [`sql/checks/03_temp_station_distance.sql`](../sql/checks/03_temp_station_distance.sql).
+Queries: [`sql/checks/02_station_review.sql`](../../sql/checks/02_station_review.sql), [`sql/checks/03_temp_station_distance.sql`](../../sql/checks/03_temp_station_distance.sql).
 
 | Decision | Stations | Evidence |
 |---|---|---|
@@ -71,7 +71,7 @@ Queries: [`sql/checks/02_station_review.sql`](../sql/checks/02_station_review.sq
 - Licence attribution in the final report conflicts with the current agreement (§12 G1). [U]
 
 ## 7. Raw checks R1–R10 (before cleaning; nothing changed)
-Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` (DuckDB, all columns read as text).
+Full output: `docs/2_prepare/raw_checks_results.md` · script: `scripts/01_raw_checks.py` (DuckDB, all columns read as text).
 "Proposed action" = [A] for Process; not applied yet.
 
 | # | Check | Result [E] | Proposed action [A] |
@@ -88,13 +88,13 @@ Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` 
 | R10 | Month edges | File assignment changed mid-2024: Jan–May 2024 files hold trips by **start** month; from Jun 2024 by **end** month (trips starting previous month). Causes the R3 overlap | Assign month by `started_at` in Process |
 
 ## 8. Raw load to PostgreSQL (Prepare exit)
-Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one transaction per file). Load log (re-checked 2026-12-01): 24 attempts, one per file, all ok; files loaded in parallel between 15:15 and 15:28 (~13 min wall clock). Evidence: `raw.load_log`. Query: [`sql/checks/01_load_reconciliation.sql`](../sql/checks/01_load_reconciliation.sql).
+Loaded with `scripts/02_load_raw.py` into `raw.trips` (all columns as text, one transaction per file). Load log (re-checked 2026-12-01): 24 attempts, one per file, all ok; files loaded in parallel between 15:15 and 15:28 (~13 min wall clock). Evidence: `raw.load_log`. Query: [`sql/checks/01_load_reconciliation.sql`](../../sql/checks/01_load_reconciliation.sql).
 
 | Check | Result | Tag |
 |---|---|---|
 | Files loaded | 24 of 24 | [E] `raw.load_log` |
 | Rows per file vs CSV | All 24 match | [E] loader output |
-| Rows per file vs R1 | All 24 match | [E] compared with `docs/raw_checks_results.md` |
+| Rows per file vs R1 | All 24 match | [E] compared with `docs/2_prepare/raw_checks_results.md` |
 | Total rows in `raw.trips` | 11,413,562 = R1 total | [E] `SELECT count(*) FROM raw.trips` |
 | Rows changed or removed | None (raw kept as delivered) | [E] design + counts |
 
@@ -117,7 +117,7 @@ Built by `scripts/03_clean.py` (`sql/03_clean.sql`, rules C1–C8) on 2026-11-30
 - **Cleaning removed casual trips more than member trips:** 5.7% of casual vs 2.7% of member trips (3.8% overall). Main drivers: scooters (59% casual) and the > 24 h limit. Casual shares in Analyse are therefore of *valid bike trips*, and this is stated with every casual metric. [E]
 
 ## 10. Post-clean validation (Process sign-off)
-Counts reconciling (§9) proves nothing was lost; these checks prove the clean rows are right. Run 2026-12-01 on `clean.trips`. Query: [`sql/checks/04_post_clean_validation.sql`](../sql/checks/04_post_clean_validation.sql).
+Counts reconciling (§9) proves nothing was lost; these checks prove the clean rows are right. Run 2026-12-01 on `clean.trips`. Query: [`sql/checks/04_post_clean_validation.sql`](../../sql/checks/04_post_clean_validation.sql).
 
 **Rule checks — all must be 0** [E]
 | Check | Result |
@@ -151,17 +151,17 @@ Found by profiling the exported summaries; **recorded, not changed** — none af
 | Station spelling variants in the same year (e.g. "Navy Pier" / "NAVY PIER", "Leavitt St & North Ave" / "Leavitt St/North Ave", names with and without "*") | 2025: 20 groups, 26,440 trips under the minor spelling (0.3%); 2024: 6 groups, 46,943 | H2 station set unchanged (2025 rank-50 cut-off 34,792 trips; no merged variant reaches it); corridors may be slightly undercounted | Not merged: a "*" name may be a separate dock — merges need evidence (§5b rule) |
 | Possible operational names not in `ref.station_map`: "Hastings LWS", "NEW HASTINGS " | 661 + 42 trips (≈ 0.006%) | Negligible | Not excluded; candidates if `clean.trips` is ever rebuilt |
 | Station names with stray spaces | 13 names | Counted as separate names | As above |
-| "Navy Pier" (any spelling) absent from 2024 clean data; #2 casual station in 2025 (49,610 casual station touches) | 2024 only | 2024 top-10 tourist list (`clean.l3_tourist_stations`) includes Wells St & Concord Ln (#10) instead; only the 2024 tourist shares change | Recorded, not changed: the Level 3 tourist gate uses 2025 only. Found 2026-12-03 in the `sql/06_analyse_l3.sql` run |
+| "Navy Pier" (any spelling) absent from 2024 clean data; #2 casual station in 2025 (49,610 casual station touches) | 2024 only | 2024 list of the 10 busiest casual stations (`clean.l3_tourist_stations`) includes Wells St & Concord Ln (#10) instead; only the 2024 tourist shares change | Recorded, not changed: the Level 3 tourist gate uses 2025 only. Found 2026-12-03 in the `sql/06_analyse_l3.sql` run |
 | E-bike trips without a start station | 31.7% of 2025 e-bike trips (0% for classic bikes) | Limits station and corridor coverage (§2 coverage lines) | Stated with every station-based result |
 
 Source: profiling of `exports/l2_station_stats.csv` and `exports/l1_trip_counts.csv`, 2026-12-02.
 
 ## 12. Source-documentation gaps (v3, 2026-12-06)
-Read-only check of the publisher's pages; recorded as **limitations**, not resolved. No data, check result or cleaning output changed. Full audit context: [`v3_phase1_audit.md`](v3_phase1_audit.md) §4–§5.
+Read-only check of the publisher's pages; recorded as **limitations**, not resolved. No data, check result or cleaning output changed. Full audit context: [`audit.md`](../4_analyse/audit.md) §4–§5.
 
 | Gap | What the source says | Conflict / open question | Effect |
 |---|---|---|---|
-| **G1 — Licence attribution** | [Agreement](https://divvybikes.com/data-license-agreement): licensor Lyft Bikes and Scooters, LLC ("Bikeshare"); data owner City of Chicago; inclusion as source material in analyses, reports or studies published or distributed for **non-commercial purposes**; stand-alone redistribution prohibited | `docs/final_report.md` names Motivate International Inc.; this file and the dashboard name Lyft Bikes and Scooters. Historical applicability of any earlier agreement or attribution unresolved | No effect on figures. No compliance conclusion drawn. Attribution wording to be corrected in the report task |
+| **G1 — Licence attribution** | [Agreement](https://divvybikes.com/data-license-agreement): licensor Lyft Bikes and Scooters, LLC ("Bikeshare"); data owner City of Chicago; inclusion as source material in analyses, reports or studies published or distributed for **non-commercial purposes**; stand-alone redistribution prohibited | `docs/5_share/final_report.md` names Motivate International Inc.; this file and the dashboard name Lyft Bikes and Scooters. Historical applicability of any earlier agreement or attribution unresolved | No effect on figures. No compliance conclusion drawn. Attribution wording to be corrected in the report task |
 | **G2 — Rider classification** | [System data page](https://divvybikes.com/system-data) lists rider types Member, Single Ride, Day Pass | Not explicitly mapped to the files' `member_casual` values; unknown whether the label reflects the rider's status at trip time | Counts stand; interpretation limited. Mixed pass types would not invalidate the analysis. If classification differs from our understanding, the reading of where and when the intended target group rides could also change |
 | **G3 — Publisher processing** | Same page: trips by staff servicing the system and trips under 60 seconds were removed | R6 found 277,923 trips under 1 minute; C8 removed 5 depot/warehouse-named stations. An outdated page or changed processing is a possible explanation, not an established or necessarily most likely one. Depot-like names do not prove staff activity, and removing those stations does not establish that all staff trips were removed | Cleaning (C3, C8) applies its specified exclusions; it does not resolve the publisher's processing history. Remaining staff/test activity, if any, is of unknown size |
 

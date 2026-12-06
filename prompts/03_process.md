@@ -22,7 +22,7 @@ Do not write code until I approve the table.
 
 ## 2. Review for gaps before running
 **Phase / task:** Process — catch what the plan missed across data, stakeholders, objectives and role.
-**Used for:** operational stations found (C8), H2 definition fixed in [charter §6](../docs/project_charter.md#6-hypotheses-written-before-data-each-will-be-confirmed-or-rejected) · [ai_log](../ai_log.md) row 12
+**Used for:** operational stations found (C8), H2 definition fixed in [charter §6](../docs/1_ask/project_charter.md#6-hypotheses-written-before-data-each-will-be-confirmed-or-rejected) · [ai_log](../ai_log.md) row 12
 
 **Prompt template**
 ```

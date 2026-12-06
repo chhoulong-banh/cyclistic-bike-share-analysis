@@ -14,7 +14,7 @@
                     (if the window is on another database, the guard below STOPS it)
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
  Context:      Azure B1ms, 32 GiB storage. Before the v2 load: v1 schemas ~4.9 GB.
- Result recorded in: MASTER_PLAN Decision Log / charter §9 (O4), on 2026-11-30
+ Result recorded in: master_plan Decision Log / charter §9 (O4), on 2026-11-30
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.

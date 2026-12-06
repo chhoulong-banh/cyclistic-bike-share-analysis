@@ -4,7 +4,7 @@
 
 ## 1. Choose metrics that drive a decision
 **Phase / task:** Analyse — pick 4–6 core metrics before writing any query.
-**Used for:** metrics M1–M6 in [`docs/analysis_results.md`](../docs/analysis_results.md) §1 · [ai_log](../ai_log.md) row 15
+**Used for:** metrics M1–M6 in [`docs/4_analyse/analysis_results.md`](../docs/4_analyse/analysis_results.md) §1 · [ai_log](../ai_log.md) row 15
 
 **Prompt template**
 ```
@@ -49,7 +49,7 @@ prove the fixed check catches the fault.
 
 ## 4. Record results so every number is traceable
 **Phase / task:** Analyse — turn raw output into the results record.
-**Used for:** [`docs/analysis_results.md`](../docs/analysis_results.md) §1 · [ai_log](../ai_log.md) row 15
+**Used for:** [`docs/4_analyse/analysis_results.md`](../docs/4_analyse/analysis_results.md) §1 · [ai_log](../ai_log.md) row 15
 
 **Prompt template**
 ```
@@ -63,7 +63,7 @@ Then give a script that compares every number in the section to the raw output.
 
 ## 5. Pin a definition before it decides a verdict
 **Phase / task:** Analyse — settle wording that is ambiguous at data level.
-**Used for:** H1 hour window, open in [`docs/analysis_results.md`](../docs/analysis_results.md) §1.5
+**Used for:** H1 hour window, open in [`docs/4_analyse/analysis_results.md`](../docs/4_analyse/analysis_results.md) §1.5
 
 **Prompt template**
 ```
@@ -76,7 +76,7 @@ seen data that shows which reading passes. I decide and log the choice before ru
 
 ## 6. Size segments without double counting
 **Phase / task:** Analyse — size overlapping segments and their combined share.
-**Used for:** `clean.l2_segment_counts` in [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql), [`docs/analysis_results.md`](../docs/analysis_results.md) §2.2 · [ai_log](../ai_log.md) row 21
+**Used for:** `clean.l2_segment_counts` in [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql), [`docs/4_analyse/analysis_results.md`](../docs/4_analyse/analysis_results.md) §2.2 · [ai_log](../ai_log.md) row 21
 
 **Prompt template**
 ```
@@ -91,7 +91,7 @@ inclusion–exclusion of the parts.
 
 ## 7. Find contradictions in the plan before running
 **Phase / task:** Analyse — catch definitions the documents state two ways.
-**Used for:** H2 denominator decision (MASTER_PLAN Decision Log, 2026-12-02) · [ai_log](../ai_log.md) row 21
+**Used for:** H2 denominator decision (master_plan Decision Log, 2026-12-02) · [ai_log](../ai_log.md) row 21
 
 **Prompt template**
 ```

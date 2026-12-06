@@ -24,7 +24,7 @@ What it answers (questions fixed before any result was seen)
 - (ii) Selection rule re-applied each year: which stations the rule picks in 2024 and in 2025.
        Label fixed in advance: "both years" only if the station is in that set in both years.
 
-Units and labels (v3 Phase 1 audit, docs/v3_phase1_audit.md §2)
+Units and labels (v3 Phase 1 audit, docs/4_analyse/audit.md §2)
 - Counts are STATION TOUCHES (the export's trips_* columns): a trip counts at its start station
   and at its end station; a same-station return counts once. Touches are never distinct trips,
   and touches of different stations or sets are never summed here.
@@ -63,7 +63,7 @@ STATION_COLUMNS = {"trip_year", "station", "volume_rank", "in_h2_set",
                    "trips_all", "trips_casual", "trips_member"}
 BUSIEST_COLUMNS = {"trip_year", "casual_rank", "station", "trips_casual"}
 
-# Anchors from recorded v2 results (docs/analysis_results.md §3): checked on real exports only.
+# Anchors from recorded v2 results (docs/4_analyse/analysis_results.md §3): checked on real exports only.
 ANCHORS = {"m_2025": 22, "m_2024": 18, "m_both": 16}
 
 OUT_HEADER = [

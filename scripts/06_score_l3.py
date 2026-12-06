@@ -17,7 +17,7 @@ Outputs:      exports/l3_piece_counts.csv     — counts per year × rider × pi
 Side effects: none in the database — the session is READ ONLY.
 Requires:     sql/06_analyse_l3.sql run
 
-Criterion v2 — fixed in docs/MASTER_PLAN.md Decision Log on 2026-12-03, BEFORE this was run.
+Criterion v2 — fixed in docs/project/master_plan.md Decision Log on 2026-12-03, BEFORE this was run.
 Size and reachability are written side by side and never multiplied or added together.
 """
 import csv

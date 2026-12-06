@@ -1,7 +1,7 @@
 # v3 Decision Support — Phase 3
 
 Status: **Outcome (b) confirmed by the owner, 2026-12-06.** No campaign, location, channel or outreach is approved for implementation.
-Steps: **Analyze → Act** · Hat: Senior analyst · Framework: [decision brief](v3_decision_brief.md), [Ask addendum](v3_ask_addendum.md), [Phase 1 audit](v3_phase1_audit.md)
+Steps: **Analyse → Act** · Hat: Senior analyst · Framework: [decision brief and Ask addendum](../1_ask/decision_brief.md), [audit](../4_analyse/audit.md)
 Scope: existing evidence only; 2025 primary, 2024 for comparison as approved. **Station-level timing and seasonality: not assessed** (A2 deferred). All-system timing is never applied to particular stations.
 
 ## 1. Decision
@@ -59,7 +59,7 @@ The two place sets share no stations in 2024 or 2025. Selection in both years is
 |---|---|
 | 226,128; 11.8%; 78,598 | `exports/l3_station_reach.csv` |
 | 25.4%, 17.3% | `exports/l2_scorecard.csv` (2025 rows 1–2) |
-| 62.8%, 47.5% | `docs/analysis_results.md` §1 (M3, M4; `sql/04_analyse_l1.sql`) |
+| 62.8%, 47.5% | `docs/4_analyse/analysis_results.md` §1 (M3, M4; `sql/04_analyse_l1.sql`) |
 | Shortlists, set changes, touch counts, member shares, change % | `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv` (`scripts/09_v3_a1_station_sets.py`, run by the owner 2026-12-06; console record partial) |
 
 ## 7. Attribution (outside the analytical body)

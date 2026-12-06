@@ -1,12 +1,12 @@
-# Tableau Build Guide — Cyclistic dashboard (pages 1 and 2)
+# Dashboard Build Reference — Cyclistic dashboard (pages 1 and 2)
 
-Status: **Both pages published as one workbook (2026-12-02) · Page 1: sheets 1–3 checked, phone layout confirmed (2026-12-01), text updated to the standard (Part G) · Page 2: sheets 4–6 checked (2026-12-02); layout, phone layout and publishing in Parts M–N**
+Status: current dashboard status is in the [README](../../README.md). Build history: **Both pages published as one workbook (2026-12-02) · Page 1: sheets 1–3 checked, phone layout confirmed (2026-12-01), text updated to the standard (Part G) · Page 2: sheets 4–6 checked (2026-12-02); layout, phone layout and publishing in Parts M–N**
 Tool: **Tableau Public desktop app** (Windows). The browser editor has fewer menus — differences noted where known.
 Data: page 1 `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for medians), made by `scripts/04_export_l1.py` (SETUP step 11) · page 2 `exports/l2_segment_sizes.csv`, `l2_station_stats.csv`, `l2_scorecard.csv`, made by `scripts/05_export_l2.py` (SETUP step 13).
 
 **Rules**
 - Every share is **calculated in Tableau from `trip_count`** — never typed in.
-- Each sheet has a **check value** from [`analysis_results.md`](analysis_results.md) §1 (page 1) or §2–§3 (page 2). If the check fails, the chart is built wrong; stop and fix before moving on.
+- Each sheet has a **check value** from [`analysis_results.md`](../4_analyse/analysis_results.md) §1 (page 1) or §2–§3 (page 2). If the check fails, the chart is built wrong; stop and fix before moving on.
 - All charts are **2025 only**, except the Scorecard, which shows 2024 beside 2025.
 - **Publish with File → Save to Tableau Public (Ctrl+S) only. Never Save As:** a new name creates a new viz and a new link.
 
@@ -23,8 +23,9 @@ Data: page 1 `exports/l1_trip_counts.csv` (+ `exports/l1_ride_length.csv` for me
 **Text standard (both pages)**
 - **Headline:** `<number> of casual trips <fact>`, 12 words or fewer, size 16 bold; the number must be visible on the page.
 - **Chart titles:** `<What> by <dimension>`, plain words. Axis title `% of trips`.
-- **Footnote:** one line, size 9, in this order: how to read · scope · page definitions · data credit · link.
+- **Footnote:** one line, size 9, in this order: how to read · scope · page definitions · data credit · link. *(Superseded for page 2 by the [update guide](dashboard_update_guide.md): up to three short lines.)*
 - **No internal codes** on the page (S1, H1, decided/literal): rush-hour windows are *wide* (7–9 & 16–18) and *narrow* (7–8 & 16–17).
+- **Current wording ([update guide](dashboard_update_guide.md)):** window boundaries are written as trip-start times (*wide* 7:00–9:59 and 16:00–18:59; *narrow* 7:00–8:59 and 16:00–17:59). Page-2 footnote: up to three short lines; page 1: one line. Tooltips use plain labels, never raw field names, and state year, unit and denominator.
 
 ---
 
@@ -183,7 +184,7 @@ A field dropped on a shelf becomes a **pill**. **Green** = continuous (axis), **
 2. **Chart titles:** double-click each title → **Ctrl+A** → type → **OK**: *Weekday trips by start hour* · *Trips by day of week (Mon–Fri = 63% of casual)* · *Trips by month*.
 3. **Headline:** double-click the headline → **Ctrl+A** → type: `63% of casual trips happen on weekdays` → size 16, bold → **OK**.
    - *Note (don't type):* 63% = 100% − the casual Saturday and Sunday bars (37.2%), rounded.
-4. **Footnote:** double-click the footnote → **Ctrl+A** → type one line → size 9 → **OK**:
+4. **Footnote:** *(text superseded by the update guide)* double-click the footnote → **Ctrl+A** → type one line → size 9 → **OK**:
    *% = share of each rider type's own trips. 2025 bike trips; Chicago time. Data: Divvy / Lyft Bikes and Scooters (Divvy Data License). Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis*
 5. **Colour legend:** click once on the **Weekday hours** chart (a grey border appears) → click **▼** on the border's top-right edge → **Legends → Color Legend (Rider type)** → drag the legend to the top right, next to the headline.
 6. **Name:** double-click the dashboard tab → `1. How they ride`.
@@ -237,7 +238,7 @@ Publishing: Part N, last block (both pages together).
 ---
 
 # Dashboard page 2 (Level 2)
-Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l2_scorecard.csv`, made by `scripts/05_export_l2.py` (SETUP step 13). Check values come from [`analysis_results.md`](analysis_results.md) §2.
+Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l2_scorecard.csv`, made by `scripts/05_export_l2.py` (SETUP step 13). Check values come from [`analysis_results.md`](../4_analyse/analysis_results.md) §2.
 
 ## Part I — Connect the page 2 data ✅ done 2026-12-02
 
@@ -324,7 +325,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 7. **Show the results:** drag `Result` onto **Text** (Marks card).
 8. **PASS green, FAIL red:** drag `verdict` onto **Color** → in its legend **▼ → Edit Colors…** → PASS = dark green, FAIL = red → **OK**.
 9. **Test order:** `measure` pill **▼ → Sort…** → Sort By **Field** → **Ascending** → Field Name **ord**, Aggregation **Minimum** → close.
-10. **Plain-word headers:** in the Data pane, right-click → **Rename**: `hypothesis` → `Hypothesis` · `measure` → `Measure` · `rule` → `Rule` · `status_2024_2025` → `2024 → 2025` · `trip_year` → `Year`.
+10. **Plain-word headers:** in the Data pane, right-click → **Rename**: `hypothesis` → `Hypothesis` · `measure` → `Measure` · `rule` → `Rule` · `status_2024_2025` → `2024 → 2025` *(superseded: the update guide)* · `trip_year` → `Year`.
 11. **Full text visible:** **Format → Cell Size → Wider** (repeat until the results show in full); drag the right edge of the `Measure` header until the test names show in full.
 12. **Check:** 6 rows · 2025 column: H1 decided **25.4 vs 38.6 = PASS** · H1 literal **17.3 vs 28.3 = FAIL** · H2 **11.8 vs 19.7 = FAIL** · ride length **11.89 vs 8.74 = FAIL** · every row **held**. ✅ matched 2026-12-02.
 13. **Rename the tab:** double-click the sheet tab → `Scorecard`.
@@ -341,6 +342,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 ---
 
 ## Part M — Page 2 dashboard ✅ published 2026-12-02
+> **Superseded text (v3):** the headline (step 6), footnote (step 7), station chart title (step 8) and segment labels (Tab: Segments step 2) are replaced by the [update guide](dashboard_update_guide.md). The layout steps still apply.
 
 **Shows:** the headline share of casual trips that happen when and where members ride, the segments behind it, the member-heavy stations and every verdict. Text follows the standard at the top of this guide.
 
@@ -367,14 +369,14 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 **Tab: Member-heavy stations** *(plain labels)*
 1. **Open the tab:** click **Member-heavy stations** at the bottom.
 2. **Hide the field label:** at the **top-left of the chart**, just above *Kingsbury St & Kinzie St*, right-click the grey word **station** → **Hide Field Labels for Rows**.
-3. **Axis title:** in the **Data pane** (field list on the far left), right-click `trips_casual` → **Rename** → `Casual trips` → **Enter**.
+3. **Axis title:** in the **Data pane** (field list on the far left), right-click `trips_casual` → **Rename** → `Casual trips` → **Enter**. *(Superseded: the update guide.)*
 4. **Check:** no *station* word above the names · the axis under the bars reads **Casual trips**.
 
 **Tab: Scorecard** *(plain labels, narrower table)*
 1. **Open the tab:** click **Scorecard** at the bottom.
 2. **Hide the H1/H2/H3 column:** right-click the word **Hypothesis** at the top of that column → untick **Show Header**. The rows keep their order.
 3. **Rename the rule column:** in the Data pane, right-click `Rule` → **Rename** → `Pass if` → **Enter**.
-4. **Rename the two rush-hour rows:** in the table, right-click the text *Weekday rush-hour trips, decided window 7-9 / 16-18 (%)* → **Edit Alias…** → type `Rush-hour trips, wide (%)` → **OK**. Then right-click *…literal window 7-8 / 16-17 (%)* → **Edit Alias…** → `Rush-hour trips, narrow (%)` → **OK**.
+4. **Rename the two rush-hour rows** *(aliases superseded: the update guide)*: in the table, right-click the text *Weekday rush-hour trips, decided window 7-9 / 16-18 (%)* → **Edit Alias…** → type `Rush-hour trips, wide (%)` → **OK**. Then right-click *…literal window 7-8 / 16-17 (%)* → **Edit Alias…** → `Rush-hour trips, narrow (%)` → **OK**.
 5. **Check:** 6 rows, no H1/H2/H3 column · 2025 *Rush-hour trips, wide* **25.4 vs 38.6 = PASS** · *narrow* **17.3 vs 28.3 = FAIL**.
 
 **Tab: new dashboard**
@@ -443,7 +445,7 @@ Data: `exports/l2_segment_sizes.csv`, `exports/l2_station_stats.csv`, `exports/l
 | A sheet you need to edit has gone | It's hidden | Publish step 2 note: **Unhide All Sheets** |
 
 ## Part O — Apply the colour standard (5 minutes, both pages)
-The project uses one colour per meaning in every output (MASTER_PLAN Decision Log, 2026-12-04). On the dashboard: **casual = `#257DE0`**, **member = `#F47230`**, **PASS = `#1B6E3A`**, **FAIL = `#B3261E`**.
+The project uses one colour per meaning in every output (master_plan Decision Log, 2026-12-04). On the dashboard: **casual = `#257DE0`**, **member = `#F47230`**, **PASS = `#1B6E3A`**, **FAIL = `#B3261E`**.
 
 1. Open the workbook `Cyclistic: Casual riders vs members` in Tableau Public (desktop app).
 2. Go to any sheet that has `member_casual` on **Color** (for example the weekday-hours sheet).
@@ -453,3 +455,9 @@ The project uses one colour per meaning in every output (MASTER_PLAN Decision Lo
 6. Scorecard sheet: click **▼** on the `verdict` legend → **Edit Colors…** → PASS `#1B6E3A`, FAIL `#B3261E` → **OK**.
 7. **Check:** on both tabs, casual is blue and members are orange everywhere; PASS/FAIL words are still written on the scorecard.
 8. **File → Save to Tableau Public** (Save only, never Save As — the name stays the same).
+
+---
+
+## Part P — Current corrections → see the update guide
+
+The step-by-step instructions for the current dashboard wording are in [`dashboard_update_guide.md`](dashboard_update_guide.md) (beginner guide, 2026-12-06). Earlier drafts of Part P are superseded.

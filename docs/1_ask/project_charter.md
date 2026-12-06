@@ -1,6 +1,6 @@
 # Project Charter — Cyclistic Bike-Share
 
-Status: **Approved 2026-11-30** · last amended 2026-12-03 (test year = 2025, H2 counting rule, wording, Level 3 criterion v2 — hypothesis thresholds unchanged since approval; Level 3 thresholds added 2026-12-03, before any Level 3 data was scored) · Changes only via a Decision Log row · Plan: [`MASTER_PLAN.md`](MASTER_PLAN.md) §1, §4
+Status: **Approved 2026-11-30** · last amended 2026-12-03 (test year = 2025, H2 counting rule, wording, Level 3 criterion v2 — hypothesis thresholds unchanged since approval; Level 3 thresholds added 2026-12-03, before any Level 3 data was scored) · Changes only via a Decision Log row · Plan: [`master_plan.md`](../project/master_plan.md) §1, §4
 Tags: **[E]** case brief / evidence · **[A]** assumption, needs approval · **[U]** unknown
 
 ## 1. Business task
@@ -26,7 +26,7 @@ Show Lily Moreno how annual members and casual riders use Cyclistic bikes differ
 1. Clean, reconciled 2025 dataset (raw → clean counts)
 2. Level 1 usage comparison + dashboard page 1
 3. Level 2 member-like casual trip segments + dashboard page 2
-4. Level 3 recommendation: non-overlapping segments scored on size and reachability, shown separately (criterion v2, MASTER_PLAN §8), test design, data Cyclistic needs
+4. Level 3 recommendation: non-overlapping segments scored on size and reachability, shown separately (criterion v2, master_plan §8), test design, data Cyclistic needs
 5. Final report (≤ 1,500 words) + README with The Answer
 
 ## 5. Success criteria
@@ -95,7 +95,7 @@ All assumptions also live in the decision & assumptions log (single home; this t
 | Q1 / Q2 / Q3 | Case questions: Q1 how members and casuals ride differently (this project); Q2 why casuals would buy; Q3 digital media |
 | R1–R10 | Raw-data checks run before cleaning, changing nothing: row counts, columns, duplicate/null `ride_id`, timestamps, category values, durations, daylight saving, station/coordinate nulls (R8), station name↔ID, month edges |
 | O3 / O4 | Closed: Colab → Azure connection (not needed — notebook dropped 2026-12-04); Azure storage/cost (free offer) |
-| The Answer | The one-sentence result in `MASTER_PLAN.md` §1, filled with verified numbers at the end |
+| The Answer | The one-sentence result in `master_plan.md` §1, filled with verified numbers at the end |
 | Trip | One row of Divvy data. The unit of analysis — never a rider |
 | Member-like casual trip | A casual trip matching member patterns (commute hours, member-dense stations); exact rules set in L2 |
 | Member-dense station | A station where members make up a high share of trips; threshold set in L2 |

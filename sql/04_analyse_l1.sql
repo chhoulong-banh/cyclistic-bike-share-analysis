@@ -20,7 +20,7 @@
  Expected:     every check passes (otherwise the file STOPS with the check's message);
                then 7 result tables: M1–M6 and the H3 verdict
  Time:         several minutes on Azure B1ms (two passes over ~11M rows + one check pass)
- Result recorded in: docs/analysis_results.md §1, on 2026-12-01 (Azure PostgreSQL 18.6, all checks passed)
+ Result recorded in: docs/4_analyse/analysis_results.md §1, on 2026-12-01 (Azure PostgreSQL 18.6, all checks passed)
 
  Design
  - Read the big table ONCE per summary, then answer every Level 1 question (and the 2024

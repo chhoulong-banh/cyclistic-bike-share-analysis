@@ -1,16 +1,16 @@
 """
-08_chart_l3_pptx.py — Editable PowerPoint version of the Level 3 chart (docs/img/l3_targets.svg).
+08_chart_l3_pptx.py — Editable PowerPoint version of the Level 3 chart (docs/archive/v2_l3_targets.svg).
 
 Phase:        Act (final report / presentation)
 Usage:        python scripts/08_chart_l3_pptx.py      (needs: pip install python-pptx)
 Inputs:       exports/l3_scoring.csv, exports/l3_station_reach.csv (scripts/06_score_l3.py),
               exports/l2_segment_sizes.csv (scripts/05_export_l2.py) for both rush-hour windows
-Output:       docs/img/l3_targets_editable.pptx — one 16:9 slide with a NATIVE PowerPoint bar chart
+Output:       docs/archive/v2_l3_targets_editable.pptx — one 16:9 slide with a NATIVE PowerPoint bar chart
               (right-click → Edit Data to change values; click a bar to recolour it; every text
               box is editable). Replaced each run.
 Side effects: none — reads two committed CSVs, never the database.
 
-Same design and checks as scripts/07_chart_l3.py (MASTER_PLAN Decision Log 2026-12-04): bars in
+Same design and checks as scripts/07_chart_l3.py (master_plan Decision Log 2026-12-04): bars in
 RANK order, coloured by channel [A] with the channel also written as text. Difference: the 3% / 5%
 floor lines are text, not drawn lines — a drawn line would not move with the chart once edited.
 Every number is read from the CSVs; none is typed in this file.
@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SCORING = REPO_ROOT / "exports" / "l3_scoring.csv"
 REACH = REPO_ROOT / "exports" / "l3_station_reach.csv"
 SIZES = REPO_ROOT / "exports" / "l2_segment_sizes.csv"
-OUT = REPO_ROOT / "docs" / "img" / "l3_targets_editable.pptx"
+OUT = REPO_ROOT / "docs" / "archive" / "v2_l3_targets_editable.pptx"   # historical v2 chart (moved 2026-12-06)
 
 ORDER = ["Station-only", "Core", "Time-only", "Route-only"]   # rank order (checked below)
 COLOUR = {"High": "1F5FAD", "Medium": "6FA6E8"}               # colour standard, same as the SVG

@@ -22,9 +22,9 @@
  Expected:     every check passes; then result tables L2-1 … L2-8
  Time:         roughly 10–20 min on Azure B1ms (Level 1 took ~5–10 min; this reads clean.trips
                about five times, Level 1 about three)
- Result recorded in: docs/analysis_results.md §2–§3, on 2026-12-02
+ Result recorded in: docs/4_analyse/analysis_results.md §2–§3, on 2026-12-02
 
- Definitions — all fixed in docs/MASTER_PLAN.md Decision Log on 2026-12-02, BEFORE this file was run
+ Definitions — all fixed in docs/project/master_plan.md Decision Log on 2026-12-02, BEFORE this file was run
  - Weekday            = day_of_week 2–6 (Mon–Fri; 1 = Sunday). Weekdays include public holidays.
  - S1 When (H1)       = weekday trip starting in hours 7–9 or 16–18 (07:00–09:59, 16:00–18:59).
    Sensitivity        = literal window, hours 7–8 or 16–17 (reported beside S1, never instead of it).

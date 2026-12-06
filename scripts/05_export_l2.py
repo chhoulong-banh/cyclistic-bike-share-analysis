@@ -20,7 +20,7 @@ licence and the project's private-handling policy.
 Design
 - Segment counts are exported as counts with yes/no flags, not percentages: Tableau computes
   S1–S4, the unique total and the shares, so the dashboard can be checked against
-  docs/analysis_results.md §2.
+  docs/4_analyse/analysis_results.md §2.
 - Only MEMBER corridors are exported (about 90 a year), not all ~248,000 station pairs:
   the dashboard shows the member corridors, and the full table stays in the database.
 - Two ready-to-chart files keep Tableau simple and the logic in SQL:

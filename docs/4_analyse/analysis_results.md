@@ -1,24 +1,24 @@
 # Analysis Results — Cyclistic Case Study
 
-Status: **Descriptive results recorded** — Levels 1–2 (§1–§2), the 2024 comparison (§3), Level 3 counts and the reviewed A1 station comparison (§6) · §4 scoring and §5 test proposal are **historical v2** · current v3 decision: [`v3_decision_support.md`](v3_decision_support.md)
+Status: **Descriptive results recorded** — Levels 1–2 (§1–§2), the 2024 comparison (§3), Level 3 counts and the reviewed A1 station comparison (§6) · §4 scoring and §5 test proposal are **historical v2** · current v3 decision: [`decision_support.md`](../6_act/decision_support.md)
 Tags: **[E]** number from a saved query · **[A]** analyst interpretation
 
-> **Current decision (v3, 2026-12-06):** gather prerequisites before selecting a pilot — see [`v3_decision_support.md`](v3_decision_support.md).
-> The descriptive figures in §1–§3 and the Level 3 counts remain reusable, subject to the limitations recorded in [`v3_phase1_audit.md`](v3_phase1_audit.md). The §4 channel ranking, the assumption that Cyclistic controls the stations, and the §5 proposed test and rollout are **historical v2 material, not current conclusions**.
+> **Current decision (v3, 2026-12-06):** gather prerequisites before selecting a pilot — see [`decision_support.md`](../6_act/decision_support.md).
+> The descriptive figures in §1–§3 and the Level 3 counts remain reusable, subject to the limitations recorded in [`audit.md`](audit.md). The §4 channel ranking, the assumption that Cyclistic controls the stations, and the §5 proposed test and rollout are **historical v2 material, not current conclusions**.
 
 **Rules for every number in this file**
-- Each number comes from the saved query named in its section, with the run date. Numbers worked out by hand or in a chat are never recorded here (Evidence rule, `docs/CODING_STANDARDS.md`).
-- **Trips, not riders.** Unless otherwise stated, trip shares use **valid 2025 bike trips of the stated rider label**. Station tables count **station touches**, not distinct trips; the 2024 comparisons are labelled separately. Cleaning removed 5.7% of casual vs 2.7% of member trips (`docs/data_notes.md` §9).
+- Each number comes from the saved query named in its section, with the run date. Numbers worked out by hand or in a chat are never recorded here (Evidence rule, `docs/project/standards.md`).
+- **Trips, not riders.** Unless otherwise stated, trip shares use **valid 2025 bike trips of the stated rider label**. Station tables count **station touches**, not distinct trips; the 2024 comparisons are labelled separately. Cleaning removed 5.7% of casual vs 2.7% of member trips (`docs/2_prepare/data_notes.md` §9).
 - **Labels, not verified customer identities.** "Casual" and "member" refer to the exported `member_casual` values. Their mapping to pass types and trip-time status remains unresolved (audit G2); staff or test activity may remain after the specified cleaning exclusions (G3).
 - Times are Chicago local; hour, weekday and month come from the trip's start.
-- The original hypotheses and thresholds are recorded in `docs/project_charter.md` §6. Later amendments — including the H1 window, chosen after the Level 1 hour profile had been inspected — are disclosed with their dates in [`v3_ask_addendum.md`](v3_ask_addendum.md) §3. Verdicts are recorded here, never written back into the charter.
+- The original hypotheses and thresholds are recorded in `docs/1_ask/project_charter.md` §6. Later amendments — including the H1 window, chosen after the Level 1 hour profile had been inspected — are disclosed with their dates in [`decision_brief.md (Part 2)`](../1_ask/decision_brief.md) §3. Verdicts are recorded here, never written back into the charter.
 
 ---
 
 ## 1. Level 1 — How do casual riders and members ride differently? (2025)
 
-Source: [`sql/04_analyse_l1.sql`](../sql/04_analyse_l1.sql) · run 2026-12-01 on Azure PostgreSQL 18.6 · built-in checks 3a–3d passed (summary = all 10,983,564 clean trips, medians verified).
-Dashboard data: [`exports/`](../exports/) via [`scripts/04_export_l1.py`](../scripts/04_export_l1.py), exported 2026-12-01 (40,394 + 28 rows; recomputing §1.1 from the CSVs gives the same values).
+Source: [`sql/04_analyse_l1.sql`](../../sql/04_analyse_l1.sql) · run 2026-12-01 on Azure PostgreSQL 18.6 · built-in checks 3a–3d passed (summary = all 10,983,564 clean trips, medians verified).
+Dashboard data: [`exports/`](../../exports) via [`scripts/04_export_l1.py`](../../scripts/04_export_l1.py), exported 2026-12-01 (40,394 + 28 rows; recomputing §1.1 from the CSVs gives the same values).
 Dashboard: [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride), page 1 *1. How they ride* (v2 2026-12-01, text updated 2026-12-02; check values match §1.2).
 
 ### 1.1 H3 verdict — not confirmed (2 of 3 parts pass) [E]
@@ -108,17 +108,17 @@ Hour 17 means starts from 17:00 through 17:59; the 11.0% figure uses **all casua
 ### 1.4 Limits of these numbers
 - Trip shares, not people: a few frequent casual riders can make up many trips (no rider IDs).
 - Behaviour is not intent: a trip that looks like a member trip does not show the rider would buy a membership (charter §9).
-- Weekdays include US public holidays (`docs/data_notes.md` §10).
+- Weekdays include US public holidays (`docs/2_prepare/data_notes.md` §10).
 
 ### 1.5 H1 window decision history
-- The original "07:00–09:00 / 16:00–18:00" wording left the endpoint interpretation ambiguous. On 2026-12-02, after M5 had been seen, the wider start-hour window (7–9 and 16–18) was selected. The narrow reading (7–8 and 16–17) remains beside it as sensitivity evidence. See the [Ask addendum](v3_ask_addendum.md) §3; this is no longer a pending decision.
+- The original "07:00–09:00 / 16:00–18:00" wording left the endpoint interpretation ambiguous. On 2026-12-02, after M5 had been seen, the wider start-hour window (7–9 and 16–18) was selected. The narrow reading (7–8 and 16–17) remains beside it as sensitivity evidence. See the [Ask addendum](../1_ask/decision_brief.md) §3; this is no longer a pending decision.
 
 ---
 
 ## 2. Level 2 — Which casual trips already look like member trips? (2025)
 
-Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) · run 2026-12-02 on Azure PostgreSQL 18.6 · built-in checks 4a–4g passed (all 10,983,564 clean trips covered).
-Definitions: recorded in the MASTER_PLAN Decision Log on 2026-12-02, before the Level 2 run — H1 window, corridor rule, segments S1–S4, H2 denominator. The H1 window was nevertheless chosen **after** the Level 1 hour profile had been seen.
+Source: [`sql/05_analyse_l2.sql`](../../sql/05_analyse_l2.sql) · run 2026-12-02 on Azure PostgreSQL 18.6 · built-in checks 4a–4g passed (all 10,983,564 clean trips covered).
+Definitions: recorded in the master_plan Decision Log on 2026-12-02, before the Level 2 run — H1 window, corridor rule, segments S1–S4, H2 denominator. The H1 window was nevertheless chosen **after** the Level 1 hour profile had been seen.
 Window definitions: **wide** = weekday starts 07:00–09:59 or 16:00–18:59 (start hours 7–9, 16–18); **narrow** = weekday starts 07:00–08:59 or 16:00–17:59 (start hours 7–8, 16–17). In §2.1–§2.2, percentage denominators are all valid 2025 trips of the respective rider label, unless otherwise stated.
 Dashboard: same workbook, page 2 *2. When and where* (published 2026-12-02; check values match §2.1–§2.3 and §3). On the dashboard the decided window is called *wide* and the literal window *narrow*.
 
@@ -145,7 +145,7 @@ Dashboard: same workbook, page 2 *2. When and where* (published 2026-12-02; chec
 | Overlap S2 and S3 | 16,949 | 0.9 | 2.1 |
 
 Coverage: 90.1% of casual trips have a station at one end or both; 62.8% can be judged on corridors (both stations, not a round trip).
-**Literal-window sensitivity** (hours 7–8, 16–17; source [`exports/l2_segment_sizes.csv`](../exports/l2_segment_sizes.csv) via [`scripts/05_export_l2.py`](../scripts/05_export_l2.py), 2026-12-02):
+**Literal-window sensitivity** (hours 7–8, 16–17; source [`exports/l2_segment_sizes.csv`](../../exports/l2_segment_sizes.csv) via [`scripts/05_export_l2.py`](../../scripts/05_export_l2.py), 2026-12-02):
 
 | Segment | Casual trips | % of casual trips | % of member trips |
 |---|---:|---:|---:|
@@ -223,7 +223,7 @@ Each trip counts once at its start station and once at its end station; a same-s
 - System-wide hour and month profiles do not establish station-specific timing or seasonality. Those profiles remain **not assessed** (A2 deferred). The 11.8% S2 share covers all 22 stations, not the 16-station repeated-selection shortlist in §6; that shortlist's distinct-trip coverage has not been calculated.
 
 ## 3. Stability — 2024 beside 2025 [E]
-Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same rules applied to each year's own data (Decision Log 2026-12-02) · held = same verdict in both years.
+Source: [`sql/05_analyse_l2.sql`](../../sql/05_analyse_l2.sql) (L2-7, L2-8) · same rules applied to each year's own data (Decision Log 2026-12-02) · held = same verdict in both years.
 
 | Measure | 2024 | Verdict | 2025 | Verdict | Status |
 |---|---:|---|---:|---|---|
@@ -235,16 +235,16 @@ Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same
 | H3 median gap, minutes (≥ 5) | 3.75 | FAIL | 3.15 | FAIL | held |
 
 H2 station set: 18 stations in 2024, 22 in 2025, 16 in both.
-Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.csv`](../exports/l2_member_corridors.csv), 2026-12-02). Not one of the H1–H3 measures; recorded as context. The drop may reflect changed routes or station renaming between years (raw check R9: station IDs re-coded in 2025).
+Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.csv`](../../exports/l2_member_corridors.csv), 2026-12-02). Not one of the H1–H3 measures; recorded as context. The drop may reflect changed routes or station renaming between years (raw check R9: station IDs re-coded in 2025).
 **Interpretation [A]:** the six specified verdicts agreed across 2024 and 2025. This supports consistency for those measures across the two observed years; it does not establish lasting patterns or predict a future campaign period. Each year's station set was selected independently. Repeated selection does not establish stable activity volumes; the approved station-level extension is reported separately in §6.
 
 ---
 
 ## 4. [Historical v2] Level 3 — Which segments are the strongest conversion targets? (2025)
 
-> **Historical v2 scoring — superseded as the current decision basis.** The channel scores, size floors and ranking below rest on assumed reachability (including that Cyclistic controls the stations) and are not current conclusions. The piece counts and station reach remain reusable descriptive figures. Current decision: [`v3_decision_support.md`](v3_decision_support.md).
+> **Historical v2 scoring — superseded as the current decision basis.** The channel scores, size floors and ranking below rest on assumed reachability (including that Cyclistic controls the stations) and are not current conclusions. The piece counts and station reach remain reusable descriptive figures. Current decision: [`decision_support.md`](../6_act/decision_support.md).
 
-Source: [`sql/06_analyse_l3.sql`](../sql/06_analyse_l3.sql) (checks 3a–3d passed: pieces match Level 2 exactly) and [`scripts/06_score_l3.py`](../scripts/06_score_l3.py) → [`exports/l3_scoring.csv`](../exports/l3_scoring.csv), [`exports/l3_station_reach.csv`](../exports/l3_station_reach.csv) · SQL run 2026-12-03, scoring re-run 2026-12-04 · criterion v2 and its amendments fixed in the MASTER_PLAN Decision Log on 2026-12-03, **before** the run.
+Source: [`sql/06_analyse_l3.sql`](../../sql/06_analyse_l3.sql) (checks 3a–3d passed: pieces match Level 2 exactly) and [`scripts/06_score_l3.py`](../../scripts/06_score_l3.py) → [`exports/l3_scoring.csv`](../../exports/l3_scoring.csv), [`exports/l3_station_reach.csv`](../../exports/l3_station_reach.csv) · SQL run 2026-12-03, scoring re-run 2026-12-04 · criterion v2 and its amendments fixed in the master_plan Decision Log on 2026-12-03, **before** the run.
 Method: the four Level 2 segments overlap, so casual trips are split into **non-overlapping pieces** (each trip counted once; called *segments* in the final report and charts). Size and reachability are shown side by side and **never combined**. Reachability can't be observed in trip data, so it is scored from proxies, and the channel score is an assumption **[A]**.
 
 ### 4.1 Scoring [E] (channel [A])
@@ -259,7 +259,7 @@ Method: the four Level 2 segments overlap, so casual trips are split into **non-
 
 ### 4.2 What it means [A]
 1. **Station-only ranks first at both size floors**, so the floor choice doesn't change the leader. At the 3% floor, Core ties with it. The rule reports the tie instead of breaking it on size, so **Moreno decides**.
-2. **In practice, the two leaders share one channel.** A campaign at the 22 member-heavy stations reaches **226,128 casual trips (11.8%)**: 147,530 Station-only trips plus 78,598 Core trips at those stations. Only 3,914 Core trips (0.2%) are on corridors away from those stations ([`l3_station_reach.csv`](../exports/l3_station_reach.csv)). *This is the analyst's recommendation, not the rule's output.*
+2. **In practice, the two leaders share one channel.** A campaign at the 22 member-heavy stations reaches **226,128 casual trips (11.8%)**: 147,530 Station-only trips plus 78,598 Core trips at those stations. Only 3,914 Core trips (0.2%) are on corridors away from those stations ([`l3_station_reach.csv`](../../exports/l3_station_reach.csv)). *This is the analyst's recommendation, not the rule's output.*
 3. **The biggest piece is held back by an assumption, not by the data.** Time-only is 21.1% of casual trips, nearly three times Station-only, and it passes every data test. It ranks lower only because reaching riders by time of day assumes **app data Cyclistic hasn't shown it has**. If it does, Time-only ties for first. That's the first question to put to Moreno.
 4. **Route-only has low volume after overlaps are removed.** It has the second-lowest share touching the busiest-casual stations, but that proxy establishes neither customer identity nor opportunity quality. It represents 0.4% of casual trips, and its count roughly halved between the two years. Most member-corridor trips already start or end at member-heavy stations.
 
@@ -267,64 +267,20 @@ Method: the four Level 2 segments overlap, so casual trips are split into **non-
 - **Trips, not riders.** 11.8% of trips isn't 11.8% of casual riders, and member-like riding doesn't show an intention to buy a membership.
 - **Channel scores are judgement [A]**, fixed before the run, with one line of reasoning each in `l3_scoring.csv`. "Employer offer" fits most of the 22 stations (West Loop / River North), but some are in Hyde Park (university) and Lakeview.
 - The **size floors (3%, 5%) and stability bands are judgement thresholds**, fixed before the run. Both floors are reported.
-- **Busiest-casual list (historically named `tourist`):** no matching Navy Pier row was found in the 2024 export ([data_notes §11](data_notes.md)). Its physical absence is not established. This limits cross-year location comparability; the historical gate used 2025. See §6 for the A1 matching caveats.
+- **Busiest-casual list (historically named `tourist`):** no matching Navy Pier row was found in the 2024 export ([data_notes §11](../2_prepare/data_notes.md)). Its physical absence is not established. This limits cross-year location comparability; the historical gate used 2025. See §6 for the A1 matching caveats.
 - **No conversion data:** nothing here measures who actually signs up. That's what the test (§5) is for.
 
 ---
 
-## 5. [Historical v2] Level 3 — How Moreno could test it [A]
+## 5. [Historical v2] Level 3 test proposal — moved
 
-> **Historical v2 test proposal — superseded as the current decision basis.** It made choices that belong to Moreno (timing, station split, offer, channel) and assumed station control. It is not a current recommendation. Current decision: [`v3_decision_support.md`](v3_decision_support.md).
-
-Everything in this section is a **proposal to Moreno**: design choices and assumptions, not results. She decides whether, when and how to run it. No new numbers: every figure is from §1–§4.
-
-### 5.1 What the test must answer
-*Does a conversion offer turn more casual riders into annual members than no offer?* §4 shows **where** member-like casual riding happens. It cannot show who would **buy** — that is why a test is needed.
-
-### 5.2 Step 1 — one question before anything else
-Ask the product team: **can the app message riders by time of day, and link trips to accounts (internally, anonymised)?** It costs one question, and the answer decides whether a later app test (§5.4) is possible at all. It does not delay Test 1.
-
-### 5.3 Test 1 — stations first
-**Why stations first:** Cyclistic controls its stations, so this test can start now without waiting on any other capability. [A] A physical presence where riders already ride may also build loyalty better than a digital message — a belief this test helps check, not a finding.
-
-| Element | Proposal [A] | Why |
-|---|---|---|
-| **Unit** | Stations, not riders | Trip data has no rider IDs, so riders can't be randomised; stations can |
-| **Where** | The 22 member-heavy stations — they reach 226,128 casual trips (11.8%; §4.2) | The top-ranked pieces (Station-only, Core) share this channel |
-| **Groups** | Stations split into **matched pairs** (similar casual volume, same area); one of each pair chosen at random for the offer | Only 22 stations, so pairing reduces luck in the split; area matching keeps West Loop / River North and Hyde Park balanced (§2.5) |
-| **Offer** | Signage + in-app message at treatment stations (channel [A], §4.1) | The channel the scoring assumed |
-| **Timing** | Within **Jun–Aug** | 47.5% of casual trips happen then (§1) |
-| **Periods** | A pre-period with no offer, then the offer period of the same length, compared as **difference-in-differences** | Removes seasonal trends that hit both groups |
-| **Spillover** | Pairs far enough apart that riders are unlikely to pass both | A control station that sees the offer weakens the test |
-
-### 5.4 Test 2 — app, later and only if Step 1 says yes
-If the app can message by time of day and link trips to accounts, the **Time-only** piece (21.1%, the biggest; §4.2 point 3) becomes reachable, and riders can be randomised at account level — a stronger test than 22 stations. Run it in a **later period**, never at the same time as Test 1.
-**Never run both at once on the same riders:** a rider who sees the sign *and* gets the app message can't be credited to either offer, and splitting 22 stations into four groups leaves too few to trust. The two tests answer different questions — *does place work?* and *does timing work?* — so run them one after the other.
-
-### 5.5 Success metric — fixed before launch
-- **Primary:** new annual memberships from casual riders whose recent trips started at treatment stations, compared with control stations. **This needs Cyclistic's account data (§5.6); the trip data can't measure it.**
-- **Guardrail:** casual trips at treatment stations must not fall by more than an agreed amount relative to controls — pushing conversion could put off riders who don't want to commit.
-- **Decision rule:** the minimum lift worth paying for, the guardrail limit, and the test length needed to detect them are **set by Moreno with finance before launch** — they depend on today's conversion rate and the value of a member, which this analysis doesn't have. They are not changed after results are seen (same rule as the hypotheses).
-
-### 5.6 Data Cyclistic needs (this analysis doesn't have it)
-| Data | Why it's needed | Unlocks |
-|---|---|---|
-| Casual-to-member conversion events, with date | No primary metric without it | Both tests |
-| Link between trips and accounts (internal, anonymised) | Trips → riders: is 11.8% of trips many riders or a few frequent ones? | Size in riders, not trips |
-| App messaging by time and place | Decides whether Time-only is reachable | Test 2; may change the ranking |
-| Records of who saw the offer | Shows who was actually exposed | Cleaner effect estimate |
-| Current conversion rate and member value (finance) | Sets the minimum lift and test length | §5.5 decision rule |
-
-### 5.7 Limits
-- Test 1 measures conversions **near** the offer, not caused by seeing it; without exposure records the effect will look smaller than it is.
-- 22 stations make a small test. If pairs can't be matched well, the result may be inconclusive — report that rather than stretch it.
-- Trips, not riders, until the account link exists.
+The superseded v2 test proposal is in [`docs/archive/v2_test_proposal.md`](../archive/v2_test_proposal.md). Section numbers are kept so references to §6 stay valid.
 
 ---
 
 ## 6. v3 A1 — Candidate stations across 2024 and 2025 [E]
 
-Sources: [`scripts/09_v3_a1_station_sets.py`](../scripts/09_v3_a1_station_sets.py), run by the owner on 2026-12-06, produced [`v3_a1_station_sets.csv`](../exports/v3_a1_station_sets.csv) and [`v3_a1_set_summary.csv`](../exports/v3_a1_set_summary.csv). The console record is partial. Built-in anchors matched the recorded member-heavy set sizes; that establishes consistency with v2, not independent proof that the input exports are correct. Synthetic QA tests the script's designed cases, not real-data provenance.
+Sources: [`scripts/09_v3_a1_station_sets.py`](../../scripts/09_v3_a1_station_sets.py), run by the owner on 2026-12-06, produced [`v3_a1_station_sets.csv`](../../exports/v3_a1_station_sets.csv) and [`v3_a1_set_summary.csv`](../../exports/v3_a1_set_summary.csv). The console record is partial. Built-in anchors matched the recorded member-heavy set sizes; that establishes consistency with v2, not independent proof that the input exports are correct. Synthetic QA tests the script's designed cases, not real-data provenance.
 
 ### 6.1 Two comparisons, not a campaign ranking
 
@@ -336,7 +292,7 @@ Sources: [`scripts/09_v3_a1_station_sets.py`](../scripts/09_v3_a1_station_sets.p
 | Member-heavy | 18 | 22 | 16 | 6 | 2 |
 | Busiest-casual | 10 | 10 | 9 | 1 | 1 |
 
-The two sets share **0 stations in each year**. This is station-name overlap, not trip overlap: a trip could touch one station in each set. The proposed place shortlists are the 16 member-heavy and 9 busiest-casual names selected in both years, listed in the [decision support](v3_decision_support.md) §5. This is a candidate-screening choice, not a measured conversion advantage. The 2025-only candidates remain visible in the exports.
+The two sets share **0 stations in each year**. This is station-name overlap, not trip overlap: a trip could touch one station in each set. The proposed place shortlists are the 16 member-heavy and 9 busiest-casual names selected in both years, listed in the [decision support](../6_act/decision_support.md) §5. This is a candidate-screening choice, not a measured conversion advantage. The 2025-only candidates remain visible in the exports.
 
 ### 6.2 Recorded activity changes at the same names
 
@@ -358,12 +314,12 @@ These are descriptive changes under the recorded names. They do not explain caus
 - Exact-name continuity does not itself verify continuity of location or service. Selection changes can reflect rank or member-share threshold crossings; no threshold-sensitivity analysis was performed.
 - Station touches can be added as touches, not as distinct trips. The 226,128 trips (11.8%) in §2 cover **all 22** member-heavy stations selected in 2025. Distinct-trip coverage for the 16-station shortlist and the busiest-casual shortlist has **not been calculated**.
 - A1 compares years at station level; it does not assess station-specific hours or seasonality. A2 remains deferred. System-wide timing in §1 cannot be assigned to individual stations.
-- Rider-label meaning and publisher-processing gaps remain limitations; see [audit G2–G3](v3_phase1_audit.md). No finding here establishes visitor identity, unique audience size, purchase intent or conversion propensity.
+- Rider-label meaning and publisher-processing gaps remain limitations; see [audit G2–G3](audit.md). No finding here establishes visitor identity, unique audience size, purchase intent or conversion propensity.
 
 ### 6.4 What changes in the recommendation [A]
 
 Both place sets remain candidates alongside the system-wide timing opportunity. Repeated selection provides a historical screening input; the activity changes and matching gaps prevent interpreting it as stable demand. Neither set is ranked above the other on conversion potential.
 
-The current recommendation is **outcome (b): gather prerequisites before selecting a pilot**. Membership measurement, delivery and permissions, station access/capacity, and costs/economics could change the choice. The hypothetical next-check plan and the full candidate lists are in [`v3_decision_support.md`](v3_decision_support.md). It is decision support for this case study, not an instruction to implement a campaign or contact actual teams.
+The current recommendation is **outcome (b): gather prerequisites before selecting a pilot**. Membership measurement, delivery and permissions, station access/capacity, and costs/economics could change the choice. The hypothetical next-check plan and the full candidate lists are in [`decision_support.md`](../6_act/decision_support.md). It is decision support for this case study, not an instruction to implement a campaign or contact actual teams.
 
 **AI use (2026-12-06):** Claude prepared A1 and drafted its interpretation; the owner ran it. Codex generated the simulated stakeholder challenges and, on the owner's direct implementation instruction, applied the reviewed corrections and this A1 summary to this file. Source matching and preservation checks are documentation QA, not independent human validation or a new analytical run.

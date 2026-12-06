@@ -1,6 +1,6 @@
 # AI Usage Log
 
-> v3 attribution correction (2026-12-06): Rows 35-40 retain Claude's original account, but their references to owner-authored challenges and errors caught by owner review are overstated. Codex generated the simulated stakeholder reviews; the owner directed the exercise and relayed updates. Approval wording drafted by an AI is distinct from an actual owner instruction. This conversation does not independently verify which drafted approvals were relayed to Claude. The owner now explicitly authorises this checkpoint commit, not Phase 2. See [review handoff](docs/v3_review_handoff.md).
+> v3 attribution correction (2026-12-06): Rows 35-40 retain Claude's original account, but their references to owner-authored challenges and errors caught by owner review are overstated. Codex generated the simulated stakeholder reviews; the owner directed the exercise and relayed updates. Approval wording drafted by an AI is distinct from an actual owner instruction. This conversation does not independently verify which drafted approvals were relayed to Claude. The owner now explicitly authorises this checkpoint commit, not Phase 2. See [review handoff](docs/project/working_rules.md).
 
 > Ask rows are DRAFT — review wording and fill "Time saved/lost".
 

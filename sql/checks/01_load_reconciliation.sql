@@ -14,7 +14,7 @@
                     (if the window is on another database, the guard below STOPS it)
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
  Expected:     total 11,413,562 (= R1); 24 files; every file's latest status = ok
- Result recorded in: docs/data_notes.md §8, on 2026-11-30
+ Result recorded in: docs/2_prepare/data_notes.md §8, on 2026-11-30
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.
@@ -43,7 +43,7 @@ SELECT count(DISTINCT src_file)     AS files,
 FROM raw.load_log;
 -- Example (actual run, 2026-12-01):  files = 24 | attempts = 24 | ok_attempts = 24  (each file loaded once)
 
--- 3. Latest attempt per file: rows in CSV vs rows loaded (compare with docs/raw_checks_results.md R1)
+-- 3. Latest attempt per file: rows in CSV vs rows loaded (compare with docs/2_prepare/raw_checks_results.md R1)
 SELECT DISTINCT ON (src_file)
        src_file, csv_rows, rows_loaded, status, logged_at
 FROM raw.load_log

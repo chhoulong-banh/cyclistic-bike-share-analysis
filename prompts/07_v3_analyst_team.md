@@ -15,7 +15,7 @@ scope choices vs assumptions vs unknowns, measurement caveats, boundaries. Cite 
 figure. Write no file until I say "approve".
 ```
 **What to check:** figures in the brief carry a source or are left out; scope choices are not recorded as assumptions; approval is not recorded before it is given; options compare targeting opportunities separately from delivery mechanisms; "insufficient evidence" is an allowed outcome.
-**Used for:** `docs/v3_decision_brief.md` · `ai_log.md` row 35.
+**Used for:** `docs/1_ask/decision_brief.md` · `ai_log.md` row 35.
 
 ## 2. Phase 1 — audit of earlier work (keep / rework / drop)
 **Prompt template**
@@ -40,4 +40,4 @@ do not rank possible explanations without evidence, and keep every qualification
 licence (for example non-commercial use). Do not expand the analytical dataset.
 ```
 **What to check:** findings separate what the page says from what it does not; summaries keep the licence's qualifications; cleaning steps are not presented as resolving the publisher's processing.
-**Used for:** `docs/v3_phase1_audit.md` §4 · `ai_log.md` row 40.
+**Used for:** `docs/4_analyse/audit.md` §4 · `ai_log.md` row 40.

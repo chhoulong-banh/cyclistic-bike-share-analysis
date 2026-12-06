@@ -108,13 +108,13 @@ No AI check here is independent human validation.
 **Sources for each figure.**
 | Figures | Source |
 |---|---|
-| 2025 trip counts (5,399,823 = 1,915,756 casual + 3,484,067 member) | `docs/analysis_results.md` §1.2 (M1) |
-| Reconciliation (11,413,562 rows), cleaning shares, G1–G3 | `docs/data_notes.md` §9, §12 |
-| §2 shares and medians; §3 test results and 2024 comparison | `exports/l2_scorecard.csv`; `docs/analysis_results.md` §1–§3 |
-| 26.6–33.5%, 508,805–641,409, 4.3% / 3.2% | `exports/l2_segment_sizes.csv`; `docs/analysis_results.md` §2.2 |
+| 2025 trip counts (5,399,823 = 1,915,756 casual + 3,484,067 member) | `docs/4_analyse/analysis_results.md` §1.2 (M1) |
+| Reconciliation (11,413,562 rows), cleaning shares, G1–G3 | `docs/2_prepare/data_notes.md` §9, §12 |
+| §2 shares and medians; §3 test results and 2024 comparison | `exports/l2_scorecard.csv`; `docs/4_analyse/analysis_results.md` §1–§3 |
+| 26.6–33.5%, 508,805–641,409, 4.3% / 3.2% | `exports/l2_segment_sizes.csv`; `docs/4_analyse/analysis_results.md` §2.2 |
 | 226,128 / 11.8% | `exports/l3_station_reach.csv` |
 | Shortlists, touch counts, member shares, changes | `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv` |
-| Decision, unknowns, prerequisite plan | `docs/v3_decision_support.md` |
+| Decision, unknowns, prerequisite plan | `docs/6_act/decision_support.md` |
 
 **Dashboard:** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). Its labels are under revision.
 
