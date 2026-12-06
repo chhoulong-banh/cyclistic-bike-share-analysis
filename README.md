@@ -21,7 +21,7 @@ Other files link here instead of repeating it ([standards §3](docs/project/stan
 | Process | ✅ 10,983,564 clean trips (reused, not re-run) |
 | Analyse | ✅ Levels 1–2 and the 2024 comparison · station comparison (A1) run by the owner · station-level timing (A2) **deferred** |
 | Act | ✅ Decision confirmed: gather prerequisites before selecting a pilot |
-| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** page 2 updated by the owner; open: station axis still says *Casual station touches*, test table and small print cut off, *Jun-Aug* row not renamed · ⬜ **Deck** still the v2 version · ⬜ AI log and prompts (recent work) · ⬜ final check, dry run, version labels removed |
+| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** page 2 updated by the owner; open: station axis still says *Casual station touches*, test table and small print cut off, *Jun-Aug* row not renamed · ⬜ **Deck** still the v2 version · ✅ AI log (rows 42–55) and prompts grouped by step · ⬜ final check, dry run, version labels removed |
 
 **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (comparison only). **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). **Plan and decision log:** [`docs/project/master_plan.md`](docs/project/master_plan.md). Earlier versions: branch `v2-junior-to-senior-ai` (v2), `archive/v1-guided-junior` (v1).
 
@@ -137,7 +137,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | `exports/v3_a1_set_summary.csv` | Station comparison (A1): set sizes, selected in both years / one year, overlap, unmatched names | Analyse |
 | **AI evidence** | | |
 | [`ai_log.md`](ai_log.md) | Every material AI use: task, check, issue found | All |
-| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, `06_act.md`, `07_v3_analyst_team.md`) | All |
+| [`prompts/`](prompts/README.md) | Reusable prompt templates by phase (`01_ask.md`, `02_prepare.md`, `03_process.md`, `04_analyse.md`, `05_share.md`, `06_act.md`) and project-wide `00_project.md` | All |
 | **Config** | | |
 | `requirements.txt` | Python packages and which script uses each | All |
 | `.env.example` | Template for database settings → copy to `private/.env` | All |

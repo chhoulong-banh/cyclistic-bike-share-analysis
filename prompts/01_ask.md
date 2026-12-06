@@ -46,3 +46,21 @@ For each hypothesis:
 Return keep / merge / drop with one-line reasons.
 ```
 **What to check:** each kept hypothesis has a decision attached and a measurable threshold; dropped ones are logged in the Decision Log.
+
+## 4. Kick-off questions and a decision brief
+**Phase / task:** Ask — frame the decision with the stakeholder before any analysis.
+**Used for:** [`decision_brief.md`](../docs/1_ask/decision_brief.md) · [ai_log](../ai_log.md) rows 35, 39 · moved from the former `07_v3_analyst_team.md`
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Act as the senior analyst. Before any analysis, send <5–7> kick-off questions to <stakeholder>.
+For each question, say what would change in the analysis if the answer were X or Y.
+Do not answer for the stakeholder; record "don't know" as an unresolved unknown with a hypothetical owner.
+Label scenario choices separately from facts and assumptions.
+From the answers, draft a one-page decision brief: decision question and allowed outcomes,
+audience perspectives, criteria fixed before analysis (qualitative, no scores), evidence status,
+scope choices vs assumptions vs unknowns, measurement caveats, boundaries. Cite no unverified
+figure. Write no file until I say "approve".
+```
+**What to check:** figures in the brief carry a source or are left out; scope choices are not recorded as assumptions; approval is not recorded before it is given; options compare targeting opportunities separately from delivery mechanisms; "insufficient evidence" is an allowed outcome.

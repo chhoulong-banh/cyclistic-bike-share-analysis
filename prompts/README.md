@@ -10,10 +10,10 @@ Format per prompt:
 
 | Phase | File |
 |---|---|
+| Project-wide (plan, standards, repository, AI record) | `00_project.md` |
 | Ask | `01_ask.md` |
 | Prepare | `02_prepare.md` |
 | Process | `03_process.md` |
 | Analyse | `04_analyse.md` |
 | Share | `05_share.md` |
 | Act | `06_act.md` |
-| v3 analyst team (Phase 0–1) | `07_v3_analyst_team.md` |

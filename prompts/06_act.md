@@ -19,7 +19,7 @@ Rank findings by severity with the smallest fix for each. Fix nothing until I ap
 
 ## 2. Turn findings into a decision for a non-technical audience
 **Phase / task:** Act — write the recommendation and the ask.
-**Used for:** report §5 "Top three recommendations", deck slides 7 and 9
+**Used for:** *historical (v2)* — the superseded v2 report §5 and deck slides 7 and 9; the current decision uses prompt 4 below
 
 **Prompt template**
 ```
@@ -32,7 +32,7 @@ Mark assumptions [A]. Keep to <word limit>; say what you cut.
 
 ## 3. One chart design in every format
 **Phase / task:** Act — the same chart as a report image and as an editable slide.
-**Used for:** [`scripts/07_chart_l3.py`](../scripts/07_chart_l3.py), [`scripts/08_chart_l3_pptx.py`](../scripts/08_chart_l3_pptx.py) · [ai_log](../ai_log.md) row 32
+**Used for:** *historical (v2)* — [`scripts/07_chart_l3.py`](../scripts/07_chart_l3.py), [`scripts/08_chart_l3_pptx.py`](../scripts/08_chart_l3_pptx.py), charts now in [`docs/archive/`](../docs/archive/v2_l3_targets.svg) · [ai_log](../ai_log.md) row 32
 
 **Prompt template**
 ```
@@ -42,3 +42,20 @@ footnote in both. Read every number from the files; stop without writing if the 
 longer matches the design (<checks>). Render both and show me before saving.
 ```
 **What to check:** the two renders say the same thing; a deliberately broken input makes the script stop; colours follow the standard.
+
+## 4. Decision support with an explicit outcome rule
+**Phase / task:** Act — choose between "conditional pilot", "gather prerequisites first" and "insufficient evidence".
+**Used for:** [`decision_support.md`](../docs/6_act/decision_support.md) · [ai_log](../ai_log.md) row 45
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Using only saved evidence, list the candidate opportunities (unranked) with what supports each
+and its limits. List the unknowns that could change the choice and which function would hold
+each. Apply the rule: propose a conditional pilot only if the missing inputs could not change
+which opportunity is selected; otherwise recommend gathering prerequisites first; if no traced
+finding supports a targeting choice, say the evidence is insufficient. Give a hypothetical,
+ordered prerequisite plan (no outreach) and what would change the recommendation. State
+coverage figures for the exact set they were computed on.
+```
+**What to check:** no figure is applied to a different set than it was computed on; the outcome follows the rule, not preference; nothing implies an approved campaign.

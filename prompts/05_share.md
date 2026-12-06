@@ -85,3 +85,50 @@ publication and which creates a new one; which settings exist only on the websit
 numbered step, not in troubleshooting. Fix the final name once.
 ```
 **What to check:** the profile has exactly one viz; every page is reachable from the link.
+
+## 7. Rewrite a report around a decision, under a word limit
+**Phase / task:** Share — make the final report match the approved decision.
+**Used for:** [`final_report.md`](../docs/5_share/final_report.md) · [ai_log](../ai_log.md) row 50
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Rewrite <report> to lead with <approved decision>. Use only figures from <saved sources>; give
+each figure its unit and denominator; define every rule a number depends on. Replace
+<superseded recommendation> with <current options>, unranked, and state what would change the
+decision. Keep the body under <word limit> by cutting wording, not findings or conditions.
+Describe who did what (AI drafting, AI review, owner decisions) without claiming human
+verification that didn't happen. Then list every figure with its source.
+```
+**What to check:** every number is found word for word in a saved source (or its parts are shown); no superseded claim remains; the word count is measured on the body only.
+
+## 8. Regenerate a Word copy and inspect every page
+**Phase / task:** Share — rebuild the Word version from the approved Markdown.
+**Used for:** [`final_report.docx`](../docs/5_share/final_report.docx) · [ai_log](../ai_log.md) row 51
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Before replacing <file.docx>: compare it with the last version you produced (git and file
+metadata); if the owner may have edited it, stop and ask. Back it up. Build the Word copy from
+<approved .md> without changing content; keep the existing page size, font and colours.
+Render every page and fix layout defects (tables split across pages, stranded lead-in lines,
+missing spacing). Confirm the text matches the source word for word, with tables and links.
+```
+**What to check:** the word-for-word comparison passes; every page was looked at, not just the first; layout fixes don't change content.
+
+## 9. A beginner-friendly guide for a tool the reader has never used
+**Phase / task:** Share — instructions the owner can follow in Tableau.
+**Used for:** [`dashboard_update_guide.md`](../docs/5_share/dashboard_update_guide.md) · [ai_log](../ai_log.md) row 53
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Write instructions for someone who has never used <tool> and doesn't know this project.
+Start with what they are changing and why, a word list and a sketch of the screen. Split the
+work into small jobs; one action per step; exact text to type; what they should see after
+each step; what to do if stuck. Only include changes the audience needs. Use only fields the
+tool can actually offer in that place (check what is in the view). Mark anything you couldn't
+verify. Start with a backup that is tested by reopening it.
+```
+**What to check:** the reader can follow it without asking; each step has a "you should see"; no step depends on project jargon.

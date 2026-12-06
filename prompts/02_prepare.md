@@ -52,3 +52,18 @@ Here are the scripts: <list>.
 Then list the tests that would prove it: wrong order, missing permission, run twice.
 ```
 **What to check:** test it on a genuinely empty database, not your own setup; every failure message says what to do next and never prints secrets.
+
+## 4. Check the publisher's documentation (read-only)
+**Phase / task:** Prepare — confirm licence terms and field definitions at the source.
+**Used for:** [`data_notes.md`](../docs/2_prepare/data_notes.md) §12 · [`audit.md`](../docs/4_analyse/audit.md) §4 · [ai_log](../ai_log.md) rows 40, 49 · moved from the former `07_v3_analyst_team.md`
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Check the publisher's own pages for <licence> and <field definitions>. Quote only what the
+pages state; name the page and date checked. Record conflicts with <project documents> as
+evidence gaps with their unresolved questions. Do not infer compliance from a missing clause,
+do not rank possible explanations without evidence, and keep every qualification in the
+licence (for example non-commercial use). Do not expand the analytical dataset.
+```
+**What to check:** findings separate what the page says from what it does not; summaries keep the licence's qualifications; cleaning steps are not presented as resolving the publisher's processing.

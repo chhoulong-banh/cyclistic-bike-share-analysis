@@ -102,3 +102,52 @@ For each: both readings, which one the hypothesis text states literally, and whe
 choice could change a verdict. I decide and log each one before the run.
 ```
 **What to check:** every contradiction is decided and logged before results exist; the results then say whether the choice mattered (here H2 failed under both readings).
+
+## 8. Audit earlier work before adding analysis
+**Phase / task:** Analyse — decide what earlier results can be reused, reworked or dropped.
+**Used for:** [`audit.md`](../docs/4_analyse/audit.md) · [ai_log](../ai_log.md) rows 36–38 · moved from the former `07_v3_analyst_team.md`
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Audit <earlier version> using existing files and outputs only. For pipeline, results,
+<scoring method> and deliverables, give keep / rework / drop with a reason. For every figure,
+state its unit, denominator and the saved query or export it traces to. Say "traced to saved
+output", not "verified", unless it was independently recomputed. Name any check that needs a
+fresh query or run and ask before doing it. List documentation conflicts as evidence gaps;
+do not pick a side without evidence. Give claim locations per document.
+```
+**What to check:** unsourced figures are found and withdrawn rather than recomputed silently; agreement between two documents is not called an independent check; counting units (distinct trips vs per-station counts) are named.
+
+## 9. Propose further analysis only if it can change the recommendation
+**Phase / task:** Analyse — scope follow-up questions after an audit.
+**Used for:** the station comparison (A1) and the deferred station-timing question (A2) · [ai_log](../ai_log.md) row 42
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+For each possible follow-up question, show: what existing outputs already answer; what is
+missing; which result would change the recommendation (outcome, place, timing, conditions
+or next step) and how; whether it needs new SQL or can use existing outputs. "No additional
+analysis" is a valid answer. Do not label a proxy by assumed intent (e.g. "tourists"); name
+what the saved method actually selects. Run nothing until approved.
+```
+**What to check:** every question names a result that would change something specific; proxies are described by their method; new SQL respects the project's file cap or is flagged for a decision.
+
+## 10. A small script with synthetic tests before the owner runs it
+**Phase / task:** Analyse — build a bounded comparison from existing exports.
+**Used for:** [`scripts/09_v3_a1_station_sets.py`](../scripts/09_v3_a1_station_sets.py) · [ai_log](../ai_log.md) rows 43–44
+*Attribution: Claude drafted the analyst work; Codex generated the simulated stakeholder challenges that corrected it; the owner directed and approved. Templates are generalised, not transcripts.*
+
+**Prompt template**
+```
+Write a script that reads <existing export files> only (no database) and writes <outputs>.
+Before writing: check every input rule (no duplicates, totals add up, ranks agree with
+counts, flags match the rule, lists match the source table) and compare set sizes with
+<recorded anchors>. Refuse to run if an output already exists; on any failure write nothing
+and say what to do next (never "re-run the earlier pipeline"). Match names exactly; flag
+possible spelling variants, never merge them; a missing match is blank, not zero.
+Then write a synthetic test with known answers and one planted fault per check; the test
+must exit non-zero if any check fails. I run the script on real data.
+```
+**What to check:** each planted fault stops the run for its own reason, not an earlier refusal; anchors are described as consistency, not proof the data is correct; the interpretation separates activity changes from re-selection by the rule.
