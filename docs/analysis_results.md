@@ -1,13 +1,17 @@
 # Analysis Results — Cyclistic Case Study
 
-Status: **Levels 1, 2 and 3 recorded, with the 2024 stability table** · Level 3 test proposal in §5
+Status: **Descriptive results recorded** — Levels 1–2 (§1–§2), the 2024 comparison (§3), Level 3 counts and the reviewed A1 station comparison (§6) · §4 scoring and §5 test proposal are **historical v2** · current v3 decision: [`v3_decision_support.md`](v3_decision_support.md)
 Tags: **[E]** number from a saved query · **[A]** analyst interpretation
+
+> **Current decision (v3, 2026-12-06):** gather prerequisites before selecting a pilot — see [`v3_decision_support.md`](v3_decision_support.md).
+> The descriptive figures in §1–§3 and the Level 3 counts remain reusable, subject to the limitations recorded in [`v3_phase1_audit.md`](v3_phase1_audit.md). The §4 channel ranking, the assumption that Cyclistic controls the stations, and the §5 proposed test and rollout are **historical v2 material, not current conclusions**.
 
 **Rules for every number in this file**
 - Each number comes from the saved query named in its section, with the run date. Numbers worked out by hand or in a chat are never recorded here (Evidence rule, `docs/CODING_STANDARDS.md`).
-- **Trips, not riders.** "Casual" figures are shares of **valid 2025 casual bike trips** (cleaning removed 5.7% of casual vs 2.7% of member trips — `docs/data_notes.md` §9).
+- **Trips, not riders.** Unless otherwise stated, trip shares use **valid 2025 bike trips of the stated rider label**. Station tables count **station touches**, not distinct trips; the 2024 comparisons are labelled separately. Cleaning removed 5.7% of casual vs 2.7% of member trips (`docs/data_notes.md` §9).
+- **Labels, not verified customer identities.** "Casual" and "member" refer to the exported `member_casual` values. Their mapping to pass types and trip-time status remains unresolved (audit G2); staff or test activity may remain after the specified cleaning exclusions (G3).
 - Times are Chicago local; hour, weekday and month come from the trip's start.
-- Hypotheses and thresholds are in `docs/project_charter.md` §6 and were fixed before the data. Verdicts are recorded here, never written back into the charter.
+- The original hypotheses and thresholds are recorded in `docs/project_charter.md` §6. Later amendments — including the H1 window, chosen after the Level 1 hour profile had been inspected — are disclosed with their dates in [`v3_ask_addendum.md`](v3_ask_addendum.md) §3. Verdicts are recorded here, never written back into the charter.
 
 ---
 
@@ -57,7 +61,8 @@ H3 needed all three parts. The duration threshold stays as set before the data; 
 | Casual | 1.2 | 1.4 | 4.3 | 5.5 | 9.2 | 14.5 | 16.1 | 16.9 | 13.3 | 11.2 | 4.9 | 1.4 |
 | Member | 3.2 | 3.5 | 6.0 | 7.4 | 9.0 | 10.9 | 12.4 | 12.7 | 12.7 | 11.9 | 7.2 | 3.1 |
 
-**M5 — Start hour (% of that group's trips; each column sums to 100)**
+**M5 — Start hour (% within each rider label × weekday/weekend group; columns total approximately 100 after rounding)**
+Hour 17 means starts from 17:00 through 17:59; the 11.0% figure uses **all casual weekday trips**, not all casual trips, as its denominator.
 | Hour | Casual weekday | Member weekday | Casual weekend | Member weekend |
 |---:|---:|---:|---:|---:|
 | 0 | 1.4 | 0.6 | 2.8 | 2.0 |
@@ -94,8 +99,8 @@ H3 needed all three parts. The duration threshold stays as set before the data; 
 | Member | Electric | 2,209,620 | 63.4 | 67.6 | 67.9 | 48.7 |
 
 ### 1.3 What it means [A]
-1. **Casuals lean to weekends — but most casual trips are on weekdays.** Weekend share is 37.2% vs 23.4% for members, so 62.8% of casual trips are Monday–Friday (M3). "Casuals are weekend riders" would point the campaign at the wrong trips; the weekday casual trips are the pool Level 2 segments.
-2. **Casual riding is strongly seasonal.** Jun–Aug holds 47.5% of casual trips; Dec–Feb about 4% (M4). Relevant to campaign timing (Level 3).
+1. **Casual-labelled trips have a larger weekend share, but most occur on weekdays.** Weekend share is 37.2% vs 23.4% for members, so 62.8% of casual trips are Monday–Friday (M3). This describes activity, not which customers are most likely to convert.
+2. **Casual-labelled trips are concentrated in summer.** Jun–Aug holds 47.5% of casual trips; Dec–Feb about 4% (M4). This supports considering system-wide timing; it does not establish the seasonal profile of particular stations.
 3. **Ride length is a weak separator.** The median gap is 3.15 min (H3 threshold: 5). The difference sits in the longest rides (casual p75 21.68 vs member 14.67 min) and almost disappears in winter (7.40 vs 7.11). M2 does not separate bike types, and 65% of casual trips are e-bikes (M6) — read with care.
 4. **Weekday evenings already look member-like.** From 16:00 to 18:59 the casual weekday hour shares are close to members' (9.1/11.0/9.4 vs 9.9/11.9/8.8); the morning peak is about half of members' (M5). First lead for Level 2.
 5. **Station analysis will not cover every trip.** About a third of e-bike trips lack a station at one end (M6). Level 2 states the exact coverage of H2 from its own query.
@@ -105,15 +110,16 @@ H3 needed all three parts. The duration threshold stays as set before the data; 
 - Behaviour is not intent: a trip that looks like a member trip does not show the rider would buy a membership (charter §9).
 - Weekdays include US public holidays (`docs/data_notes.md` §10).
 
-### 1.5 Open before Level 2
-- **H1 hour window** ("07:00–09:00 / 16:00–18:00" → start hours 7–8 and 16–17, or 7–9 and 16–18?) — decision pending. M5 had been seen before this decision; the Decision Log entry must say so.
+### 1.5 H1 window decision history
+- The original "07:00–09:00 / 16:00–18:00" wording left the endpoint interpretation ambiguous. On 2026-12-02, after M5 had been seen, the wider start-hour window (7–9 and 16–18) was selected. The narrow reading (7–8 and 16–17) remains beside it as sensitivity evidence. See the [Ask addendum](v3_ask_addendum.md) §3; this is no longer a pending decision.
 
 ---
 
 ## 2. Level 2 — Which casual trips already look like member trips? (2025)
 
 Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) · run 2026-12-02 on Azure PostgreSQL 18.6 · built-in checks 4a–4g passed (all 10,983,564 clean trips covered).
-Definitions: fixed in the MASTER_PLAN Decision Log on 2026-12-02, before the run — H1 window, corridor rule, segments S1–S4, H2 denominator.
+Definitions: recorded in the MASTER_PLAN Decision Log on 2026-12-02, before the Level 2 run — H1 window, corridor rule, segments S1–S4, H2 denominator. The H1 window was nevertheless chosen **after** the Level 1 hour profile had been seen.
+Window definitions: **wide** = weekday starts 07:00–09:59 or 16:00–18:59 (start hours 7–9, 16–18); **narrow** = weekday starts 07:00–08:59 or 16:00–17:59 (start hours 7–8, 16–17). In §2.1–§2.2, percentage denominators are all valid 2025 trips of the respective rider label, unless otherwise stated.
 Dashboard: same workbook, page 2 *2. When and where* (published 2026-12-02; check values match §2.1–§2.3 and §3). On the dashboard the decided window is called *wide* and the literal window *narrow*.
 
 ### 2.1 Verdicts [E]
@@ -150,7 +156,9 @@ Coverage: 90.1% of casual trips have a station at one end or both; 62.8% can be 
 The unique total is 26.6% with the literal window and 33.5% with the decided window, so any headline uses the range or states both.
 
 ### 2.3 Where — the H2 station set (2025) [E]
-| Rank (of 50 busiest) | Station | Trips (all) | Casual trips | Member share |
+Each trip counts once at its start station and once at its end station; a same-station return counts once there. Counts can be summed as **station touches**, not as distinct trips. Member share is member touches divided by all touches at that station. The 22 stations are selected from the 50 busiest by all-rider touches, then filtered to member share ≥ 70%; this is not a list of the busiest casual stations overall. The set's **distinct-trip** coverage is the separate S2 result in §2.2.
+
+| Rank (of 50 busiest by all touches) | Station | All-rider station touches | Casual station touches | Member share of touches |
 |---:|---|---:|---:|---:|
 | 1 | Kingsbury St & Kinzie St | 79,491 | 17,634 | 77.8% |
 | 6 | Clinton St & Washington Blvd | 60,561 | 10,654 | 82.4% |
@@ -202,16 +210,17 @@ The unique total is 26.6% with the literal window and 33.5% with the decided win
 | Broadway & Cornelia Ave | Wilton Ave & Belmont Ave | 1,589 | 348 | 78.1% |
 
 ### 2.5 What it means [A]
-1. **Timing is the strong signal; place is weak.** About a quarter of casual trips fall in rush hours (wider window), but only about 1 in 8 touch the member-heavy busy stations, against 1 in 5 for members.
-2. **The member-heavy stations form two clusters:** West Loop / River North (Clinton and Canal Streets, the commuter-rail area) and Hyde Park (around University Ave & 57th St). The top corridors are almost all in Hyde Park. Who rides them (for example students or staff) cannot be shown from trip data.
-3. **S4 is the actionable segment:** 4.3% of casual trips (82,512) combine a place and a time — rush hours at those stations or on those corridors. Small, but it is the only segment that tells marketing where *and* when. *Level 3 refined this: ranked as non-overlapping pieces, Station-only comes first and S4 (= Core) ties with it at the 3% floor (§4).*
-4. **The segments pick out member-like riding:** 33.5% of casual trips fall in at least one segment, against 49.8% of member trips. Most of the casual share comes from S1, the window-dependent part.
+1. **The timing rule covers more casual trips than the member-heavy station rule.** The wide timing window covers 25.4% and the narrow window 17.3%; the member-heavy station set covers 11.8%. These are different descriptive rules, not a ranking of conversion opportunities.
+2. **Place names provide candidate locations, not customer identities.** The station and corridor tables include named locations in West Loop / River North, Hyde Park and elsewhere. These area descriptions are not analytical clusters. Trip data cannot establish whether the riders are commuters, students, staff or visitors.
+3. **S4 combines place and trip-start time:** 4.3% of casual trips (82,512) meet the wide-window rule, compared with 3.2% (61,406) under the narrow rule. It describes trips at the specified stations or corridors, not a deliverable audience. The historical Level 3 ranking (§4) is not the current decision basis.
+4. **The union is window-dependent:** 26.6–33.5% of casual trips meet at least one segment rule. These are overlapping trip patterns, not unique riders or evidence of intent. The range comes only from the rush-window choice; it is not a confidence interval. The 33.5% wide-window share compares with 49.8% for member trips.
 
 ### 2.6 Limits of these numbers
 - Station coverage 90.1%, corridor coverage 62.8% (e-bike trips often lack a station).
 - The H1 window was decided after the hour profile was seen; the literal window is reported beside it.
 - The 1,000-trip corridor floor and the 70% member share are judgement thresholds, fixed before the run.
 - Trips, not riders; member-like behaviour does not show intent to buy a membership (charter §9).
+- System-wide hour and month profiles do not establish station-specific timing or seasonality. Those profiles remain **not assessed** (A2 deferred). The 11.8% S2 share covers all 22 stations, not the 16-station repeated-selection shortlist in §6; that shortlist's distinct-trip coverage has not been calculated.
 
 ## 3. Stability — 2024 beside 2025 [E]
 Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same rules applied to each year's own data (Decision Log 2026-12-02) · held = same verdict in both years.
@@ -227,41 +236,45 @@ Source: [`sql/05_analyse_l2.sql`](../sql/05_analyse_l2.sql) (L2-7, L2-8) · same
 
 H2 station set: 18 stations in 2024, 22 in 2025, 16 in both.
 Member corridors: 154 in 2024, 90 in 2025 (from [`exports/l2_member_corridors.csv`](../exports/l2_member_corridors.csv), 2026-12-02). Not one of the H1–H3 measures; recorded as context. The drop may reflect changed routes or station renaming between years (raw check R9: station IDs re-coded in 2025).
-**Interpretation [A]:** all six verdicts held, so these are lasting patterns rather than a one-year effect. The member-heavy station set shifted slightly, but most of it stayed the same.
+**Interpretation [A]:** the six specified verdicts agreed across 2024 and 2025. This supports consistency for those measures across the two observed years; it does not establish lasting patterns or predict a future campaign period. Each year's station set was selected independently. Repeated selection does not establish stable activity volumes; the approved station-level extension is reported separately in §6.
 
 ---
 
-## 4. Level 3 — Which segments are the strongest conversion targets? (2025)
+## 4. [Historical v2] Level 3 — Which segments are the strongest conversion targets? (2025)
+
+> **Historical v2 scoring — superseded as the current decision basis.** The channel scores, size floors and ranking below rest on assumed reachability (including that Cyclistic controls the stations) and are not current conclusions. The piece counts and station reach remain reusable descriptive figures. Current decision: [`v3_decision_support.md`](v3_decision_support.md).
 
 Source: [`sql/06_analyse_l3.sql`](../sql/06_analyse_l3.sql) (checks 3a–3d passed: pieces match Level 2 exactly) and [`scripts/06_score_l3.py`](../scripts/06_score_l3.py) → [`exports/l3_scoring.csv`](../exports/l3_scoring.csv), [`exports/l3_station_reach.csv`](../exports/l3_station_reach.csv) · SQL run 2026-12-03, scoring re-run 2026-12-04 · criterion v2 and its amendments fixed in the MASTER_PLAN Decision Log on 2026-12-03, **before** the run.
 Method: the four Level 2 segments overlap, so casual trips are split into **non-overlapping pieces** (each trip counted once; called *segments* in the final report and charts). Size and reachability are shown side by side and **never combined**. Reachability can't be observed in trip data, so it is scored from proxies, and the channel score is an assumption **[A]**.
 
 ### 4.1 Scoring [E] (channel [A])
-| Piece | What it is | Trips | % of casual | Tourist share* | Stability 2024→25 | Channel [A] | Rank, 3% floor | Rank, 5% floor |
+| Piece | What it is | Trips | % of casual | Busiest-casual-station touch share* | Historical size-stability rating, 2024→25 | Channel [A] | Rank, 3% floor | Rank, 5% floor |
 |---|---|---:|---:|---:|---|---|---|---|
 | **Station-only** | At a member-heavy station, not rush hour | 147,530 | 7.7 | 6.2% | High (+10.6%) | High | **1 (tie)** | **1** |
 | **Core** | Rush hour at a member-heavy station or corridor (= S4) | 82,512 | 4.3 | 3.0% | High (+9.9%) | High | **1 (tie)** | below floor |
 | Time-only | Rush hour, no member station or corridor | 403,579 | 21.1 | 15.6% | High (+0.4%) | Medium | 3 | 2 |
 | Route-only | Member corridor only | 7,788 | 0.4 | 3.6% | **Low (−49.2%)** | Medium | below floor | below floor |
 
-\*Trips touching one of the year's 10 busiest casual stations (lakefront and tourist sites), among trips with a station. Average for all casual trips: **18.1%**. All four pieces pass the gate.
+\*Distinct trips touching at least one of that year's 10 busiest stations by casual touches, divided by trips in the same piece with a station at either end. The all-casual-trip benchmark on the same station-covered basis is **18.1%**. This is a volume-based location proxy, not a measure of tourist identity or intent. All four pieces passed the historical gate; that gate is not used to choose the v3 opportunity. Historical export names containing `tourist` are retained for traceability.
 
 ### 4.2 What it means [A]
 1. **Station-only ranks first at both size floors**, so the floor choice doesn't change the leader. At the 3% floor, Core ties with it. The rule reports the tie instead of breaking it on size, so **Moreno decides**.
 2. **In practice, the two leaders share one channel.** A campaign at the 22 member-heavy stations reaches **226,128 casual trips (11.8%)**: 147,530 Station-only trips plus 78,598 Core trips at those stations. Only 3,914 Core trips (0.2%) are on corridors away from those stations ([`l3_station_reach.csv`](../exports/l3_station_reach.csv)). *This is the analyst's recommendation, not the rule's output.*
 3. **The biggest piece is held back by an assumption, not by the data.** Time-only is 21.1% of casual trips, nearly three times Station-only, and it passes every data test. It ranks lower only because reaching riders by time of day assumes **app data Cyclistic hasn't shown it has**. If it does, Time-only ties for first. That's the first question to put to Moreno.
-4. **Route-only is quality without volume.** It's the second least touristy piece, but once overlaps are removed it's 0.4% of casual trips, and it halved in a year. Most member-corridor trips already start or end at member-heavy stations.
+4. **Route-only has low volume after overlaps are removed.** It has the second-lowest share touching the busiest-casual stations, but that proxy establishes neither customer identity nor opportunity quality. It represents 0.4% of casual trips, and its count roughly halved between the two years. Most member-corridor trips already start or end at member-heavy stations.
 
 ### 4.3 Limits of these numbers
 - **Trips, not riders.** 11.8% of trips isn't 11.8% of casual riders, and member-like riding doesn't show an intention to buy a membership.
 - **Channel scores are judgement [A]**, fixed before the run, with one line of reasoning each in `l3_scoring.csv`. "Employer offer" fits most of the 22 stations (West Loop / River North), but some are in Hyde Park (university) and Lakeview.
 - The **size floors (3%, 5%) and stability bands are judgement thresholds**, fixed before the run. Both floors are reported.
-- **Tourist list:** Navy Pier doesn't appear in 2024 data ([data_notes §11](data_notes.md)). This affects only the 2024 tourist shares, and the gate uses 2025.
+- **Busiest-casual list (historically named `tourist`):** no matching Navy Pier row was found in the 2024 export ([data_notes §11](data_notes.md)). Its physical absence is not established. This limits cross-year location comparability; the historical gate used 2025. See §6 for the A1 matching caveats.
 - **No conversion data:** nothing here measures who actually signs up. That's what the test (§5) is for.
 
 ---
 
-## 5. Level 3 — How Moreno could test it [A]
+## 5. [Historical v2] Level 3 — How Moreno could test it [A]
+
+> **Historical v2 test proposal — superseded as the current decision basis.** It made choices that belong to Moreno (timing, station split, offer, channel) and assumed station control. It is not a current recommendation. Current decision: [`v3_decision_support.md`](v3_decision_support.md).
 
 Everything in this section is a **proposal to Moreno**: design choices and assumptions, not results. She decides whether, when and how to run it. No new numbers: every figure is from §1–§4.
 
@@ -306,3 +319,51 @@ If the app can message by time of day and link trips to accounts, the **Time-onl
 - Test 1 measures conversions **near** the offer, not caused by seeing it; without exposure records the effect will look smaller than it is.
 - 22 stations make a small test. If pairs can't be matched well, the result may be inconclusive — report that rather than stretch it.
 - Trips, not riders, until the account link exists.
+
+---
+
+## 6. v3 A1 — Candidate stations across 2024 and 2025 [E]
+
+Sources: [`scripts/09_v3_a1_station_sets.py`](../scripts/09_v3_a1_station_sets.py), run by the owner on 2026-12-06, produced [`v3_a1_station_sets.csv`](../exports/v3_a1_station_sets.csv) and [`v3_a1_set_summary.csv`](../exports/v3_a1_set_summary.csv). The console record is partial. Built-in anchors matched the recorded member-heavy set sizes; that establishes consistency with v2, not independent proof that the input exports are correct. Synthetic QA tests the script's designed cases, not real-data provenance.
+
+### 6.1 Two comparisons, not a campaign ranking
+
+- **Same names across years:** show each selected station name's recorded casual touches and member share in each year. Matching is exact; possible spelling variants are flagged, never merged. A missing match is blank, not zero or proof of physical absence.
+- **Selection rule re-applied each year:** member-heavy means among the 50 busiest stations by all-rider touches with member share ≥ 70%; busiest-casual means the 10 stations with most casual touches. Re-selection describes persistence under those rules, not stable activity or conversion potential.
+
+| Candidate set | Selected in 2024 | Selected in 2025 | Selected in both years | Selected in 2025 only | Selected in 2024 only |
+|---|---:|---:|---:|---:|---:|
+| Member-heavy | 18 | 22 | 16 | 6 | 2 |
+| Busiest-casual | 10 | 10 | 9 | 1 | 1 |
+
+The two sets share **0 stations in each year**. This is station-name overlap, not trip overlap: a trip could touch one station in each set. The proposed place shortlists are the 16 member-heavy and 9 busiest-casual names selected in both years, listed in the [decision support](v3_decision_support.md) §5. This is a candidate-screening choice, not a measured conversion advantage. The 2025-only candidates remain visible in the exports.
+
+### 6.2 Recorded activity changes at the same names
+
+The following examples are copied from the saved A1 output. Counts are casual **station touches**, not distinct trips or people. Change is (2025 touches − 2024 touches) ÷ 2024 touches; the script reports it to one decimal place. An undefined change remains blank.
+
+| Station name | Casual touches, 2024 | Casual touches, 2025 | Change |
+|---|---:|---:|---:|
+| Kingsbury St & Kinzie St | 18,364 | 17,634 | −4.0% |
+| Canal St & Madison St | 13,048 | 14,034 | +7.6% |
+| Franklin St & Monroe St | 5,748 | 6,798 | +18.3% |
+| Ellis Ave & 60th St | 10,537 | 7,632 | −27.6% |
+| Streeter Dr & Grand Ave | 95,539 | 43,770 | −54.2% |
+
+These are descriptive changes under the recorded names. They do not explain causes, establish comparable station availability or show which opportunity should receive a campaign. In particular, Streeter Dr & Grand Ave has a flagged spelling variant; whether its recorded decline represents comparable activity at the same physical station remains unresolved.
+
+### 6.3 Matching and selection limitations
+
+- The summary flags possible variants for Navy Pier, Streeter Dr & Grand Ave and Sheffield Ave & Fullerton Ave. No names were merged. Navy Pier has **no matching 2024 row** and is selected in the busiest-casual set only in 2025; this is not a finding that the physical station opened then.
+- Exact-name continuity does not itself verify continuity of location or service. Selection changes can reflect rank or member-share threshold crossings; no threshold-sensitivity analysis was performed.
+- Station touches can be added as touches, not as distinct trips. The 226,128 trips (11.8%) in §2 cover **all 22** member-heavy stations selected in 2025. Distinct-trip coverage for the 16-station shortlist and the busiest-casual shortlist has **not been calculated**.
+- A1 compares years at station level; it does not assess station-specific hours or seasonality. A2 remains deferred. System-wide timing in §1 cannot be assigned to individual stations.
+- Rider-label meaning and publisher-processing gaps remain limitations; see [audit G2–G3](v3_phase1_audit.md). No finding here establishes visitor identity, unique audience size, purchase intent or conversion propensity.
+
+### 6.4 What changes in the recommendation [A]
+
+Both place sets remain candidates alongside the system-wide timing opportunity. Repeated selection provides a historical screening input; the activity changes and matching gaps prevent interpreting it as stable demand. Neither set is ranked above the other on conversion potential.
+
+The current recommendation is **outcome (b): gather prerequisites before selecting a pilot**. Membership measurement, delivery and permissions, station access/capacity, and costs/economics could change the choice. The hypothetical next-check plan and the full candidate lists are in [`v3_decision_support.md`](v3_decision_support.md). It is decision support for this case study, not an instruction to implement a campaign or contact actual teams.
+
+**AI use (2026-12-06):** Claude prepared A1 and drafted its interpretation; the owner ran it. Codex generated the simulated stakeholder challenges and, on the owner's direct implementation instruction, applied the reviewed corrections and this A1 summary to this file. Source matching and preservation checks are documentation QA, not independent human validation or a new analytical run.

@@ -2,12 +2,21 @@
 
 > This file is the single source of truth. If work doesn't trace to a line here, it doesn't get built.
 > Change this plan deliberately (commit message starts with `plan:`), never silently.
+>
+> **v3 status (2026-12-06):** the v2 Level 3 method (§4 row 3, criterion v2 in §8) and its campaign recommendation are **historical**. The current decision is **outcome (b): gather prerequisites before selecting a pilot** — [`v3_decision_support.md`](v3_decision_support.md). v3 framework: [`V3_CHALLENGE.md`](V3_CHALLENGE.md) (gates and rules), [`v3_decision_brief.md`](v3_decision_brief.md), [`v3_ask_addendum.md`](v3_ask_addendum.md), [`v3_phase1_audit.md`](v3_phase1_audit.md). The six analytical steps (Ask → Act) remain the process; v3 phases are approval gates (§5.1).
 
 ## Role
-**Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
+*v2 role framing (kept):* **Data Analyst, Cyclistic marketing analytics team.** Reports to Lily Moreno (Director of Marketing).
 - **I own:** the analysis, its rigour and limitations, and a recommendation to Moreno.
 - **Moreno owns:** the marketing strategy and which recommendation goes forward.
 - **Executive team owns:** final approval.
+
+**v3 working roles (2026-12-06):**
+| Who | Does | Is not |
+|---|---|---|
+| **Claude** (analyst team) | Framing drafts, scripts, QA, analysis, recommendation, deliverable drafts | A decision-maker |
+| **Codex** (AI) | Generates the simulated Lily Moreno / executive review challenges | Independent human review |
+| **Owner** | Directs the exercise, gives actual approvals, runs scripts and SQL, commits and pushes | — |
 
 ## 1. North Star
 **Stakeholder goal (owned by Lily Moreno):** design marketing strategies that convert casual riders into annual members.
@@ -16,8 +25,12 @@
 
 **Plain version (README, slides, posts):** Where and when do casual riders already ride like members — so marketing knows where to focus first?
 
-**The Answer (top-level definition of done):** the project is complete only when this sentence can be filled with real, verified numbers and sits at the top of the README:
+**The Answer — historical v2 template (superseded 2026-12-06, kept for the record):**
 > *"~X% of 2025 casual trips match member-like patterns (weekday, commute hours, high-member stations/corridors); this is the recommended first marketing target: the largest reachable segment above the size floor. Patterns [held / shifted] in 2024. Proposed test: [design] measuring [metric]."*
+
+It selected a target by size and assumed reachability, which conflicts with the accepted v3 outcome.
+
+**The Answer — current v3 definition (top-level definition of done):** the README opens with (1) the descriptive finding with its unit and both rush-hour windows (trips labelled casual, not riders); (2) the decision: **gather prerequisites before selecting a pilot**; (3) the candidate opportunities, unranked (member-heavy places, busiest-casual places, all-system timing); (4) the prerequisites that could change the choice and who would hold them; (5) the main limits. No target is selected by size, and no campaign, location or channel is presented as approved.
 
 **Unit of analysis:** trips, not riders. No rider IDs → share of trips ≠ share of people. No dollar value is estimated (revenue is per rider; the data cannot support it).
 
@@ -25,8 +38,10 @@
 
 ## 2. Scope Guardrails (the anti-v1 rules)
 1. **Data:** Jan–Dec 2025 is the primary analysis year. Jan–Dec 2024 is used for exactly one purpose: a year-over-year stability check (do the L1 patterns and L2 segment size hold?). No other external data.
+   *v3 extension (owner-approved 2026-12-06):* A1 compares the two candidate station sets in 2024 and 2025, from existing exports only (`scripts/09_v3_a1_station_sets.py`). Publisher pages were read for source documentation, not as analytical data.
 2. **One tool, one job.** No tool appears just to be on the list.
 3. **Size caps:** pipeline ≤ 7 SQL files (was 6; amended 2026-12-03) and no notebook (dropped 2026-12-04); dashboard ≤ 2 pages; final report ≤ 1,500 words in the body (appendix not counted, 2026-12-04). See Decision Log.
+   *v3:* no SQL-cap exception is approved. A1 needed no SQL; A2 (station-level timing/seasonality, new SQL) is **deferred**.
 4. **No frameworks/config systems.** No schema-config JSON, no generic pipeline engine. Plain, readable code beats reusable code here.
 5. **Finish before deepening.** Level 1 is published before Level 2 starts; Level 2 before Level 3.
 6. **Everything defensible live.** If I can't explain it without notes, it's cut.
@@ -35,12 +50,13 @@
 | Tool | Job | Not used for |
 |---|---|---|
 | PostgreSQL (Azure) | Load raw data, cleaning rules, all aggregations | Charts |
-| Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, exports, Level 3 scoring (reads `sql/06` exports, applies criterion v2 with built-in checks, writes the scoring CSV) | Repeating SQL work |
+| Python — local (VS Code + Claude Code) | Raw checks, loading to Postgres, exports, Level 3 scoring (*historical v2*: reads `sql/06` exports, applies criterion v2 with built-in checks, writes the scoring CSV); v3 A1 station comparison from existing exports | Repeating SQL work |
 | ~~Python — Colab~~ | **Dropped 2026-12-04** (Decision Log): the planned viewer notebook was not built | — |
 | Tableau Public | Stakeholder dashboard | Analysis |
 | Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks (not Level 3 scoring — done by script) | Raw data |
 | Google Docs / README | Final report | — |
 | AI (Claude/Gemini) | Drafting code, reviewing logic, critiquing writing | Final judgement, unverified numbers |
+| AI (Codex) — v3 | Generating simulated stakeholder / executive challenges | Approval, independent human validation |
 
 ### 3.1 Working environment — local vs hybrid
 | Term | Meaning in this project |
@@ -59,7 +75,8 @@
 |---|---|---|---|
 | **1 Describe** | How do casuals and members ride differently? | Clean dataset, 4–6 core metrics, dashboard page 1 | H3 verdict (3 parts, pass/fail) and metrics M1–M6 recorded in `docs/analysis_results.md`, each with its source query and run date · every casual figure labelled "share of valid casual bike trips" · dashboard page 1 shows only numbers from that file · README status updated → Publish milestone 1 |
 | **2 Segment** | Which casual trips already look like member trips, and what share are they? | Rule-based segmentation of casual trips (e.g. weekday commute-hour, high-member stations/corridors) | H1 and H2 verdicts against charter §6 thresholds (H1 with literal-window sensitivity; H2 with station coverage) · segments S1–S4 defined in plain English **before** the data, each sized as % of 2025 casual trips (never riders), with overlaps and the unique total · ≥ 1 segment combines where (stations/corridors) and when (day/hour) · 2024 stability table (H1–H3, held/shifted, one line of interpretation) · all recorded in `docs/analysis_results.md` §2–§3 with source query and run date · dashboard page 2 only from that file → **Publish milestone 2** |
-| **3 Recommend** | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size and reachability (shown separately, not combined; criterion v2 in §8); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
+| **3 Recommend** *(historical v2)* | Which segments are the strongest conversion targets for Moreno, and how could she test them? | Segments scored on size and reachability (shown separately, not combined; criterion v2 in §8); A/B or geo test design; list of data Cyclistic needs to measure real conversion | Criterion fixed before analysis; every assumption labelled; recommendation to Moreno includes a success metric |
+| **3 Decision support** *(current v3)* | Does the evidence justify proposing a conversion pilot; which opportunity first; what must be confirmed first? | [`v3_decision_support.md`](v3_decision_support.md): candidate opportunities (unranked), critical unknowns with holding functions, one labelled recommendation, hypothetical prerequisite-check order | Outcome chosen by the brief's rule — **(b) confirmed 2026-12-06** · every figure traced to a saved output with unit and denominator · no costs, targets, dates or campaign commitments |
 
 **Known limitation to state up front:** no rider IDs → individual conversion cannot be observed. Level 2/3 estimate around this; they don't pretend otherwise.
 
@@ -72,6 +89,20 @@
 | 3–4 | Analyse L1 + Share L1 | Metrics SQL, dashboard page 1, README v1 | **Publish milestone 1** |
 | 5 | Analyse L2 | Segmentation SQL (`sql/05_analyse_l2.sql`), results §2–§3, dashboard page 2 with hypothesis scorecard | **Publish milestone 2** |
 | 6 | L3 + Act | Scoring (`sql/06_analyse_l3.sql` + `scripts/06_score_l3.py`), results §4, test proposal §5 (`docs/analysis_results.md`), final report with one Level 3 chart | **Publish milestone 3** |
+
+*Weeks 1–6 above are the v2 schedule (complete; week 6 outputs now historical as a decision basis).*
+
+### 5.1 v3 approval gates (2026-12-05 →)
+| Gate | Serves step(s) | Output | Status (2026-12-06) |
+|---|---|---|---|
+| 0 Kick-off and framing | Ask | Decision brief + Ask addendum | **Done** (owner-approved) |
+| 1 Audit of v2 | Prepare, Process, Analyze, Share | Keep / rework / drop, dashboard inspection, source gaps G1–G3 | **Closed with limitations** |
+| 2 Evidence gaps | Analyze | A1 station-set comparison | **A1 done** (owner-run; outputs accepted as descriptive evidence) · **A2 deferred** |
+| 3 Decision support | Analyze → Act | `v3_decision_support.md` | **Outcome (b) confirmed**; no implementation approved |
+| 4 Deliverables | Share | One file at a time, each approved | **In progress:** `analysis_results.md` updated; this plan aligned. Remaining: `final_report.md`, README, dashboard, deck, Word report (after owner-edit check), `ai_log.md` + prompts, `V3_CHALLENGE.md`, `data_notes.md` |
+| 5 Verify and defend | Share / Act | Every number traced; red-team questions; 5-minute dry run | Not started |
+
+Act in this project = a simulated decision and a proposed evaluation approach. Real implementation and measured business outcomes are outside scope.
 
 ## 6. Repo Structure
 The single source of truth is the **[Repository map in the README](../README.md#repository-map)** — one line per file, with read and run order. It is not repeated here, so it cannot go out of date.
@@ -101,9 +132,13 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - Credentials live in environment variables (`.env`) and are never committed.
 - Before each push, run a quick secret scan on staged changes.
 
+### 7.4 v3 attribution rule
+Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** (AI-generated simulated review — never described as independent or human review), **owner** (actual instructions and approvals). Approval wording drafted by an AI is not an approval until the owner gives it. See the correction note in `ai_log.md` and `docs/v3_review_handoff.md`.
+
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-06 | **Plan aligned with v3** (owner-authorised; drafted by Claude): v2 Level 3 method, The Answer template and campaign recommendation labelled **historical**; current decision = **outcome (b), gather prerequisites before selecting a pilot** (`v3_decision_support.md`); v3 Answer definition added (§1); v3 roles and attribution rule (Role, §7.4); A1 extension of the 2024 comparison recorded (§2 guardrail 1); no SQL-cap exception, A2 deferred (§2 guardrail 3); v3 gates mapped to the six steps (§5.1). Historical rows below are unchanged; where they say "trips" for station rankings, the unit is station touches (`v3_phase1_audit.md` §2) | The plan still told the reader to pick "the largest reachable segment above the size floor" and presented criterion v2 as current, contradicting the accepted v3 decision. Codex-generated simulated review raised the conflict; the owner approved the alignment |
 | 2026-12-05 | **Deck rebuilt for the executive audience** (Moreno presenting to the executive team): ordered by how they decide — opportunity → when → where → why not the biggest group → three moves → the decision → needs and risks; technical slides (method, scoring chart, H1–H3 table) moved to an appendix. Slides use rounded plain numbers (1 in 3, 6 in 10, about half, 1 in 8, 1 in 5) with exact figures in speaker notes and the appendix; no codes ([A], segment names, H1–H3, floors) in the main slides. Report unchanged | The previous deck followed the analysis order (Level 1 → 2 → 3) and analyst labels; executives need the decision and its reason, not the scoring method |
 | 2026-12-05 | **Full audit before hand-over, all findings fixed in one pass:** headlines state **26.6–33.5%** (both rush-hour windows, per analysis_results §2.2) in the report, README, deck and both charts (scripts now read `l2_segment_sizes.csv` and check the four segments add up to the wider-window total); report §5 = **top three recommendations** (where, when, next) + **decision requested**; report §1 uses the 2025 trip count (5,399,823 = 1,915,756 casual + 3,484,067 member); appendix adds the AI reflection required by §7.2; deck restructured (plain test slide + appendix table, segment definitions, top-three and decision slides); README Answer filled, report first in reading order; `prompts/06_act.md` written; ai_log rows 30–34 | The case study requires top three recommendations; executives need a decision to approve; the project's own rules (range in headlines, AI reflection, every AI error logged) were not yet met |
 | 2026-12-04 | **Deck theme (presentation chrome only, never data):** teal `#4095A5` accent (number badges, card tint `#E7F2F4`), deep teal `#1F4F58` behind text (dark slides, table headers, eyebrows), lime `#F2FC67` for the statement slide background and highlights on deep teal. Data colours unchanged (colour standard row). Layouts varied: statement slide, split slide, numbered steps | User's choice of theme colours. Contrast checked: teal behind white body text is 3.3:1 (too faint), so text sits on the darker `#1F4F58` (8.7:1); lime is never used as text on white (1.07:1) |
@@ -174,7 +209,10 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | 2026-11-29 | Restart on `v2-junior-to-senior-ai`; v1 archived | v1 over-engineered; framing unclear |
 
 ## 9. Definition of Done (whole project)
-- [x] The Answer (Section 1) is filled with verified numbers (README + final report, 2026-12-05; states both rush-hour windows)
+- [x] The Answer (Section 1) is filled with verified numbers (README + final report, 2026-12-05; states both rush-hour windows) — *v2 template; superseded 2026-12-06*
+- [ ] v3 Answer (Section 1) in the README and final report
+- [ ] v3 deliverables updated one at a time (§5.1 gate 4)
+- [ ] v3 gate 5: every number traced, red-team questions answered, 5-minute dry run
 - [ ] 2-minute test: a stranger can restate question, answer, recommendation from the README — *do with the presentation*
 - [ ] 20-minute test: any dashboard number traces to a SQL file — *pick 3 dashboard numbers, trace each via analysis_results to its SQL*
 - [x] README answers the business question in the first 5 lines
