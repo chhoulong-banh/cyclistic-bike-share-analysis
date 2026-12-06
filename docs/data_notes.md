@@ -1,6 +1,7 @@
 # Data Notes — Cyclistic (Divvy) Trip Data
 
 > Prepare phase — signed off 2026-11-30. Tags: [E] evidence · [A] assumption · [U] unknown.
+> **v3 source-documentation re-check, 2026-12-06:** publisher pages re-read (read-only); three documentation gaps recorded as limitations in §12. No data, check result or cleaning output changed.
 
 ## 1. Source
 | Item | Value | Tag |
@@ -11,9 +12,11 @@
 | Case framing | Cyclistic = fictional company; Divvy data used as proxy (Google Data Analytics capstone) | [E] case brief |
 | Download dates (local file dates) | 2024 files: monthly, Feb 2024 – Jan 2025 · 2025 files: all 2026-06-23 | [E] file metadata |
 | Same version as current download page? | Yes — checked by analyst against the download page, 2026-11-30 | [E] analyst check |
+| Publisher's data description | [Divvy system data page](https://divvybikes.com/system-data) — lists rider types and states publisher-side processing; read 2026-12-06 (see §12 G2, G3) | [E] page read; content gaps in §12 |
 
 ## 2. Licence
-- Licence: [Divvy Data License Agreement](https://www.divvybikes.com/data-license-agreement) (verified 2026-11-30). Allows copying, modifying and distributing the data within your own product, service or analysis. [E]
+- Licence: [Divvy Data License Agreement](https://www.divvybikes.com/data-license-agreement) (verified 2026-11-30; re-read 2026-12-06). Allows copying, modifying and distributing the data within your own product, service or analysis. [E] Including the data as source material in analyses, reports or studies is permitted when they are published or distributed **for non-commercial purposes** (re-read 2026-12-06). [E]
+- **Attribution conflict (G1, §12):** the current agreement names Lyft Bikes and Scooters, LLC as licensor and the City of Chicago as data owner; `docs/final_report.md` attributes the licence to Motivate International Inc. Whether an earlier agreement or attribution applied historically is **unresolved** [U]. No compliance conclusion is drawn from the absence of an attribution clause.
 - Prohibited: hosting or distributing the data **as a stand-alone dataset**. [E]
 - Licence can be revoked at any time. [E]
 - **This project:** raw files are **not** republished. Viewers are linked to the download page above. The repo holds only a small sample and aggregates used within this study. (Decision Log, 2026-11-30)
@@ -29,13 +32,13 @@
 | Primary / check year | 2025 primary; 2024 stability check | [E] charter |
 
 ## 4. ROCCC
-| Criterion | Assessment | Tag |
-|---|---|---|
-| Reliable | First-party operational data; R1–R10 found no structural faults (columns, parsing, categories all clean); known issues are measured and listed in §7 | [E] R1–R10 |
-| Original | Primary source (operator) | [E] |
-| Comprehensive | All trips, but no rider ID, demographics, pricing paid or trip purpose | [E] |
-| Current | Covers to Dec 2025; analysis Nov 2026 | [E] |
-| Cited | Published by operator under a public licence | [E] |
+| Criterion | Assessment | Tag | v3 qualification (2026-12-06) |
+|---|---|---|---|
+| Reliable | First-party operational data; R1–R10 found no structural faults (columns, parsing, categories all clean); known issues are measured and listed in §7 | [E] R1–R10 | Publisher's stated processing does not match the delivered files (G3): reliance on publisher-side filtering is not supported; staff/test activity may remain, size unknown [U] |
+| Original | Primary source (operator) | [E] | — |
+| Comprehensive | All trips, but no rider ID, demographics, pricing paid or trip purpose | [E] | The meaning of `member_casual` against the publisher's rider types is unconfirmed (G2) [U] |
+| Current | Covers to Dec 2025; analysis Nov 2026 | [E] | — |
+| Cited | Published by operator under a public licence | [E] | Licence attribution in the final report conflicts with the current agreement; historical applicability unresolved (G1) [U] |
 
 ## 5. Definitions (public, fixed before cleaning)
 | Term | Definition |
@@ -63,6 +66,9 @@ Queries: [`sql/checks/02_station_review.sql`](../sql/checks/02_station_review.sq
 - No pricing or payment data: no $ value.
 - Behaviour ≠ intent to buy a membership. [A]
 - Station fields may be blank (e.g. dockless e-bikes) → R8.
+- Rider type: `member_casual` is not mapped by the publisher to its listed types (Member, Single Ride, Day Pass); "casual" figures are of **trips labelled casual**. Limits interpretation; does not invalidate counts (§12 G2). [U]
+- Publisher processing: the publisher's statement that staff trips and trips under 60 seconds were removed is not consistent with R6; the publisher's processing history is unresolved (§12 G3). [U]
+- Licence attribution in the final report conflicts with the current agreement (§12 G1). [U]
 
 ## 7. Raw checks R1–R10 (before cleaning; nothing changed)
 Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` (DuckDB, all columns read as text).
@@ -74,7 +80,7 @@ Full output: `docs/raw_checks_results.md` · script: `scripts/01_raw_checks.py` 
 | R2 | 13 columns, same order | All 24 files match | None |
 | R3 | `ride_id` null / duplicate | 0 null; 0 within-file; **211 across files** — all in both 202405 and 202406; same trip, only timestamp precision differs (ms added from Jun 2024) | Keep one copy (by trip start month) |
 | R4 | Timestamps | All parse. 256 with `ended_at` < `started_at` (72 on DST fall-back days); 496 zero-length | Exclude negative + zero; count each |
-| R5 | Category values | `rideable_type`: electric_bike, classic_bike, electric_scooter · `member_casual`: member, casual — no nulls or stray values | **Decided:** e-scooters out of scope (144,337 trips) — excluded and counted in Process |
+| R5 | Category values | `rideable_type`: electric_bike, classic_bike, electric_scooter · `member_casual`: member, casual — no nulls or stray values ([U] meaning not confirmed by publisher — §12 G2) | **Decided:** e-scooters out of scope (144,337 trips) — excluded and counted in Process |
 | R6 | Duration range | < 1 min: 277,923 · > 24 h: 13,181 (82% casual) · max 26.2 h | **Decided:** keep 1 min ≤ ride_length ≤ 24 h (1,440 min); also removes R4 negatives/zeros and R7 DST negatives |
 | R7 | Daylight saving | 0 trips in non-existent spring hour; 72 negative durations on fall-back days | Treated under R4 rule |
 | R8 | Station / coord blanks | Electric bike: ~33% blank start station, ~34% blank end · scooter: ~47–49% · classic: 13,122 blank end station + 12,767 blank end coords | **Major limit for H2** — station analysis covers only trips with stations; state coverage |
@@ -145,7 +151,18 @@ Found by profiling the exported summaries; **recorded, not changed** — none af
 | Station spelling variants in the same year (e.g. "Navy Pier" / "NAVY PIER", "Leavitt St & North Ave" / "Leavitt St/North Ave", names with and without "*") | 2025: 20 groups, 26,440 trips under the minor spelling (0.3%); 2024: 6 groups, 46,943 | H2 station set unchanged (2025 rank-50 cut-off 34,792 trips; no merged variant reaches it); corridors may be slightly undercounted | Not merged: a "*" name may be a separate dock — merges need evidence (§5b rule) |
 | Possible operational names not in `ref.station_map`: "Hastings LWS", "NEW HASTINGS " | 661 + 42 trips (≈ 0.006%) | Negligible | Not excluded; candidates if `clean.trips` is ever rebuilt |
 | Station names with stray spaces | 13 names | Counted as separate names | As above |
-| "Navy Pier" (any spelling) absent from 2024 clean data; #2 casual station in 2025 (49,610 trips touching it) | 2024 only | 2024 top-10 tourist list (`clean.l3_tourist_stations`) includes Wells St & Concord Ln (#10) instead; only the 2024 tourist shares change | Recorded, not changed: the Level 3 tourist gate uses 2025 only. Found 2026-12-03 in the `sql/06_analyse_l3.sql` run |
+| "Navy Pier" (any spelling) absent from 2024 clean data; #2 casual station in 2025 (49,610 casual station touches) | 2024 only | 2024 top-10 tourist list (`clean.l3_tourist_stations`) includes Wells St & Concord Ln (#10) instead; only the 2024 tourist shares change | Recorded, not changed: the Level 3 tourist gate uses 2025 only. Found 2026-12-03 in the `sql/06_analyse_l3.sql` run |
 | E-bike trips without a start station | 31.7% of 2025 e-bike trips (0% for classic bikes) | Limits station and corridor coverage (§2 coverage lines) | Stated with every station-based result |
 
 Source: profiling of `exports/l2_station_stats.csv` and `exports/l1_trip_counts.csv`, 2026-12-02.
+
+## 12. Source-documentation gaps (v3, 2026-12-06)
+Read-only check of the publisher's pages; recorded as **limitations**, not resolved. No data, check result or cleaning output changed. Full audit context: [`v3_phase1_audit.md`](v3_phase1_audit.md) §4–§5.
+
+| Gap | What the source says | Conflict / open question | Effect |
+|---|---|---|---|
+| **G1 — Licence attribution** | [Agreement](https://divvybikes.com/data-license-agreement): licensor Lyft Bikes and Scooters, LLC ("Bikeshare"); data owner City of Chicago; inclusion as source material in analyses, reports or studies published or distributed for **non-commercial purposes**; stand-alone redistribution prohibited | `docs/final_report.md` names Motivate International Inc.; this file and the dashboard name Lyft Bikes and Scooters. Historical applicability of any earlier agreement or attribution unresolved | No effect on figures. No compliance conclusion drawn. Attribution wording to be corrected in the report task |
+| **G2 — Rider classification** | [System data page](https://divvybikes.com/system-data) lists rider types Member, Single Ride, Day Pass | Not explicitly mapped to the files' `member_casual` values; unknown whether the label reflects the rider's status at trip time | Counts stand; interpretation limited. Mixed pass types would not invalidate the analysis. If classification differs from our understanding, the reading of where and when the intended target group rides could also change |
+| **G3 — Publisher processing** | Same page: trips by staff servicing the system and trips under 60 seconds were removed | R6 found 277,923 trips under 1 minute; C8 removed 5 depot/warehouse-named stations. An outdated page or changed processing is a possible explanation, not an established or necessarily most likely one. Depot-like names do not prove staff activity, and removing those stations does not establish that all staff trips were removed | Cleaning (C3, C8) applies its specified exclusions; it does not resolve the publisher's processing history. Remaining staff/test activity, if any, is of unknown size |
+
+Attribution: checked and drafted by Claude; wording corrected through Codex-generated simulated review; recorded as limitations on owner instruction (2026-12-06).

@@ -1,98 +1,121 @@
-# Cyclistic: Where casual riders already ride like members
-*Final report · December 2026 · Prepared for Lily Moreno, Director of Marketing*
+# Cyclistic: What the trip data supports before a conversion pilot
+*Final report (v3) · December 2026 · Prepared for Lily Moreno, Director of Marketing · Portfolio case study: the company, stakeholders and decision are simulated*
 
 ## The Answer
-About **1 in 3 casual trips in 2025** already look like member trips: weekday rush hours, or at the stations and on the routes where members dominate. That is **26.6% to 33.5%** of casual trips (508,805 to 641,409), depending on how wide the rush-hour window is drawn. The recommended first target is the **22 member-heavy stations**: one campaign there reaches **11.8% of casual trips** and covers almost all of the two highest-ranked segments. These patterns **held in 2024**, though the list of member-heavy stations shifted slightly. **Decision requested:** approve a June–August test of an offer at half of those stations, compared with the other half.
+**Decision (confirmed by the owner in this simulation): gather prerequisites before selecting a pilot.** The 2025 trip data is enough to name three candidate opportunities, not to choose between them: membership measurement, delivery capability, permissions, station access, costs and membership economics are unknown and any could change the choice. **No campaign, location, channel or timing is approved.**
+
+Between **26.6% and 33.5%** of 2025 casual trips (508,805 to 641,409) meet at least one of three rules: starting in weekday rush hours, touching a member-heavy station, or travelling a member-heavy route (a station pair with at least 1,000 trips a year and at least 70% member trips). Trips meeting more than one rule count once. The range depends only on the rush-hour window's width. These are trips, not riders, and do not show intent to buy.
 
 ## 1. Question and approach
-Annual members are more profitable than casual riders, so Marketing wants to convert casual riders. This analysis answers: **how do casual riders and members ride differently, and which differences point to the strongest conversion targets?**
+Marketing's goal is to convert casual riders into annual members. That members are more profitable is the case brief's premise, not something trip data can show: it has no prices or revenue.
 
-It analyses **5,399,823 Divvy bike trips from 2025** after cleaning (1,915,756 casual, 3,484,067 member). 2024's trips are used only to check whether the patterns repeat. Across both years, every one of the 11,413,562 original rows is accounted for, kept or removed with a counted reason. Four rules shaped the work:
-- **Trips, not riders.** The data has no rider IDs: 11.8% of trips is not 11.8% of riders.
-- **Pass/fail rules set before looking at the data.** Three expectations (below) were each given a threshold in advance. One choice came later: the rush-hour window (trips starting 7–10 am or 4–7 pm) was set after seeing when trips happen, so the stricter original window (7–9 am or 4–6 pm) is always reported alongside it.
-- **Assumptions are labelled [A]** — a judgement, not something the data shows.
-- **Every number comes from saved code** that re-checks its own totals. AI helped draft and review; its errors were caught and logged.
+The question: **how do casual riders and members ride differently, and what does that support as a first step towards a conversion pilot?**
 
-The three expectations tested:
+- **Data.** 5,399,823 Divvy bike trips from 2025 after cleaning (1,915,756 casual, 3,484,067 member); 2024 for comparison only. All 11,413,562 original rows across both years are kept or removed with a counted reason.
+- **Units.** Figures are shares of trips labelled casual or member; with no rider IDs, 11.8% of trips is not 11.8% of people. Station counts are *station touches*: a trip counts at its start and end stations (once if it returns where it started). Touches cannot be added up into trips.
+- **Pass/fail rules.** Thresholds for H1–H3 were set before analysis. The wider rush-hour window was picked later, after the hour profile had been seen, so both windows are always reported.
 
-| | Expectation | Passes if |
-|---|---|---|
-| **H1 — When** | Casual trips concentrate in weekday rush hours | ≥ 20% of casual trips |
-| **H2 — Where** | Casual trips start or end at member-heavy stations | ≥ 15% of casual trips |
-| **H3 — Leisure pattern** | Casual trips lean to weekends, summer and longer rides | All three: weekends ≥ 33% and summer ≥ 30% (each ≥ 10 points above members); median ride ≥ 5 minutes longer |
+## 2. How casual and member trips differ
+- **Most casual trips are on weekdays, but weekends weigh more than for members.** Weekends hold 37.2% of casual trips and 23.4% of member trips, so 62.8% of casual trips fall Monday to Friday.
+- **Casual trips are more seasonal:** June–August holds 47.5% of casual and 36.0% of member trips.
+- **Ride length barely separates them.** The median casual trip is 11.89 minutes and the median member trip 8.74 minutes. The 3.15-minute gap is below the 5-minute threshold, so H3 is **not confirmed** (2 of 3 parts passed).
 
-A **member-heavy station** is one of the 50 busiest stations where at least 70% of trips are by members — 22 stations in 2025, mostly in the West Loop / River North commuter area, plus a cluster in Hyde Park (list in the appendix).
+## 3. Which casual trips resemble member trips
+| Test (2025) | Casual | Member | Rule | Result |
+|---|---:|---:|---|---|
+| H1 weekday rush hours, wide window (trip start 7:00–9:59 or 16:00–18:59) | 25.4% | 38.6% | ≥ 20% | Pass |
+| H1 weekday rush hours, narrow window (7:00–8:59 or 16:00–17:59) | 17.3% | 28.3% | ≥ 20% | Fail |
+| H2 trips starting or ending at a member-heavy station | 11.8% | 19.7% | ≥ 15% | Fail |
 
-## 2. How casual riders and members differ
-- **H3 was not confirmed:** 2 of its 3 parts passed.
-- **Casual riders lean towards weekends, but most of their trips are on weekdays.** 37.2% of casual trips are at weekends (members: 23.4%), so **62.8% are Monday to Friday**. A "weekend riders" campaign would miss most of them.
-- **Casual riding is strongly seasonal.** June to August holds **47.5%** of casual trips, against 36.0% for members.
-- **Ride length barely separates them.** Casual median 11.89 minutes vs 8.74 for members, a gap of 3.15 minutes — below the 5-minute threshold, so this part of H3 failed.
-- **Weekday evenings already look member-like.** Between 4 pm and 7 pm, the share of casual trips in each hour is close to members'.
+A **member-heavy station** is one of the 50 busiest stations (by all-rider touches) where at least 70% of touches are by members (22 in 2025).
 
-## 3. Which casual trips look like member trips
-Four groups of member-like trips were defined **before** the data was run: weekday rush-hour trips; trips at member-heavy stations; trips on member-heavy routes (a station pair with at least 1,000 trips a year, at least 70% by members); and rush-hour trips at those stations or routes.
-- **Timing is the strong signal; place is weak.** **25.4%** of casual trips are weekday rush-hour trips (H1 passed; it fails under the stricter window, at 17.3%). Only **11.8%** touch a member-heavy station, against 19.7% for members (H2 failed: threshold 15%).
-- **26.6% to 33.5%** of casual trips fall in at least one group, depending on the rush-hour window (members: 49.8% on the wider window).
-- **All six results held in 2024**, so these are lasting patterns, not a one-year effect.
-- Ranking these groups without overlap (next section) refined which one to target first.
+- **The timing rule covers more casual trips than the member-heavy-station rule** (about a quarter vs about 1 in 8). This describes coverage, not which opportunity would convert better.
+- **Place and time together:** 4.3% of casual trips (82,512) are rush-hour trips at member-heavy stations or routes on the wide window, and 3.2% on the narrow one.
+- **2024 comparison.** All six pass/fail results were the same in 2024 (see §7 on future periods).
 
-## 4. Which segments to target first
-![Level 3 conversion targets](img/l3_targets.svg)
+## 4. Candidate opportunities (unranked)
+Each is a proxy for where or when trips labelled casual happen, not evidence of conversion potential.
 
-The groups overlap — one trip can be in several — so member-like casual trips were split into **four segments that do not overlap**, each trip counted once (using the wider rush-hour window):
+| | Opportunity | What supports it | Main limits |
+|---|---|---|---|
+| **O1** | **Member-heavy places.** Shortlist of 16 stations selected in both 2024 and 2025 | 226,128 distinct 2025 casual trips (11.8%) touch **all 22** member-heavy stations. **The 16-station shortlist's coverage has not been calculated.** | Set membership depends on thresholds. Casual touches fell at 20 of the 22 stations. |
+| **O2** | **Busiest-casual places.** Shortlist of 9 stations selected in both years | The highest casual touch counts: 19,182 to 53,521 per station in 2025. Member share 20.5–41.4% | Volume only; it does not identify visitors. No distinct-trip total exists for this set. |
+| **O3** | **System-wide timing** | Weekday rush hours, weekdays overall and summer (§2–§3) | Not tied to any place, so delivery depends on unconfirmed capabilities. |
 
-| Segment | What it is |
-|---|---|
-| **Station-only** | At a member-heavy station, outside rush hours |
-| **Core** | Rush hours at a member-heavy station or route |
-| **Time-only** | Rush hours, away from member-heavy stations and routes |
-| **Route-only** | On a member-heavy route only |
+**What the 2024–2025 station comparison (A1) shows**
+- 16 member-heavy and 9 busiest-casual stations were selected in both years: persistence of selection, not stable activity.
+- Of the busiest-casual names with a 2024 match, eight declined by 5.1–20.2%.
+- Streeter Dr & Grand Ave's touches under that exact name fell by 54.2%. Whether that reflects comparable activity at the same physical station is unresolved.
+- Navy Pier has no matching 2024 row.
+- The two shortlists share no stations.
+- Station-level hours and seasonality were **not assessed**, so system-wide timing must not be applied to individual stations.
 
-Each segment is scored on **size** and **reachability**, side by side and never combined. Reachability means a **tourist check** (fewer trips at the 10 busiest lakefront and tourist stations than the 18.1% casual average), **stability** since 2024, and a **channel** Cyclistic could use [A]. A **size floor** of 3% of casual trips (5% as a second test) decides which segments are candidates. All rules were fixed before scoring.
-- **The biggest segment is not the best first target.** *Time-only* is **21.1%** of casual trips, but reaching riders by time of day assumes app data Cyclistic hasn't shown it has [A].
-- ***Station-only* ranks first** (7.7%) at both size floors. *Core* (4.3%) ties with it at the 3% floor.
-- **Both leaders share one channel.** A campaign at the 22 stations reaches **226,128 casual trips (11.8%)**.
-- *Route-only* passes the tourist check but is **0.4%** of casual trips and **halved** since 2024 — quality without volume.
+## 5. Decision
+**Outcome (b): gather prerequisites before selecting a pilot.** The framework allowed three outcomes:
+- **(a) Conditional pilot.** Ruled out, because missing inputs could change which opportunity is selected. Station access could rule out or narrow O1 and O2. Messaging capability could make O3 deliverable, or not. Costs and economics could favour any option.
+- **(b) Gather prerequisites first.** Selected.
+- **(c) Insufficient evidence.** Ruled out, because the traced findings do support stated targeting choices.
 
-## 5. Top three recommendations
-1. **Where: start at the 22 member-heavy stations.** One campaign there reaches 11.8% of casual trips and both top-ranked segments, and Cyclistic already controls the stations.
-2. **When: June–August, on weekdays.** 47.5% of casual trips fall in summer and 62.8% are on weekdays, so a "weekend riders" message would miss most of them.
-3. **Next: ask the product team one question.** Can the app message riders by time of day and link trips to accounts? If yes, the largest segment (Time-only, 21.1%) becomes reachable for a second test.
+**Hypothetical prerequisite plan** (planning order only; no team contacted):
+1. **Membership/Data.** Can new memberships be observed, with a baseline, at the area or time level each option would need? What do the casual and member labels mean? This comes first because if it fails, no option can be evaluated.
+2. **Operations.** Access and capacity at shortlisted stations; whether Streeter Dr & Grand Ave and Navy Pier figures are comparable across years.
+3. **Marketing/Product/Legal.** For messaging: can the intended audience be identified, can messages be delivered, is it permitted, and how would exposure be recorded?
+4. **Finance/Marketing.** Cost inputs and membership economics.
+5. **Partnerships.** Any existing relationships near candidate places; none assumed.
 
-**Decision requested:** approve a June–August test at 11 of the 22 stations, with the other 11 as the comparison, after Marketing and Finance agree what result counts as success. The tie between Station-only and Core is Marketing's call; it is not broken by size.
+**What would change this:**
+- If check 1 fails, no pilot should be proposed until measurement exists.
+- One option remaining after checks 1–3 would not on its own justify (a). Costs, economics and every other prerequisite that could change the choice must also be resolved.
 
-## 6. How to test it
-- **Design:** pair the 22 stations by volume and area; the offer goes to one of each pair, chosen at random, compared with the weeks before.
-- **Primary measure:** new annual memberships from casual riders using offer stations vs paired stations.
-- **Safety check:** casual trips at offer stations must not fall by more than an agreed amount.
-- **Decision rule:** the smallest increase worth paying for and the safety limit are set **before launch** and not changed afterwards.
-- **Never run the station and app offers on the same riders at the same time** — nobody could tell which one worked.
+## 6. What measuring a pilot would require
+Trip data cannot measure conversion. Any pilot design would need:
+- **membership records and a baseline;**
+- **an agreed comparison approach;**
+- **a way to record exposure, where the design needs it.**
 
-## 7. Data Cyclistic needs
-1. Casual-to-member conversion events, with dates — without them there is no primary measure.
-2. An internal, anonymised link between trips and accounts — turns trips into riders.
-3. App messaging by time and place — decides whether Time-only is reachable.
-4. Records of who saw the offer.
-5. Current conversion rate and member value from Finance — sets the smallest increase worth paying for.
+Comparing exposed and unexposed areas or periods does not by itself establish attribution: selection differences, seasonality and spillover could each explain a gap. Delivery or open records are possible inputs, not proof of exposure or extra memberships. No targets, sample sizes, durations or returns are set here.
 
-## 8. Limits and risks
-- **Trips, not riders.** A few frequent riders could make up much of the 11.8%.
-- **Reachability is an assumption [A]**, scored with simple tests fixed before the run.
-- **Riding like a member is not wanting to become one.** The test measures that; this analysis cannot.
-- **Risk to the business:** pushing conversion could put off casual riders who value not committing. The safety check exists to catch this.
-- **22 stations make a small test;** an inconclusive result should be reported as one.
+## 7. Limits
+- **Trips, not people; behaviour, not intent.** A few frequent riders could account for many trips.
+- **Station touches are not distinct trips.** Coverage for the shortlists has not been calculated.
+- **Rider labels (G2).** The publisher lists Member, Single Ride and Day Pass but does not map them to the data's casual/member labels. "Casual" here means *trips labelled casual*.
+- **Publisher processing (G3).** The publisher says staff trips and trips under 60 seconds were removed, yet the raw files held 277,923 trips under 1 minute. Cleaning applied its own exclusions; the publisher's processing history is unresolved.
+- **Licence attribution (G1).** An earlier version of this report named a different licensor from the current agreement. Historical applicability is unresolved (see Appendix).
+- **Cleaning removed more casual than member trips** (5.7% vs 2.7%).
+- **Two agreeing years do not predict a future launch period.**
 
-## 9. Reflection
-I wrote my own guesses before seeing the data; **2 of 5 were right**. Before scoring the segments, I bet on member-heavy routes as the best target: they were among the least touristy, but **lost on size** (0.4%) — *check volume before quality.* On test design, my first instinct was to run both tests at once for accuracy; I learned that overlapping offers make it impossible to tell which one worked. AI drafted much of the code and text; I checked every result against saved queries, and every AI error caught is logged in the AI log.
+## 8. How this was produced
+**A portfolio exercise with simulated roles.**
+- **Claude (AI)** did the analyst work in v2 and v3: framing, SQL and Python, quality checks, analysis and this report.
+- **Codex (AI)** generated the simulated stakeholder challenges. Separately, it applied owner-authorised corrections to the results file and self-checked them against saved outputs.
+- **The owner** directed the work, gave every approval and ran the SQL and scripts.
+
+No AI check here is independent human validation.
+
+**What went wrong.** The earlier (v2) version recommended a summer test at 11 stations and assumed Cyclistic controlled its stations; the evidence supported neither. Claude's v3 audit found both, with unit, denominator and licence problems, after those deliverables were drafted. The AI log records errors and how they were found.
+
+**Lesson:** agree the decision, its owners and what the data can support before drafting deliverables; check every figure's unit and source.
 
 ---
 ## Appendix
-**The 22 member-heavy stations (2025), busiest first:** Kingsbury St & Kinzie St · Clinton St & Washington Blvd · Clark St & Elm St · Canal St & Madison St · Clinton St & Madison St · Wells St & Elm St · State St & Chicago Ave · Wells St & Huron St · Clinton St & Jackson Blvd · Canal St & Adams St · Daley Center Plaza · University Ave & 57th St · Desplaines St & Kinzie St · Orleans St & Merchandise Mart Plaza · Kingsbury St & Erie St · Larrabee St & Kingsbury St · Broadway & Waveland Ave · Clark St & Lake St · Clinton St & Lake St · Franklin St & Monroe St · Green St & Madison St · Ellis Ave & 60th St.
 
-**AI: where it helped, where it failed, what I'd do differently.**
-- *Helped:* drafting SQL and Python with built-in checks, reviewing definitions, and turning results into plain-English text and charts.
-- *Failed:* 19 errors are logged in the AI log, all caught before they reached a finding — for example, a segment defined from memory instead of the SQL (it would have double-counted 16,949 trips), a threshold in the wrong unit (12.6%), and a headline that broke the project's own rule to state both rush-hour windows.
-- *Next time:* check every definition against the code, never memory; audit the deliverables against the brief before drafting, not after; agree the audience and the decision being asked for before writing the report.
+**Shortlists (exact station names).**
+- **O1, member-heavy, selected in both years:** Kingsbury St & Kinzie St · Clark St & Elm St · Canal St & Madison St · State St & Chicago Ave · Clinton St & Madison St · Desplaines St & Kinzie St · Clinton St & Jackson Blvd · Clinton St & Washington Blvd · Daley Center Plaza · Broadway & Waveland Ave · Green St & Madison St · University Ave & 57th St · Canal St & Adams St · Clinton St & Lake St · Larrabee St & Kingsbury St · Ellis Ave & 60th St.
+- **Selected in 2025 only:** Wells St & Elm St · Wells St & Huron St · Orleans St & Merchandise Mart Plaza · Clark St & Lake St · Kingsbury St & Erie St · Franklin St & Monroe St.
+- **O2, busiest-casual, selected in both years:** DuSable Lake Shore Dr & Monroe St · Streeter Dr & Grand Ave · Michigan Ave & Oak St · DuSable Lake Shore Dr & North Blvd · Millennium Park · Theater on the Lake · Shedd Aquarium · Dusable Harbor · Michigan Ave & 8th St.
+- **Selected in 2025 only:** Navy Pier.
 
-**For reviewers — where each number comes from:** all results are in [`analysis_results.md`](analysis_results.md) (§1 Level 1, §2–§3 groups and 2024 check, §4 segments, §5 test), built by the SQL and Python files listed there; chart from [`exports/l3_scoring.csv`](../exports/l3_scoring.csv); the 2025 trip count and both rush-hour windows from [`exports/l2_segment_sizes.csv`](../exports/l2_segment_sizes.csv). Dashboard: [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). Data: Divvy trip data, Motivate International Inc. licence.
+**Sources for each figure.**
+| Figures | Source |
+|---|---|
+| 2025 trip counts (5,399,823 = 1,915,756 casual + 3,484,067 member) | `docs/analysis_results.md` §1.2 (M1) |
+| Reconciliation (11,413,562 rows), cleaning shares, G1–G3 | `docs/data_notes.md` §9, §12 |
+| §2 shares and medians; §3 test results and 2024 comparison | `exports/l2_scorecard.csv`; `docs/analysis_results.md` §1–§3 |
+| 26.6–33.5%, 508,805–641,409, 4.3% / 3.2% | `exports/l2_segment_sizes.csv`; `docs/analysis_results.md` §2.2 |
+| 226,128 / 11.8% | `exports/l3_station_reach.csv` |
+| Shortlists, touch counts, member shares, changes | `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv` |
+| Decision, unknowns, prerequisite plan | `docs/v3_decision_support.md` |
+
+**Dashboard:** [Tableau Public](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). Its labels are under revision.
+
+**Data and licence:** Divvy trip data, provided by Lyft Bikes and Scooters, LLC ("Bikeshare"); data owned by the City of Chicago; used under the [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement). That agreement allows the data to be included in analyses, reports or studies published for non-commercial purposes, and prohibits redistributing it as a stand-alone dataset. Raw data is not republished.

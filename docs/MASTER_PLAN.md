@@ -15,7 +15,8 @@
 | Who | Does | Is not |
 |---|---|---|
 | **Claude** (analyst team) | Framing drafts, scripts, QA, analysis, recommendation, deliverable drafts | A decision-maker |
-| **Codex** (AI) | Generates the simulated Lily Moreno / executive review challenges | Independent human review |
+| **Codex** (AI) — simulated review | Generated the simulated Lily Moreno / executive review challenges | Independent human review or validation |
+| **Codex** (AI) — implementation | Implemented the owner-authorised corrections to `analysis_results.md` (2026-12-06) | Performed self-checks against saved outputs and preserved table figures; this was not independent review or human validation |
 | **Owner** | Directs the exercise, gives actual approvals, runs scripts and SQL, commits and pushes | — |
 
 ## 1. North Star
@@ -56,7 +57,7 @@ It selected a target by size and assumed reachability, which conflicts with the 
 | Excel (stored in Google Drive, not GitHub) | Reconciliation, spot-checks (not Level 3 scoring — done by script) | Raw data |
 | Google Docs / README | Final report | — |
 | AI (Claude/Gemini) | Drafting code, reviewing logic, critiquing writing | Final judgement, unverified numbers |
-| AI (Codex) — v3 | Generating simulated stakeholder / executive challenges | Approval, independent human validation |
+| AI (Codex) — v3 | Generating simulated stakeholder / executive challenges; separately, implementing owner-authorised file corrections (`analysis_results.md`, 2026-12-06) | Approval, independent human validation |
 
 ### 3.1 Working environment — local vs hybrid
 | Term | Meaning in this project |
@@ -99,7 +100,7 @@ It selected a target by size and assumed reachability, which conflicts with the 
 | 1 Audit of v2 | Prepare, Process, Analyze, Share | Keep / rework / drop, dashboard inspection, source gaps G1–G3 | **Closed with limitations** |
 | 2 Evidence gaps | Analyze | A1 station-set comparison | **A1 done** (owner-run; outputs accepted as descriptive evidence) · **A2 deferred** |
 | 3 Decision support | Analyze → Act | `v3_decision_support.md` | **Outcome (b) confirmed**; no implementation approved |
-| 4 Deliverables | Share | One file at a time, each approved | **In progress:** `analysis_results.md` updated; this plan aligned. Remaining: `final_report.md`, README, dashboard, deck, Word report (after owner-edit check), `ai_log.md` + prompts, `V3_CHALLENGE.md`, `data_notes.md` |
+| 4 Deliverables | Share | One file at a time, each approved | **In progress:** `analysis_results.md` updated; this plan aligned. Remaining: `data_notes.md` (next), `final_report.md`, README (incl. map entries — not listed: `docs/v3_ask_addendum.md`, `docs/v3_decision_brief.md`, `docs/v3_decision_support.md`, `docs/v3_phase1_audit.md`, `docs/v3_review_handoff.md`, `scripts/09_v3_a1_station_sets.py`, `exports/v3_a1_station_sets.csv`, `exports/v3_a1_set_summary.csv`; covered only by the `prompts/` "…" row: `prompts/06_act.md`, `prompts/07_v3_analyst_team.md`), dashboard, deck, Word report (after owner-edit check), `ai_log.md` + prompts, `V3_CHALLENGE.md` |
 | 5 Verify and defend | Share / Act | Every number traced; red-team questions; 5-minute dry run | Not started |
 
 Act in this project = a simulated decision and a proposed evaluation approach. Real implementation and measured business outcomes are outside scope.
@@ -117,13 +118,13 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 | Ask | Challenge the question, list hidden assumptions | Final question & scope |
 | Prepare | Draft data notes, ROCCC review | Verifying source & licence facts |
 | Process | Draft cleaning SQL, suggest edge cases | Reconciliation, which rules apply |
-| Analyse | Draft queries, propose segment definitions, code review | Recomputing every number |
+| Analyse | Draft queries, propose segment definitions, code review | Recomputing every number *(v2 rule; current v3 rule: §7.5)* |
 | Share | Chart options, tighten wording | Which story to tell |
 | Act | Stress-test recommendation, draft test design | Recommendation & assumptions (final call: Moreno) |
 
 ### 7.2 Rules
 - Log every material use in `ai_log.md`: task → output → how verified → issue found → time saved.
-- Never accept an AI number without recomputing it from the data.
+- Never accept an AI number without recomputing it from the data. *(v2 rule — historical; current v3 rule: §7.5)*
 - Target ≥ 3 logged cases where AI was wrong and I caught it.
 - Report closes with: "Where AI helped, where it failed, what I'd do differently."
 
@@ -133,11 +134,25 @@ The project demonstrates how an analyst **directs and verifies** AI at each phas
 - Before each push, run a quick secret scan on staged changes.
 
 ### 7.4 v3 attribution rule
-Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** (AI-generated simulated review — never described as independent or human review), **owner** (actual instructions and approvals). Approval wording drafted by an AI is not an approval until the owner gives it. See the correction note in `ai_log.md` and `docs/v3_review_handoff.md`.
+Every v3 record names who did what: **Claude** (analysis and drafts), **Codex** (two separate activities: AI-generated simulated review, and implementation of owner-authorised corrections to `analysis_results.md` — neither is independent or human validation), **owner** (actual instructions and approvals). Approval wording drafted by an AI is not an approval until the owner gives it. See the correction note in `ai_log.md` and `docs/v3_review_handoff.md`.
+
+### 7.5 v3 verification rule (current; replaces the §7.2 recompute rule for v3 work)
+- **Traceability stays mandatory:** every reused result keeps its source query or script, run date and saved output.
+- **Each result records its verification history** (statuses can combine — e.g. a result previously checked in v2 and traced in v3):
+  | Status | Meaning |
+  |---|---|
+  | **Previously checked in v2** | Name the recorded check and its method (e.g. built-in SQL check, cross-check in `data_notes.md` §10, `ai_log.md` verification row) |
+  | **Traced in v3** | Matched to saved evidence (query/export and run date) during v3, without recomputation |
+  | **Newly computed in v3** | Produced by an approved, saved script or query, run by the owner |
+- **"Independently checked"** is used only where a documented independent method exists (e.g. row counts from a second tool, `data_notes.md` §10). Built-in checks inside the producing query or script are not automatically independent.
+- **Reuse does not require rerunning the pipeline.** Load and cleaning are not re-run.
+- **New calculations** require owner approval, a saved query or script, appropriate built-in checks and an owner run before any figure is recorded.
+- **Anchors show consistency, not correctness:** A1's match to the recorded set sizes (22 / 18 / 16) shows the exports are consistent with v2 records; it does not independently establish that the data are correct.
 
 ## 8. Decision Log
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-06 | **Roles and verification rule made explicit** (owner-approved; drafted by Claude): Codex's two activities recorded separately — simulated review, and implementing the owner-authorised `analysis_results.md` corrections — neither is independent human validation (Role table, §3, §7.4). **v3 verification rule (§7.5)** replaces the v2 "recompute every AI number" rule for v3 work: traceability kept; each result records its history — previously checked in v2 (naming the check and method) / traced in v3 / newly computed in v3, which can combine; "independently checked" only with a documented independent method; no pipeline rerun for reuse; new calculations need an approved saved script or query, checks and an owner run; anchors = consistency only. v2 rule text kept, tagged historical. README map gaps queued (§5.1 gate 4) | v3 reuses audited results without rerunning the pipeline, so the v2 rule as written was not being met and could not be; recording which status each figure has is more honest than implying everything was recomputed |
 | 2026-12-06 | **Plan aligned with v3** (owner-authorised; drafted by Claude): v2 Level 3 method, The Answer template and campaign recommendation labelled **historical**; current decision = **outcome (b), gather prerequisites before selecting a pilot** (`v3_decision_support.md`); v3 Answer definition added (§1); v3 roles and attribution rule (Role, §7.4); A1 extension of the 2024 comparison recorded (§2 guardrail 1); no SQL-cap exception, A2 deferred (§2 guardrail 3); v3 gates mapped to the six steps (§5.1). Historical rows below are unchanged; where they say "trips" for station rankings, the unit is station touches (`v3_phase1_audit.md` §2) | The plan still told the reader to pick "the largest reachable segment above the size floor" and presented criterion v2 as current, contradicting the accepted v3 decision. Codex-generated simulated review raised the conflict; the owner approved the alignment |
 | 2026-12-05 | **Deck rebuilt for the executive audience** (Moreno presenting to the executive team): ordered by how they decide — opportunity → when → where → why not the biggest group → three moves → the decision → needs and risks; technical slides (method, scoring chart, H1–H3 table) moved to an appendix. Slides use rounded plain numbers (1 in 3, 6 in 10, about half, 1 in 8, 1 in 5) with exact figures in speaker notes and the appendix; no codes ([A], segment names, H1–H3, floors) in the main slides. Report unchanged | The previous deck followed the analysis order (Level 1 → 2 → 3) and analyst labels; executives need the decision and its reason, not the scoring method |
 | 2026-12-05 | **Full audit before hand-over, all findings fixed in one pass:** headlines state **26.6–33.5%** (both rush-hour windows, per analysis_results §2.2) in the report, README, deck and both charts (scripts now read `l2_segment_sizes.csv` and check the four segments add up to the wider-window total); report §5 = **top three recommendations** (where, when, next) + **decision requested**; report §1 uses the 2025 trip count (5,399,823 = 1,915,756 casual + 3,484,067 member); appendix adds the AI reflection required by §7.2; deck restructured (plain test slide + appendix table, segment definitions, top-three and decision slides); README Answer filled, report first in reading order; `prompts/06_act.md` written; ai_log rows 30–34 | The case study requires top three recommendations; executives need a decision to approve; the project's own rules (range in headlines, AI reflection, every AI error logged) were not yet met |
