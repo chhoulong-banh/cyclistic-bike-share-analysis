@@ -376,4 +376,99 @@ Same as 8b, but in step 1 insert **Month of month_start** instead of **day_name*
 
 ---
 
+## 8. Completion pass: remaining display issues (added 2026-12-08)
+
+**Status:** the dashboard is **partly complete, not verified as finished**. Claude checked the live page 2 on 2026-12-08 and found the issues below. Page 1 had none. This section fixes **only** these issues, without changing any numbers, calculations, filters or colours.
+
+**Rules for this pass:**
+- Don't make any text smaller than it is now.
+- Don't edit any calculated field except the label formula in step D3. The result text (for example *"11.89 vs 8.74 = FAIL"*) comes from the data and must stay as it is.
+- If a step doesn't match what you see, stop and send Claude a screenshot.
+
+Open the workbook and unhide the sheets as in section 5 before you start.
+
+### What the live check found
+
+| Priority | Issue on the live page 2 | Step |
+|---|---|---|
+| 1 | Results table: 3 of 12 result cells cut off, e.g. *"12.63 vs 8.88 = F.."*, *"24.9 vs 37.3 = PA.."*, *"38.1 vs 24.2 = PA.."* | A |
+| 1 | Small print, line 3 (*"Data: Divvy / Lyft Bikes and Scooters, LLC…"*) cut in half at the bottom edge. This is the data licence credit | B |
+| 2 | Station names cut off: *"Clinton St & Washington B.."*, *"Orleans St & Merchandise .."* | C |
+| 3 | Labels: station axis says *"Casual station touches"*; chart title says *"Trips by segment"*; row says *"Jun-Aug trips (%)"*; verdict column says *"held"* | D |
+
+### Step A: show every result and verdict in full (10 minutes)
+
+The table has spare room: the *Measure* names wrap badly, and the *Pass if* and *Same verdict* columns are wider than they need to be. Move that space to the two result columns.
+
+1. Click the **Scorecard** tab.
+2. **Widen the result columns.** Hover over the right edge of the **2025** column header until the cursor becomes a **double arrow ↔**, then drag right until every cell in that column ends in **"= PASS"** or **"= FAIL"** in full. Do the same for **2024**.
+3. **Take the space back from the narrow columns:**
+   - Drag the right edge of **Same verdict in both years?** to the left until it's just wider than the word **yes** (or **held** until step D4 is done). The header can wrap onto two lines.
+   - Drag the right edge of **Pass if** to the left until the longest entry, *"casual >= 30 and gap >= 10"*, still shows in full.
+4. **Let the long row names wrap instead of widening the table.** Menu **Format → Cell Size → Taller** once. The *Measure* names can now break onto two lines. Then drag the right edge of the **Measure** column left a little, until each name fits on at most two lines.
+5. Click the **2. When and where** tab and look at the table on the page.
+   - *You should see* **"11.89 vs 8.74 = FAIL"** and **"25.4 vs 38.6 = PASS"** in full, and all 6 rows.
+   - **If the table no longer fits the page width:** click the table once → drag its **right edge** into the empty space on the right (left of the *Rider type* legend). If there's still not enough room, repeat step 3 on **Pass if**.
+   - **If the table is now taller than its box and the bottom row is hidden:** click the table once → drag its **bottom edge** down. The two bar charts below get a little shorter. That's fine as long as every bar label still shows.
+
+### Step B: show the third line of small print (5 minutes)
+
+1. Stay on **2. When and where**. Click the small print at the bottom **once**.
+2. In the left panel, click **Layout** → find **Height** → increase it in steps of 10 until all three lines show, including **"…Method: github.com/Chhoulong-Banh/cyclistic-bike-share-analysis"**.
+3. **If the page runs out of room:** left panel, **Dashboard** tab → **Size** → add the same amount to the page **Height**.
+4. **Only if 1–3 don't work:** shorten line 2. Double-click the small print, then replace line 2 with:
+
+   ```
+   27–34% = trips meeting any of the three rules, each counted once. Wide window: weekday trips starting 7:00–9:59 or 16:00–18:59; narrow: 7:00–8:59 or 16:00–17:59 (Chicago time).
+   ```
+
+   This keeps the meaning and both windows; it only drops the repeated "The range comes only from…" clause. Keep line 3 exactly as it is: it's the licence credit.
+
+### Step C: show station names in full (3 minutes)
+
+1. Click the **Member-heavy stations** tab.
+2. Hover over the right edge of the **station-name area** (between the names and the bars) until the cursor becomes **↔**, then drag right until **"Clinton St & Washington Blvd"** and **"Orleans St & Merchandise Mart Plaza"** show in full.
+3. Go back to **2. When and where**. If the names are cut off again on the page, the bars have too little room: drag the divider between the **Trips by rule** and **station** charts to the left a little.
+4. **Check:** the top bar is still **Kingsbury St & Kinzie St**, **17,634**, and all 22 names show.
+
+### Step D: reader-facing labels (10 minutes)
+
+Words only. Each step changes a name, not the data.
+
+**D1. Station axis: "Casual trips starting or ending here"**
+1. On **Member-heavy stations**, **right-click the axis** under the bars (the numbers 0K–15K) → **Edit Axis…**
+2. Under **Axis Titles → Title**, choose **Custom** and type `Casual trips starting or ending here` → **OK**.
+   - *You should see* the new words under the bars. The chart's title above already says this.
+
+**D2. Chart title: "Trips by rule"**
+1. Go to **2. When and where**. **Double-click** the title **Trips by segment**.
+2. Press **Ctrl+A**, type `Trips by rule` → **OK**.
+   - If double-clicking opens the sheet instead, click the **Segments** tab and double-click the title at the top of that sheet.
+
+**D3. Row name: "June–August trips (%)"**
+1. On **Scorecard**, **right-click** the words **Jun-Aug trips (%)** → **Edit Alias…**
+2. Type `June–August trips (%)` → **OK**. If the dash won't type, a plain hyphen is fine: `June-August trips (%)`.
+   - **If Edit Alias… isn't in the menu:** the row name comes from the label formula. In the left-hand field list, right-click the field that holds the row names → **Edit…** → change only the text `"Jun-Aug trips (%)"` to `"June–August trips (%)"` → check **The calculation is valid** → **OK**.
+
+**D4. Verdict column: "yes"**
+1. On **Scorecard**, **right-click** a cell that says **held** → **Edit Alias…** → type `yes` → **OK**.
+   - *You should see* all six rows say **yes**.
+   - **If Edit Alias… isn't in the menu:** right-click **Same verdict in both years?** in the field list → **Aliases…** → next to **held**, type `yes` → **OK**.
+2. **Check:** the header reads **Same verdict in both years?** (it does on the live page already).
+
+### Step E: check, hide, save (5 minutes)
+
+1. On **2. When and where**, confirm:
+   - [ ] every result cell ends in **= PASS** or **= FAIL** in full
+   - [ ] all **3 lines** of small print show, including the licence credit
+   - [ ] all 22 station names show in full
+   - [ ] **Trips by rule**, **Casual trips starting or ending here**, **June–August trips (%)**, **yes**
+   - [ ] values unchanged: *Any of the three rules (wide)* blue **33.5%**; top station **17,634**; median ride row **11.89 vs 8.74 = FAIL**
+2. **Phone view:** left panel → **Device Preview** → **Phone**. Check the small print and table aren't cut off, then leave Device Preview.
+3. Hide the six sheets again (right-click each tab → **Hide Sheet**).
+4. **File → Save to Tableau Public** (not Save As).
+5. Tell Claude **"dashboard published"**. Claude will check the live page against this list and report what it sees. Until that check passes, the dashboard stays **partly complete**.
+
+---
+
 *Sources for the check values: `docs/4_analyse/analysis_results.md` (11.0%, 20.6%, 16.9%, 25.4%, 33.5%, 17,634) and `exports/l2_scorecard.csv` (25.4 vs 38.6, 11.89 vs 8.74). The detailed technical version of these edits is Part P of `docs/5_share/dashboard_build_reference.md`.*
