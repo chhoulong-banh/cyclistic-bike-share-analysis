@@ -21,7 +21,7 @@ Other files link here instead of repeating it ([standards §3](docs/project/stan
 | Process | ✅ 10,983,564 clean trips (reused, not re-run) |
 | Analyse | ✅ Levels 1–2 and the 2024 comparison · station comparison (A1) run by the owner · station-level timing (A2) **deferred** |
 | Act | ✅ Decision confirmed: gather prerequisites before selecting a pilot |
-| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** page 2 updated by the owner; open: station axis still says *Casual station touches*, test table and small print cut off, *Jun-Aug* row not renamed · ⬜ **Deck** still the v2 version · ✅ AI log (rows 42–55) and prompts grouped by step · ⬜ final check, dry run, version labels removed |
+| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** page 2 updated by the owner; open: station axis still says *Casual station touches*, test table and small print cut off, *Jun-Aug* row not renamed · 🟡 **Deck** v3 replaced (`final_deck.pptx`): content and 12 slide layouts accepted by the owner; export checked in LibreOffice only (not PowerPoint/Keynote); still labelled *Draft for review* until the final check · ✅ AI log (rows 42–57) and prompts grouped by step · ⬜ final check, dry run, version labels removed |
 
 **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (comparison only). **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). **Plan and decision log:** [`docs/project/master_plan.md`](docs/project/master_plan.md). Earlier versions: branch `v2-junior-to-senior-ai` (v2), `archive/v1-guided-junior` (v1).
 
@@ -81,7 +81,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | **5 · Share** (`docs/5_share/`) | | |
 | [`final_report.md`](docs/5_share/final_report.md) | Final report (standalone, ≤ 1,500-word body): decision, findings, unranked opportunities, prerequisites, limits, AI attribution | Share |
 | `final_report.docx` | Word copy of `final_report.md` (canonical Word version) | Share |
-| `final_deck.pptx` | Presentation — **still the v2 version** (campaign recommendation); revision pending | Share |
+| `final_deck.pptx` | Presentation (v3, 12 slides): gather prerequisites before selecting a pilot. Content and layouts accepted; export checked in LibreOffice only; still marked draft until the final check. The v2 campaign deck is kept in `private/backups/` and the original online deck | Share |
 | [`dashboard_update_guide.md`](docs/5_share/dashboard_update_guide.md) | Beginner guide: the current dashboard wording, step by step | Share |
 | [`dashboard_build_reference.md`](docs/5_share/dashboard_build_reference.md) | Full build reference for both dashboard pages (Parts A–O) | Share |
 | **6 · Act** (`docs/6_act/`) | | |
