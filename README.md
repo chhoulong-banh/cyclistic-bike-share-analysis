@@ -10,7 +10,7 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | 🟡 In progress (2026-12-09): brief revised after QA notes 1–2; QA re-check next |
+| 1 Ask | 🟡 In progress (2026-12-09): QA passed; ASK-03 sent to Lily for review |
 | 2 Prepare | ⬜ Not started |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |

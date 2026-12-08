@@ -100,6 +100,27 @@ Backup of the first draft: `private/backups/2026-12-09/stakeholder_brief_before_
 | New | A4: at most 10 stations; ties beyond 10 ordered by 2024 rank, then name; stations cut by a tie reported |
 Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA2.md`.
 
+### QA note 3 — QA Analyst (same separate session), relayed by the owner 2026-12-09
+> * Resolved: Both open items. A6 now defines consistent measurement and baseline periods, eligibility for each period, and group assignment for riders using both groups' stations. A4 now caps recommendations at ten with a deterministic tie-break and reports excluded ties.
+> * Not resolved or new: None identified within the changes checked.
+> * Verdict: PASS
+
+### ASK-03 — analyst team → Lily (sent 2026-12-09)
+The brief as committed after QA note 3, with this cover note:
+```
+ASK-03: stakeholder brief for your review
+
+Lily, here is the brief built from your request (ASK-01) and your answers
+(ASK-02). Our QA Analyst has checked it. Please review it and reply in your
+standard format, labelled "ASK-03 reply".
+
+Two things to weigh:
+- Every threshold is our proposal, not yours; each has a business reason.
+- We have seen earlier figures from this data, so the thresholds were not
+  set blind. Accepting them freezes the scope and the rules for the project.
+=== BRIEF === (full text of docs/1_ask/stakeholder_brief.md, body and appendix, without the status line and footer)
+```
+
 ## Routine fixes
 
 ## Material issues
