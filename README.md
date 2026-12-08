@@ -10,7 +10,7 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | ⬜ Not started |
+| 1 Ask | 🟡 In progress (2026-12-09): ASK-02 questions sent to Lily |
 | 2 Prepare | ⬜ Not started |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
@@ -35,6 +35,7 @@
 | [`docs/project/plan.md`](docs/project/plan.md) | **Project plan: read first.** Roles, stages, rules, standards, done-definitions | All |
 | [`CLAUDE.md`](CLAUDE.md) | Start-of-session instructions for the AI analyst team (points to the plan) | All |
 | [`docs/project/setup.md`](docs/project/setup.md) | Machine and database setup | All |
+| [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Source notes; replaced by the Prepare record when Stage 2 is written | Prepare |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
