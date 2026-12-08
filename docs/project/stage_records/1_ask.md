@@ -294,14 +294,227 @@ Correction to the fixes after QA note 4: "Body length re-checked" gave no result
 | NTH | "2025 decides, 2024 checks stability" added to the page-1 rules line |
 | Step 1.5 | Analyst team recommends re-running the full step 1.5 checks in the Claude QA session together with this re-check (QA note 7), so the plan's QA role has checked the whole brief once. The owner's decision is recorded when the paste is sent |
 
+### QA note 7 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+*(Word for word as relayed. Includes the re-run of plan step 1.5, chosen by the owner.)*
+> **QA note 7: Ask**
+>
+> **Checked**
+> - **Part A: all three items and the nice-to-have are resolved.**
+>   - Page 1 now says the rules were "not set blind" and points to appendix §5.
+>   - Unknown 3 now reads "spring start (if missing: summer launch)", and page 1 links to the full list.
+>   - The campaign team row no longer promises Monday.
+>   - Page 1 says 2025 decides and 2024 checks stability.
+>   - Apart from page 1 and the campaign row, the brief matches the backup taken before the restructure.
+> - **Part B, step 1.5, across the whole brief:**
+>   - *Main rules:* Who, When and Where each have a business reason, and each threshold is marked as an analyst proposal [A].
+>   - *Definitions:* everyday-style follows Lily's own description in her answer 1. She also said no one should be excluded by location; the brief honours that, and it doesn't treat a trip pattern as proof someone is local.
+>   - *Rules against her answers:* When follows her answer 3 (start early only with enough activity), and Where follows her answer 4 (about 10 locations; fewer is fine).
+>   - *Scope:* channels, and "why riders buy", are out of scope, matching her answer 5 and ASK-01.
+>   - *Tags:* [E] is used for facts from the case and the data, [A] for proposals, [U] for unknowns, and they're correct throughout.
+>   - *A1:* the band B is a true upper bound on how far the share could move. I checked the algebra.
+>   - *Lily's question 6:* the test compares campaign stations with matched stations over the same period, adjusts for the difference before launch, lists the tracking needed and notes the limits of promo codes. All four parts answer her question.
+>
+> **Failed**
+> 1. **The thresholds in the appendix have no reasons.**
+>    - *What's missing:* step 1.5 says every threshold needs a reason. The §3 table gives one for 30%, 50% and 10 stations, but these have none:
+>      - A1: the 3-point minimum close-call band;
+>      - A2: why round trips are tested at all;
+>      - A4: why the 2024 cut-off is top 20, not top 10;
+>      - A5: the 60% station coverage, 95% coordinate coverage and the 0.01° grid;
+>      - A6: the 8-week window and the 30 days after the campaign.
+>    - *Also:* A1, A4 and A5 aren't marked [A]. The §3 line "All thresholds below are analyst proposals" covers only the table.
+>    - *Why it matters:* these numbers can change the answer. A1 decides what counts as a close call, and A5 decides whether Where can be answered at all. If they're never justified, they look like they were set after the fact.
+>    - *Fix:* add one short reason and an [A] tag to each. Their meaning doesn't change.
+> 2. **The disclosure doesn't say which figures were seen.**
+>    - *What's wrong:* the stage record says the team saw how often casual trips fall on weekday daytimes, their seasonal pattern and their busiest stations. Those are exactly what Who, When and Where measure. The brief, on page 1 and in §5, says only "earlier figures from this data".
+>    - *Why it matters:* Lily can't tell that every rule was set by someone who had already seen the numbers that rule tests. Plan §7.8 requires the record to say so, and the brief is the one document she reads.
+>    - *Fix:* in §5, name the three measures that were seen and note that they cover all three rules. Keep the page-1 pointer.
+> 3. **The Where rule and the A6 pairing don't fit together, and this goes to the heart of Lily's question 6.**
+>    - *What's wrong:* Where recommends up to 10 *campaign* locations, the busiest stable stations. A6 then pairs stations and puts only one of each pair in the campaign. That leaves two readings, and both cause a problem:
+>      - *Reading 1, pair the 10 recommended stations among themselves:* only about 5 get the campaign. That contradicts "up to 10 campaign locations" and uses half of Lily's capacity.
+>      - *Reading 2, pair each recommended station with one outside the list:* the comparison stations have fewer target trips by definition, so they aren't the "comparable locations" Lily asked for.
+>    - *What's also undefined:*
+>      - how the campaign station is chosen within each pair (by random draw or by judgement; choosing by judgement can bias the test);
+>      - what "on area" means in the pairing, since "area" is defined only as the A5 grid cell.
+>    - *Why it matters:* Lily asked for a test against *comparable* locations. As written, no one can apply A6 in a way that's both reproducible and fair.
+>    - *Fix:* this changes the test design, so it's material (§6). Ask is reopened, so ASK-04 can put the fix to Lily as a named change: say which stations are paired, choose the campaign station within each pair by random draw, and define "area" for the pairing.
+>
+> **Not blocking**
+> - **Close calls:** the rules say close calls are "reported" but not what happens then. Say "the rule still decides; the close call is reported", which A3 already does for When.
+> - **"Times":** Lily's answer 5 asked for "useful places and times". The brief gives a launch season, not times of day or days of the week for on-site promotion. Ask Lily in ASK-04 whether the season covers what she meant, or log it as a nice-to-have.
+> - **Additional conversions:** Lily's answer 6 asks for *additional conversions*, but A6 gives a difference in rates. Add: additional conversions = effect × eligible campaign riders in M.
+> - **Missing definitions:**
+>   - *Time zone:* §2 doesn't say 06:00–19:59 is Chicago time.
+>   - *Public holidays:* nothing says how holidays that fall on weekdays are treated.
+>   - *"Target group":* never defined. It should be "the audience the Who rule selects".
+> - **The owner in a brief to Lily:** the scope-of-work appendix names the "project owner", who isn't a character in the story Lily is part of.
+> - **Stage record:** "Material issues" still says two items need owner decisions; both are now decided.
+>
+> **Verdict: FIX FIRST.**
+> - Items 1 and 2 add reasons and detail without changing any rule.
+> - Item 3 needs a design fix that goes to Lily as a named change in ASK-04.
+
+### Fixes made after QA note 7 (2026-12-09)
+| # | Fix |
+|---|---|
+| 1 | Reasons and [A] added for every appendix threshold: A1 3-point minimum; A2 why round trips are checked; A4 2024 top 20; A5 60%, 95%, 0.01°; A6 8-week and 30-day windows. Appendix opens with "all thresholds are analyst proposals [A]". No meaning changed |
+| 2 | §5 disclosure names the three measures seen (weekday-daytime share, seasonal pattern, busiest stations) and says every rule was set by someone who had seen the numbers it tests |
+| 3 | **Material, for Lily in ASK-04:** A6 assignment moved to new **A7** with two options: reach first (all Where stations in the campaign, comparison from next-ranked stations) or fair test first (analyst recommendation: pool of up to 20, paired within a 0.05° area, campaign station by random draw). "Area" for pairing defined |
+| NTH | Close calls: "the rule still decides; the close call is reported" (rules table and page 1). Additional conversions = effect × eligible campaign-group riders in M. Chicago time; public holidays counted as weekdays [A]; "target group" defined. "Project owner" removed from the brief. "Times" to be asked in ASK-04 |
+Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA7.md`.
+
+### QA note 8 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+*(Word for word as relayed.)*
+> **QA note 8: Ask**
+>
+> The Linux shell on your computer was still downloading, so I copied the brief, the stage record and the backup taken before QA note 7 here and compared them line by line. I edited no files.
+>
+> **Resolved**
+> - **Item 1, threshold reasons.** A1's 3-point minimum, A2's round trips, A4's 2024 top 20, A5's 60%, 95% and 0.01°, and A6's 8-week and 30-day windows each now have a reason tagged [A]. The appendix also opens with "all thresholds are analyst proposals [A]". None of the formulas or numbers changed.
+> - **Item 2, disclosure.** §5 now names the three measures that were seen and says every rule was set by someone who had seen the numbers it tests.
+> - **Nice-to-haves.** The close-call wording is in the rules table and on page 1. "Additional conversions" is defined, Chicago time is stated, "target group" is defined and the project owner is gone from the brief. The "times" question is deferred to ASK-04, which is fine.
+> - **No rule changed meaning.** The only changes since the backup are the items above and A7. The one edit that adds something new is the holiday rule; see "Not blocking".
+> - **Page 1 length.** Only the Who line grew, by about a dozen words, so it still fits on one page.
+>
+> **Not resolved or new**
+> 1. **A7: what "area" means is still unclear, and its reason claims something the rule doesn't do.**
+>    - *Unclear definition:* "the same 0.05° area (about 5 km)" could mean a grid cell, like A5, or a distance from the station. The two choose different pairs: a grid cell splits neighbouring stations at its edges, and a distance doesn't.
+>    - *The reason doesn't hold:* the stated reason says the stations in a pair are "far enough apart that one station's signage isn't seen at its pair". But sharing an area only keeps them *close*; nothing sets a minimum distance. Downtown stations can be a block apart.
+>    - *Why it matters:* comparison riders seeing campaign signage would shrink the measured effect. Same-area pairs also produce more riders who use stations in both groups, and A6 excludes riders split evenly between groups.
+>    - *Fix:* state the area as a grid cell or a distance, and either set a minimum distance between the stations in a pair or state the spillover risk as a limit.
+> 2. **A7: neither option can yet be applied the same way twice.** These steps are missing:
+>    - how pairs are formed, for example the closest pre-launch trip counts, and in what order;
+>    - what happens on ties;
+>    - what happens to a station with no partner in its area, or an odd number of stations in an area;
+>    - which window "pre-launch target trips" refers to (the old A6 text "in the 8 weeks before launch" was moved out and not restated);
+>    - whether Option 1's matches are recorded before launch. Option 2 says so; Option 1 doesn't.
+> 3. **A7 adds thresholds without reasons.** Option 1 uses 2025 ranks 11–30 and the 2024 top 40, and Option 2 uses a pool of 20 and the 2024 top 40. This is the same step 1.5 gap that item 1 just closed.
+> 4. **Option 2 changes what the Where rule delivers, and neither A7 nor page 1 says so.**
+>    - *What's wrong:* under Option 2 the campaign stations come from a top-20 pool and are chosen by random draw, so they're no longer the Where list. A7's trade-off says "some of the very busiest stations may fall in the comparison group". In fact about half the pool, including roughly half of the Where stations, is expected to go there.
+>    - *Page 1:* the Where line still promises "up to 10 stations", and the Test line doesn't mention that there's an open design choice. The SMART "Where" row has the same problem.
+>    - *Why it matters:* Lily needs to see on page 1 that choosing Option 2 means the Where list stops being the campaign list. Otherwise she is approving a trade-off she hasn't been shown.
+>    - *Fix:* give the trade-off honestly as "about half of the top stations become comparison stations". Add one line to page 1 under Test: "Design choice for Lily: reach first or fair test first (A7)."
+>
+> **Not blocking**
+> - Counting US public holidays as weekdays sits awkwardly with Lily's "working week", and it has no reason. It also doesn't say which holiday list is meant (federal or Illinois). Give a one-line reason, such as "about 10 days a year, too few to change the share [A]", or exclude holidays.
+> - The stage record's "Outcome" still reads as if Ask had been accepted and closed, not reopened. Update it when ASK-04 comes back.
+>
+> **Verdict: FIX FIRST.**
+> - Items 1–3 are A7 drafting fixes.
+> - Item 4 is about stating the trade-off honestly, which matters most because Lily makes this decision. Once these are fixed, A7 should be ready for ASK-04.
+
+### Owner decision and fixes after QA note 8 (2026-12-09)
+Analyst team stopped instead of fixing (fifth QA round since reopening; plan §13 overrun signal) and proposed a split. **Owner approved:** Ask keeps only Lily's design choice; the pairing method moves to Stage 6 (change register #3).
+| # | Fix |
+|---|---|
+| 1–3 | Accepted and moved to Stage 6 (change register #3): area definition, minimum distance and spillover, pair formation, ties, unmatched stations, pre-launch window, reasons for pool thresholds. A7 no longer states any of these |
+| 4 | A7 reduced to Lily's choice with the honest trade-off ("about half of the top stations, including about half of the Where list, become comparison stations"); page 1 Test line flags the design choice; SMART Where row notes "or fewer under A7 option 2" |
+| NTH | Holidays: US federal holidays counted as weekdays, with a reason [A]. Outcome section to be updated when ASK-04 returns |
+Backup: `private/backups/2026-12-09/stakeholder_brief_before_split.md`.
+
+### QA note 9 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+*(Word for word as relayed, including the owner's decision.)*
+> QA note 9: Ask (from the QA session, relayed by the owner)
+>
+> Resolved: A7 choice and recommendation label; page 1 and SMART Where show
+> the choice; change register #3 covers QA note 8 items 1–3; holiday reason
+> added; nothing else changed.
+>
+> Not resolved or new:
+> 1. A7 Option 1 states only its cost. Add its benefit, e.g. "every top
+>    station reaches riders and all of Lily's capacity is used; but…".
+> 2. Change register #3 omits "assignment recorded before launch, under
+>    either option". Add it.
+>
+> Not blocking: #3 type "Scheduled" is not a plan §12 type (use "Material
+> issue in scope" or note the deviation); stage record "Material issues"
+> should mention QA note 8 and the owner's split.
+>
+> Verdict: FIX FIRST. Two one-line fixes, no rule changes. No further QA
+> round needed: record the edits in the stage record, then prepare ASK-04.
+>
+> Owner decision: QA stays in a separate Claude session (GPT-as-QA
+> considered and declined; not a plan change, nothing to log beyond this
+> note).
+>
+> Next: apply the two fixes, update the stage record, then give me the
+> complete ASK-04 package for Lily as one block.
+
+### Fixes made after QA note 9 (2026-12-09)
+| # | Fix |
+|---|---|
+| 1 | A7 option 1 now states its benefit (every top station reaches riders; all of Lily's capacity used) before its cost |
+| 2 | Change register #3 adds "assignment recorded before launch under either option" |
+| NTH | Change register #3 type now "Material issue in scope (scheduled for Stage 6)"; "Material issues" below mentions QA note 8 and the split |
+Per QA note 9, no further QA round: QA passed subject to these two one-line fixes.
+
+### ASK-04 — analyst team → Lily (prepared 2026-12-09; round 2)
+Cover note below, followed by the full brief (without status line and footer) as of the same date.
+```
+ASK-04: brief updated for your confirmation (round 2)
+
+Lily, after you accepted the brief (ASK-03), we checked it against our
+course and case-study standards and found items a brief like this should
+have. We've added them. None of the three decision rules or thresholds
+has changed. Our QA Analyst has checked every change.
+
+What changed:
+1. Page 1 is now a one-page summary; everything else is in appendices,
+   nothing cut.
+2. Added: a business task statement, key stakeholders (including the owners
+   of trip and membership systems and of rider data, to be named by you),
+   the problem type, a SMART check of the three questions, context from
+   the case (users ride more for leisure; about 30% commute; analysts can't
+   use riders' personal information), and a scope of work.
+3. The disclosure now names what we had seen before setting the rules:
+   the weekday-daytime share, the seasonal pattern and the busiest
+   stations, i.e. what each rule measures.
+4. Every threshold in the appendices now has a reason.
+5. The test (A6) adds who computes it: Cyclistic's system owners inside
+   their systems; we receive only group totals, including the count of
+   riders left out for using both groups' stations equally.
+6. NEW, A7: our Where list and a fair test pull against each other, so the
+   test design needs your choice (below). The detailed pairing method will
+   be built in the final recommendations stage for the option you choose.
+
+Four decisions we need from you:
+A. Test design (A7): Option 1, reach first (all top stations get the
+   campaign; weaker test), or Option 2, fair test first (our
+   recommendation: random pairs; about half of the top stations become
+   comparison stations)?
+B. Timing: we can't commit to calendar dates, so the Monday campaign-team
+   brief can't be promised. Three stages of work come first. What should we
+   tell your campaign team?
+C. "Places and times": you asked for useful places and times. The brief
+   gives places and a launch season. Is the season enough, or do you also
+   want days of the week and times of day for on-site promotion?
+D. Do you accept the added sections and the A6 change?
+
+Please reply in your standard format, labelled "ASK-04 reply", with your
+answers to A-D.
+
+=== UPDATED BRIEF ===
+```
+
+### ASK-04 reply — Lily → analyst team (received 2026-12-09, relayed by the owner; round 2)
+> * Verdict: REVISE — I accept the added scope and make the decisions below. One factual justification needs correcting.
+> * A — Test design: Choose Option 2, prioritising a credible test. I accept that campaign stations may come from outside the Where shortlist and that some shortlisted stations will receive no campaign. This is an authorised exception for test assignment; the Where ranking remains our descriptive shortlist. Random assignment improves the comparison but does not guarantee that spillover or other biases disappear.
+> * B — Timing: Tell the campaign team Monday will be a planning update, with findings and draft recommendations following after Analyse is accepted. Do not promise a launch date yet. Report timing risks at each stage.
+> * C — Places and times: Include recommended days and times of day for on-site promotion, supported by the selected group's activity. Treat this as an explicit addition to scope; propose the necessary definitions before analysing it.
+> * D — Added sections and A6: Accepted. Detailed pairing can be completed in the final recommendations stage before deployment. I will secure named system and privacy owners; their participation, tracking capability and approvals remain unconfirmed.
+> * Must-fix:
+>    1. Evidence — A5: Below 60% station coverage does not necessarily mean most trips are excluded. At 55%, a majority still have stations. I accept 60% as a proposed business cutoff, but its justification must accurately describe the coverage loss.
+> * Nice-to-have: Describe the options as prioritising placement at busy stations versus stronger evaluation. Trip activity does not establish campaign reach.
+> * Campaign-team line: Prepare for a controlled conversion test, with some busy locations held back for comparison; Monday is a planning update, not a findings presentation.
+
 ## Routine fixes
 None beyond the QA fixes listed above.
 
 ## Material issues
-None raised by Lily in round 1. QA notes 1–3 found 7 issues, all fixed before ASK-03. After the reopening, QA notes 4–5 found further issues (see the fixes tables); two need owner decisions (dates; body length).
+None raised by Lily in round 1. QA notes 1–3 found 7 issues, all fixed before ASK-03. After the reopening, QA notes 4–5 found further issues (see the fixes tables); the owner decided both (no dates; one-page summary + appendices). QA note 7 (step 1.5 re-run) found one material design issue (A6/A7 assignment). After QA note 8 the owner approved a split: Lily decides the design option in ASK-04 (A7); the pairing method moves to Stage 6 (change register #3). QA note 9 passed subject to two one-line fixes, made.
 
 ## Outcome
-**Accepted by simulated Lily (GPT), 2026-12-09, in review round 1 of 2.** Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
+**Round 1 (ASK-03): accepted by simulated Lily (GPT), 2026-12-09. Then reopened (see Reopening); round 2 (ASK-04) pending.** Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
 
 ## Owner notes
 *(2–3 lines from the owner, optional; recorded as "none" if skipped)*

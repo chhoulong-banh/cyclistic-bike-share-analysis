@@ -10,7 +10,7 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | 🟡 Reopened 2026-12-09: brief accepted (round 1); adding course and case items (business task, stakeholders, SMART, problem type, timeline) for Lily's confirmation |
+| 1 Ask | 🟡 Reopened 2026-12-09: course and case items added, QA passed; ASK-04 (round 2) with Lily |
 | 2 Prepare | ⬜ Not started |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
