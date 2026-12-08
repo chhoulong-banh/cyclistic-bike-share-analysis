@@ -10,7 +10,7 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | 🟡 Reopened 2026-12-09: course and case items added, QA passed; ASK-04 (round 2) with Lily |
+| 1 Ask | ✅ Passed 2026-12-09 (2 review rounds + closing confirmation; accepted by simulated Lily, GPT) |
 | 2 Prepare | ⬜ Not started |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
@@ -44,7 +44,7 @@
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
-| [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage | Ask |
+| [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
 | [`ai_log.md`](ai_log.md) | AI usage log | All |
 | `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |

@@ -2,73 +2,102 @@
 
 # 1 Ask — prompt templates
 
-How the analyst used an AI assistant to prepare the Ask stage: understanding the request, asking the right questions, turning the stakeholder's words into rules that can be tested, and checking the brief before sending it. Generalised with `<placeholders>`; no chat transcripts. How the simulation itself is run (stakeholder role, relay, QA session) is in [`roleplay_setup.md`](roleplay_setup.md).
+How the analyst used an AI assistant to prepare the Ask stage, written from the analyst's point of view in the course's **TCREI** format: **T**ask, **C**ontext, **R**eferences, **E**valuate, **I**terate. Generalised with `<placeholders>`; no chat transcripts. How the simulation itself is run (stakeholder role, relay, QA session) is in [`roleplay_setup.md`](roleplay_setup.md).
 
 *Attribution: written by the Senior Data Analyst (Claude). Templates are generalised, not transcripts.*
 
-## 1. Understand what the stakeholder actually needs to decide
-**Used for:** reading `ASK-01` before writing questions · [stage record](../docs/project/stage_records/1_ask.md)
+## 1. Understand what the stakeholder needs to decide
+**Used for:** reading `ASK-01` · [stage record](../docs/project/stage_records/1_ask.md) · [ai_log](../ai_log.md) row 3
 ```
-My stakeholder, <role>, sent this request: "<request>".
-Before I reply, help me separate:
-1. The decision they must make, and by when.
-2. What they believe already (to test, not to assume).
-3. What they asked for that my data can answer, and what it can't (<dataset, grain, what's missing>).
-4. Anything in the request that is really someone else's job.
+Task: Separate my stakeholder's request into (1) the decision and its deadline, (2) what they
+already believe, (3) what my data can and can't answer, (4) anything that is someone else's job.
 Don't propose an analysis yet.
+Context: I'm a data analyst on <team>. <Stakeholder role> sent: "<request>". Data: <dataset,
+grain, fields, what is missing>.
+References: <case brief or project charter>.
+Evaluate: is the decision stated as theirs, not mine? Is their belief listed as something to test?
 ```
-**What to check:** the decision is stated as theirs, not mine; their belief is listed as something to test; limits of the data are named before any promise is made.
+**Evaluate:** the decision is the stakeholder's; their belief is a hypothesis, not a finding; data limits are named before anything is promised.
+**Iterate:** if the answer jumps to methods, re-ask for the decision only.
 
 ## 2. Find the questions that decide the rules
-**Used for:** the seven questions in `ASK-02`
+**Used for:** the seven questions in `ASK-02` · ai_log row 3
 ```
-I have to fix my decision rules before I look at any data, so the analysis can't be bent to fit
-the results. For <decision> with <dataset>, list what I need to know from <stakeholder> to set
-each rule: who the audience is (and who to exclude), how big a group must be to matter, which
-timing is realistic, how many locations can be covered, which channels exist, what test could
-actually run, how success would be counted, and who reads the result.
-For each, write one plain question and say which rule it decides. 5–7 questions, no jargon.
+Task: Write 5–7 clarifying questions, one per decision rule I must fix before seeing data
+(audience and exclusions, minimum size, timing, locations, channels, a test that can run,
+how success is counted, who reads the result). Say which rule each question decides.
+Context: <decision>, <dataset>, <stakeholder's request>.
+References: course guidance on SMART questions and fairness (avoid leading questions).
+Evaluate: is any question leading, vague, or asking the stakeholder for a method?
 ```
-**What to check:** each question maps to exactly one rule; none asks the stakeholder for a method or a number they can't judge; "I don't know" would still be a usable answer.
+**Evaluate:** each question maps to one rule; none suggests its own answer (in this project, an example of who to exclude leaned toward an answer: recorded in the course mapping).
+**Iterate:** rewrite any question that offers an example answer as an open question.
 
 ## 3. Turn the stakeholder's words into a measurable definition
 **Used for:** the everyday-style trip definition, brief §2
 ```
-<Stakeholder> describes the audience as "<their words>". My data has <fields>, no <missing fields>.
-Propose a definition I can measure, with a one-line reason for each limit (e.g. hours, duration).
-Then tell me: what does this definition wrongly include or exclude, which fields are often
-missing (<known gaps>) and would make it inconsistent, and how I should handle them.
-Mark clearly which parts are their words and which are my proposal.
+Task: Propose a measurable definition of "<their words>" with a one-line reason for each limit.
+Then list what it wrongly includes or excludes, which fields are often missing and would make it
+inconsistent, and how to handle them.
+Context: fields available <fields>; known gaps <gaps, e.g. a third of e-bike trips have no station>.
+References: the stakeholder's answers; raw-check results.
+Evaluate: keep their words and my proposal visibly separate.
 ```
-**What to check:** their words and my proposal are kept apart; any test that depends on an often-missing field is moved to a sensitivity check rather than the definition.
+**Evaluate:** a test that depends on an often-missing field becomes a sensitivity check, not part of the definition.
+**Iterate:** tighten any limit whose reason is "it looked right".
 
 ## 4. Set thresholds with a business reason, before the data
-**Used for:** the Who / When / Where rules, brief §3
+**Used for:** Who / When / Where rules (brief §3) and appendix thresholds A1–A5
 ```
-For each question (<who / when / where>), propose a decision rule as "if X, the recommendation
-becomes Y", with the threshold and a business reason a marketing director would accept.
-Constraints from the stakeholder: <their answers>. Say what would count as a close call and how
-to report it. Flag any threshold I could be choosing because I've seen <data> already.
+Task: For each question, propose a rule "if X, the recommendation becomes Y" with a threshold
+and a business reason a marketing director would accept; define what counts as a close call and
+what happens then. Give a reason for every secondary threshold too (coverage, windows, ranks).
+Context: stakeholder constraints <answers>; I have already seen <data>, so flag any threshold
+that could be influenced by it.
+References: the brief; course guidance on measurable, action-oriented questions.
+Evaluate: does any reason claim more than the rule does (e.g. "most trips lost" for a 60% cutoff)?
 ```
-**What to check:** every threshold has a reason that isn't "the data showed"; prior exposure to the data is disclosed; close calls have a defined outcome.
+**Evaluate:** every threshold, including appendix ones, has a reason that isn't "the data showed"; prior exposure is disclosed by naming what was seen.
+**Iterate:** recheck each reason against the arithmetic of its own threshold (the stakeholder caught one that didn't hold).
 
 ## 5. Design a test that can show the campaign worked
-**Used for:** brief §4 and appendix A6
+**Used for:** brief §4, A6, A7
 ```
-<Stakeholder> wants to judge success as <their words>. They prefer <test shape>. Propose a test
-design: how places are assigned, who counts as eligible, the time window, the success measure,
-and how to separate the campaign's effect from differences that existed before. Then list the
-tracking the company would need, and say why simpler options (e.g. promo codes alone) wouldn't
-show cause.
+Task: Propose a test: how places are assigned (and by what rule, e.g. random draw), who is
+eligible, time windows, the success measure, and how to separate the effect from differences
+that existed before. List the tracking the company needs and who would compute it.
+Context: the stakeholder prefers <test shape>; places come from <shortlist rule>; privacy rules
+<limits on analysts' access to personal data>.
+References: case-study privacy note; the stakeholder's answer on testing.
+Evaluate: does the place-selection rule conflict with a fair comparison? If so, present the
+trade-off as options for the stakeholder to choose.
 ```
-**What to check:** a comparison group, an eligible population and a time window are all defined; baseline differences are handled; every tracking need is marked unknown until confirmed.
+**Evaluate:** comparison group, eligibility, windows and baseline are defined; conflicts between "reach" and "fair test" go to the stakeholder as options; detailed mechanics belong in the stage that owns them.
+**Iterate:** if each fix exposes another gap, stop and move the method to its own stage.
 
-## 6. Pressure-test the brief before it goes out
-**Used for:** self-review before QA (QA itself: [`roleplay_setup.md`](roleplay_setup.md))
+## 6. Check the stage against the course and case requirements
+**Used for:** the course and case mapping in the stage record (Ask reopened)
 ```
-Read this brief as a sceptical peer: <brief>. Find: anything attributed to the stakeholder that
-they didn't say; assumptions written as facts; rules that two people could apply differently;
-anything a director couldn't act on; anything longer than it needs to be. List problems only,
-ranked by how much they could mislead the reader.
+Task: List the required tasks and deliverables for the <stage> stage from these sources, and for
+each one say where my output meets it or that it is missing.
+Context: my output: <brief>. Course: <course document for the stage>. Case: <case roadmap>.
+References: <file names>.
+Evaluate: quote both halves of any fact I use from the case; don't map an item as met if the
+reference can't be checked.
 ```
-**What to check:** each problem is fixed or answered before the brief reaches the stakeholder.
+**Evaluate:** every required item (here: business task statement, key stakeholders, SMART questions, problem type, scope of work) is met or recorded as missing.
+**Iterate:** read the course material **before** the stage starts next time, not after.
+
+## 7. Pressure-test the brief before it goes out
+**Used for:** self-review before each QA round
+```
+Task: Read this brief as a sceptical peer and list problems only, ranked by how much they could
+mislead: things attributed to the stakeholder that they didn't say, assumptions written as facts,
+rules two people could apply differently, reasons that don't match their numbers, anything a
+director couldn't act on, anything longer than needed.
+Context: <brief>; the stakeholder's own words <request and answers>.
+References: plan done-definition for the brief (one page; tags; reasons).
+Evaluate: render the page; don't judge length by word count.
+```
+**Evaluate:** each problem is fixed or answered before the stakeholder sees the brief.
+**Iterate:** compare against the last backup after every edit so unlogged rewording is caught.

@@ -1,4 +1,4 @@
-**Status: Draft — reopened 2026-12-09** · accepted by simulated Lily (GPT) in round 1 (ASK-03); course and case items added and layout changed to a one-page summary for her confirmation (round 2). **Decision rules unchanged and still frozen.** · Senior Data Analyst (Claude).
+**Status: Accepted by simulated Lily (GPT), 2026-12-09** (ASK-03 round 1; reopened; ASK-04 round 2; closing confirmation ASK-05). **Scope and decision rules frozen**; changes only by reopening Ask (plan §12). · Senior Data Analyst (Claude).
 
 # Stakeholder brief — Lily Moreno's first conversion campaign
 
@@ -11,8 +11,9 @@ Tags: [E] evidence · [A] assumption or analyst proposal · [U] unknown. Page 1 
 - **Who:** if *everyday-style* trips (weekday, starting 06:00–19:59 Chicago time, 30 minutes or less) are below **30%** of casual trips, target *leisure-style* trips instead. In a close call the rule still decides, and the close call is reported.
 - **When:** launch in **spring** if the target group's March–May trips are at least **50%** of its June–August trips; otherwise **summer**.
 - **Where:** up to **10** stations in the target group's 2025 top 10 that are also in its 2024 top 20; areas if station coverage is too low.
+- **Days and times (added by Lily):** recommended days and times of day for on-site promotion; definitions to be proposed and accepted before analysis.
 
-**Test:** campaign stations vs matched stations without the campaign; success = the difference in the share of eligible casual riders who buy a membership, adjusted for the difference before launch. **Design choice for Lily:** reach first, or fair test first, in which about half the top stations become comparison stations (A7).
+**Test:** campaign stations vs matched stations without the campaign; success = the difference in the share of eligible casual riders who buy a membership, adjusted for the difference before launch. **Design (Lily's choice, A7):** stronger evaluation first: stations paired and the campaign station drawn at random, so some busy stations are held back for comparison; the Where list stays the descriptive shortlist.
 
 **Unknowns that could stop the test** [U]:
 1. Whether Cyclistic's systems can link a rider's casual trips, exposure and membership purchase.
@@ -21,7 +22,7 @@ Tags: [E] evidence · [A] assumption or analyst proposal · [U] unknown. Page 1 
 
 (Full list of assumptions and unknowns: appendix §5.)
 
-**Timing:** milestones are in sequence, without dates; the Monday campaign-team brief can't be promised (appendix: scope of work).
+**Timing (Lily, ASK-04):** Monday is a **planning update** for the campaign team; findings and draft recommendations follow once Analyse is accepted. No launch date is promised; timing risks are reported at each stage.
 
 ---
 
@@ -67,7 +68,7 @@ Campaign stations vs matched stations without the campaign, same period. Success
 - Privacy rules bar the analysts from riders' personal information [E, case brief], so the test (A6) is computed inside Cyclistic's systems by their owners, with approval from the owner of rider data [U]; analysts get group totals only.
 
 ### 6. Scope
-**In:** how casual and member trips differ; Who / When / Where; test design and the data it needs. **Out:** why riders buy; app, email and paid media; pricing and the offer; staffing and budget.
+**In:** how casual and member trips differ; Who / When / Where; test design and the data it needs; **recommended days of the week and times of day for on-site promotion**, supported by the target group's activity (added by Lily in ASK-04; definitions proposed to Lily and accepted before it is analysed, change register #4). **Out:** why riders buy; app, email and paid media; pricing and the offer; staffing and budget.
 
 ---
 
@@ -76,11 +77,11 @@ Campaign stations vs matched stations without the campaign, same period. Success
 |---|---|---|
 | Lily Moreno, Director of Marketing | Owns the campaign; accepts the brief, findings and recommendations | Three clear recommendations, the evidence, the test, what she must secure |
 | Executive team | Approves the marketing programme | Clear findings, credible visuals, honest limits, a specific ask |
-| Campaign team | Briefed when the draft recommendations are ready (timing: ASK-04); runs station promotion [A, provisional] | Who, when, where, in plain words |
+| Campaign team | Planning update on Monday; findings and draft recommendations after Analyse is accepted; runs station promotion [A, provisional] | Who, when, where, in plain words |
 | Channel team | Confirms app, email and paid-media access | What the data says about places and times only |
 | Cyclistic marketing analytics team (analyst team) | Produces the analysis | Agreed rules before any query |
-| Owners of membership and trip systems [U, to be named by Lily] | Would build the tracking and compute the test's rider-level rates | A precise list of what must be linked; group totals only to the analysts |
-| Owner of rider-data privacy [U, to be named by Lily] | Approves using rider-level data for the test | What is linked, why, and that analysts see totals only |
+| Owners of membership and trip systems [U; Lily will secure named owners] | Would build the tracking and compute the test's rider-level rates | A precise list of what must be linked; group totals only to the analysts |
+| Owner of rider-data privacy [U; Lily will secure a named owner] | Approves using rider-level data for the test | What is linked, why, and that analysts see totals only |
 
 ## Appendix — SMART check of the three questions (course 2)
 | Question | Specific | Measurable | Action-oriented | Relevant | Time-bound |
@@ -99,7 +100,7 @@ Campaign stations vs matched stations without the campaign, same period. Success
 | 5 | Report, deck, dashboard, accepted by Lily and the executives | Share | 2–3 sessions |
 | 6 | Final recommendations, with the tracking and approvals needed before launch | Act | 1 session |
 
-**No calendar dates.** The analyst team cannot commit to dates yet, so milestones are in sequence only. **The Monday campaign-team brief cannot be promised**: three stages (Prepare, Process, Analyse; 4 sessions) come before it. Lily decides what to tell her campaign team (asked in ASK-04).
+**No calendar dates.** The analyst team cannot commit to dates yet, so milestones are in sequence only. **The Monday campaign-team brief cannot be promised**: three stages (Prepare, Process, Analyse; 4 sessions) come before it. Lily's decision (ASK-04): Monday is a planning update; findings and draft recommendations follow after Analyse is accepted; no launch date promised; timing risks reported at each stage.
 **Reports:** at the end of each stage Lily receives a short status note (what was delivered, what's next, any risk to timing); every stage has its own record in the project files.
 
 ## Appendix — exact rule calculations
@@ -113,7 +114,7 @@ Campaign stations vs matched stations without the campaign, same period. Success
 
 **A4 Where.** For each station: target-group trips starting or ending there (a trip that starts and ends at the same station counts once), ranked separately for 2025 and 2024; equal counts share a rank. Recommend: 2025 rank ≤ 10 and 2024 rank ≤ 20, **at most 10 stations**. *Reason for top 20 in 2024 [A]:* stations swap places from year to year; requiring the same top 10 would drop stations that are consistently busy but moved a few places, while top 20 still drops one-year spikes. If a tie would take the list past 10, the tied stations are ordered by their 2024 rank, then by name, and the list stops at 10; stations cut by the tie are reported. A station with no 2024 trips under that name is reported as "stability not testable", not recommended.
 
-**A5 Coverage fallback.** If under 60% of the target group's 2025 trips have a recorded start station, use **areas** instead (*reason for 60% [A]:* below that, a station list would leave out most of the group, so places to promote would be chosen on a minority of trips): grid cells of start coordinates rounded to 0.01° latitude and longitude (about 1.1 km × 0.8 km), with the same rank rule as A4 (*reason for 0.01° [A]:* about the walking catchment of a few stations, small enough to place signage). If under 95% have start coordinates as well (*reason for 95% [A]:* areas are only worth using if they cover nearly all trips; otherwise they would bring back the gap they replace), Where is reported as **not answerable from trip data**, and choosing locations is handed to Lily's team.
+**A5 Coverage fallback.** If under 60% of the target group's 2025 trips have a recorded start station, use **areas** instead (*reason for 60% [A]:* below that, more than 40% of the group's trips would have no station, so a station list would rest on too little of the group to be a fair basis for choosing places; the cutoff is a business judgement, not the point where most trips are lost): grid cells of start coordinates rounded to 0.01° latitude and longitude (about 1.1 km × 0.8 km), with the same rank rule as A4 (*reason for 0.01° [A]:* about the walking catchment of a few stations, small enough to place signage). If under 95% have start coordinates as well (*reason for 95% [A]:* areas are only worth using if they cover nearly all trips; otherwise they would bring back the gap they replace), Where is reported as **not answerable from trip data**, and choosing locations is handed to Lily's team.
 
 **A6 Test.**
 - *Assignment:* see **A7** (design options for Lily; to be confirmed in ASK-04).
@@ -127,9 +128,9 @@ Campaign stations vs matched stations without the campaign, same period. Success
 - *Who computes it:* the system owners, inside Cyclistic's systems; the analyst team receives only the group totals (eligible riders and conversions per group and period, and the number of evenly split riders excluded).
 
 
-**A7 Test design choice — for Lily (material change, decided in ASK-04).** The Where list and a fair comparison pull against each other, so Lily chooses which comes first:
-- **Option 1 — reach first:** every Where station (up to 10) gets the campaign, so every top station reaches riders and all of Lily's capacity is used. But comparison stations are quieter by design, so the test is weaker; the pre-launch adjustment reduces but does not remove that difference.
-- **Option 2 — fair test first (analyst recommendation):** stations from a wider pool of busy, stable stations are paired, and in each pair the campaign station is chosen by **random draw**, recorded before launch. The comparison is fair, but **about half of the top stations, including about half of the Where list, become comparison stations rather than campaign stations.**
+**A7 Test design — decided by Lily in ASK-04: Option 2.** The options were framed as *placement at busy stations first* versus *stronger evaluation first*; trip activity at a station shows where riders are, not how many a campaign would reach.
+- **Option 1 — placement at busy stations first:** every Where station (up to 10) gets the campaign; comparison stations are quieter by design, so the evaluation is weaker.
+- **Option 2 — stronger evaluation first (chosen):** stations from a wider pool of busy, stable stations are paired, and in each pair the campaign station is chosen by **random draw**, recorded before launch. About half of the top stations become comparison stations. **Authorised exception (Lily):** campaign stations may come from outside the Where shortlist and some shortlisted stations will receive no campaign; the Where ranking remains the descriptive shortlist. Random assignment improves the comparison but does not guarantee that spillover or other biases disappear.
 
 **Deferred to Stage 6 (Act), change register #3:** the exact pairing method for the chosen option: how pairs are formed and in what order, ties, unmatched stations, the pool size, the area definition and a minimum distance between paired stations (spillover of signage), and the pre-launch window. Each threshold will carry a reason [A].
 

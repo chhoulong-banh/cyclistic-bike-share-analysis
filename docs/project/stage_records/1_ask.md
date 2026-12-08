@@ -1,6 +1,6 @@
 # Stage record — 1 Ask
 
-**Status: Reopened 2026-12-09.** Brief accepted in round 1; reopened the same day to add the course and case items required by plan §3.0 (amended 2026-12-09), for Lily's confirmation in round 2. Plan: `docs/project/plan.md` §3 Stage 1.
+**Status: Passed 2026-12-09.** Reopened earlier the same day; Brief accepted in round 1; reopened the same day to add the course and case items required by plan §3.0 (amended 2026-12-09), for Lily's confirmation in round 2. Plan: `docs/project/plan.md` §3 Stage 1.
 
 ## Disclosure (plan §7.8)
 The analyst team (Claude) has seen results from an earlier exploration of this data, including how often casual trips fall on weekday daytimes, their seasonal pattern and their busiest stations. This Ask stage is therefore **not blind**. Any decision rule set in this stage will be set from Lily's answers and marketing logic, and the stakeholder brief will repeat this disclosure so Lily sees it before she accepts any threshold.
@@ -507,6 +507,63 @@ answers to A-D.
 > * Nice-to-have: Describe the options as prioritising placement at busy stations versus stronger evaluation. Trip activity does not establish campaign reach.
 > * Campaign-team line: Prepare for a controlled conversion test, with some busy locations held back for comparison; Monday is a planning update, not a findings presentation.
 
+### Changes after the ASK-04 reply (2026-12-09)
+| Item | Change |
+|---|---|
+| Must-fix 1 (A5) | Reason for 60% corrected: below it, more than 40% of the group's trips would have no station; the cutoff is a business judgement, not the point where most trips are lost |
+| A (test design) | A7 records Lily's choice, Option 2, with her authorised exception and her caveat on spillover and other biases; change register #5 |
+| B (timing) | Page 1, stakeholder table and scope of work: Monday is a planning update; findings after Analyse is accepted; no launch date; timing risks reported each stage |
+| C (days and times) | Added to scope and page 1; definitions to be proposed and accepted before analysis (change register #4) |
+| D | Recorded: added sections and A6 accepted; Lily will secure named system and privacy owners |
+| Nice-to-have | Options described as "placement at busy stations first" vs "stronger evaluation first"; note that trip activity does not establish reach |
+Round limit reached (2 of 2). **Owner's choice (plan §5.3): one closing question to Lily (ASK-05).**
+
+### ASK-05 — analyst team → Lily (closing confirmation, prepared 2026-12-09)
+```
+ASK-05: closing confirmation (not a new review round)
+
+Lily, your second review round (ASK-04) was the last one, so we're closing
+the Ask stage with one question: are your must-fix and your decisions
+recorded correctly? Please don't raise new must-fix items; anything new
+goes on a list for a later stage.
+
+How we recorded your ASK-04 reply, word for word from the updated brief:
+
+1. Your must-fix (A5, the 60% reason):
+**A5 Coverage fallback.** If under 60% of the target group's 2025 trips have a recorded start station, use **areas** instead (*reason for 60% [A]:* below that, more than 40% of the group's trips would have no station, so a station list would rest on too little of the group to be a fair basis for choosing places; the cutoff is a business judgement, not the point where most trips are lost): grid cells of start coordinates rounded to 0.01° latitude and longitude (about 1.1 km × 0.8 km), with the same rank rule as A4 (*reason for 0.01° [A]:* about the walking catchment of a few stations, small enough to place signage). If under 95% have start coordinates as well (*reason for 95% [A]:* areas are only worth using if they cover nearly all trips; otherwise they would bring back the gap they replace), Where is reported as **not answerable from trip data**, and choosing locations is handed to Lily's team.
+
+2. Decision A (test design), appendix A7:
+**A7 Test design — decided by Lily in ASK-04: Option 2.** The options were framed as *placement at busy stations first* versus *stronger evaluation first*; trip activity at a station shows where riders are, not how many a campaign would reach.
+- **Option 1 — placement at busy stations first:** every Where station (up to 10) gets the campaign; comparison stations are quieter by design, so the evaluation is weaker.
+- **Option 2 — stronger evaluation first (chosen):** stations from a wider pool of busy, stable stations are paired, and in each pair the campaign station is chosen by **random draw**, recorded before launch. About half of the top stations become comparison stations. **Authorised exception (Lily):** campaign stations may come from outside the Where shortlist and some shortlisted stations will receive no campaign; the Where ranking remains the descriptive shortlist. Random assignment improves the comparison but does not guarantee that spillover or other biases disappear.
+
+   Page 1 now reads:
+**Test:** campaign stations vs matched stations without the campaign; success = the difference in the share of eligible casual riders who buy a membership, adjusted for the difference before launch. **Design (Lily's choice, A7):** stronger evaluation first: stations paired and the campaign station drawn at random, so some busy stations are held back for comparison; the Where list stays the descriptive shortlist.
+
+3. Decision B (timing), page 1:
+**Timing (Lily, ASK-04):** Monday is a **planning update** for the campaign team; findings and draft recommendations follow once Analyse is accepted. No launch date is promised; timing risks are reported at each stage.
+
+4. Decision C (days and times), added to page 1 and scope:
+- **Days and times (added by Lily):** recommended days and times of day for on-site promotion; definitions to be proposed and accepted before analysis.
+**In:** how casual and member trips differ; Who / When / Where; test design and the data it needs; **recommended days of the week and times of day for on-site promotion**, supported by the target group's activity (added by Lily in ASK-04; definitions proposed to Lily and accepted before it is analysed, change register #4).
+   The definitions will come to you for acceptance before any analysis.
+
+5. Decision D: added sections and A6 accepted; you will secure named
+   system and privacy owners, which stay unconfirmed until then.
+
+Your nice-to-have: the options are now called "placement at busy stations
+first" and "stronger evaluation first", with a note that trip activity does
+not establish reach.
+
+Please reply labelled "ASK-05 reply" with:
+- Resolved and recorded correctly: YES / NO (if NO: which item and why, one line)
+- Ask stage: ACCEPT / NOT ACCEPTED
+```
+
+### ASK-05 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+> * Resolved and recorded correctly: YES
+> * Ask stage: ACCEPT
+
 ## Routine fixes
 None beyond the QA fixes listed above.
 
@@ -514,18 +571,18 @@ None beyond the QA fixes listed above.
 None raised by Lily in round 1. QA notes 1–3 found 7 issues, all fixed before ASK-03. After the reopening, QA notes 4–5 found further issues (see the fixes tables); the owner decided both (no dates; one-page summary + appendices). QA note 7 (step 1.5 re-run) found one material design issue (A6/A7 assignment). After QA note 8 the owner approved a split: Lily decides the design option in ASK-04 (A7); the pairing method moves to Stage 6 (change register #3). QA note 9 passed subject to two one-line fixes, made.
 
 ## Outcome
-**Round 1 (ASK-03): accepted by simulated Lily (GPT), 2026-12-09. Then reopened (see Reopening); round 2 (ASK-04) pending.** Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
+**Passed 2026-12-09: accepted by simulated Lily (GPT)** after round 1 (ASK-03, accepted), reopening for course and case items, round 2 (ASK-04, revise: one fix + decisions A–D), and a closing confirmation (ASK-05: YES, ACCEPT) chosen by the owner under plan §5.3. Scope and decision rules frozen. Carried forward: change register #1 (Stage 6), #3 (Stage 6), #4 (start of Analyse), #5 (A7 decision). Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
 
 ## Owner notes
-*(2–3 lines from the owner, optional; recorded as "none" if skipped)*
+None (owner, 2026-12-09).
 
 ## Stage close-out checklist (plan §4)
-- [ ] Course and case deliverables mapped and met
-- [ ] QA note passed (for the reopened sections)
-- [ ] Review reply saved word for word (ASK-04)
-- [ ] Outcome written
-- [ ] Prompt library written (TCREI format)
-- [ ] AI log up to date
-- [ ] README status and repository map updated
-- [ ] Owner notes asked for
-- [ ] Commit checklist run
+- [x] Course and case deliverables mapped and met (mapping table above)
+- [x] QA note passed (notes 1–3 in GPT; 4–9 in a separate Claude session; note 9 PASS subject to two fixes, made)
+- [x] Review reply saved word for word (ASK-03, ASK-04, ASK-05)
+- [x] Outcome written
+- [x] Prompt library written (`prompts/1_ask.md`, TCREI format; simulation set-up in `prompts/roleplay_setup.md`)
+- [x] AI log up to date (rows 3–20)
+- [x] README status and repository map updated
+- [x] Owner notes asked for (owner: none)
+- [x] Commit checklist run
