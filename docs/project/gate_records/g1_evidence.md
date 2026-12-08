@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Opened | 2026-12-08 (session 1 of 2) |
-| State | Round 1 REVISE (2026-12-08); round 2 in preparation (script 06 run by owner; package ready: g1_round2_package.md) |
+| State | **Passed 2026-12-08** (2 rounds + closing confirmation) |
 | Round | 2 of 2 (both REVISE) |
 
 ## Package
@@ -41,6 +41,9 @@ Line to the campaign team: prepare a June test targeting short weekday daytime c
 NTH: the "converts better" claim was removed and replaced with "a question for the campaign test" (an overclaim removed, not new work).
 
 ## Outcome
-Round limit reached (plan §4: no round 3). Both must-fix items are consistency fixes, applied. Per the dispute rule (§3.4) the gate decision goes to the **owner**: accept G1 with these fixes, or not. Pending.
+Round limit reached (plan §4: no round 3). Both must-fix items are consistency fixes, applied. Per the dispute rule (§3.4) the decision went to the owner. **Owner tie-break (2026-12-08 23:17):** refer it to simulated Lily as one closing question: were the two round-2 items resolved (yes/no)? Not a third review: no new must-fix items. 
+**Confirmation reply (pasted unedited by the owner, 2026-12-08 23:32):** Resolved: YES. G1 verdict: ACCEPT.
+
+**G1 passed 2026-12-08**: accepted by simulated Lily (GPT) on confirmation after 2 rounds, by owner tie-break. Done in 1 session (timebox 2). Recommendations draft stands until G3.
 
 ## Owner notes

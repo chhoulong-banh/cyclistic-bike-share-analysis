@@ -9,7 +9,7 @@
 | Gate | Phases | State |
 |---|---|---|
 | G0 Brief | Ask · Prepare (reused) · Process (reused) | ✅ Passed 2026-12-08 (2 rounds; accepted by simulated Lily, GPT) |
-| G1 Evidence | Analyse · Act (draft) | 🟡 In progress: round 2 REVISE, fixes applied; owner tie-break pending |
+| G1 Evidence | Analyse · Act (draft) | ✅ Passed 2026-12-08 (2 rounds + confirmation; accepted by simulated Lily, GPT) |
 | G2 Deliverables | Share | ⬜ Not started |
 | G3 Ship | Act (final) | ⬜ Not started |
 

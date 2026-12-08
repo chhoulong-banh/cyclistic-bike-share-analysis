@@ -1,6 +1,6 @@
 # Recommendations (Act · G1 draft)
 
-*Draft for G1, 2026-12-08, by the analyst team (Claude). Evidence: `docs/4_analyse/results.md`. Final at G3.*
+*G1 draft accepted by simulated Lily (GPT), 2026-12-08, on confirmation after 2 rounds (owner tie-break). By the analyst team (Claude). Evidence: `docs/4_analyse/results.md`. Final at G3.*
 
 | # | Recommendation | Usage difference behind it | Limit, sized to its effect |
 |---|---|---|---|
