@@ -32,10 +32,12 @@ Always: trips, not riders; behaviour, not intent. Percentages state their denomi
 **The current project status lives only in the README.** Other files link to it instead of repeating it.
 
 ## 4. Attribution
-- **Claude (AI):** analyst work — framing drafts, SQL and Python, QA, analysis, reports.
-- **Codex (AI):** (1) simulated stakeholder / executive review; (2) owner-authorised corrections, self-checked. Never "independent" or "human" review.
-- **Owner:** direction, every actual approval, runs SQL and scripts, commits and pushes.
-- Verification wording: *previously checked in v2* (name the check) · *traced* (matched to saved output, not recomputed) · *newly computed* (approved script, owner-run). See `master_plan.md` §7.5.
+- **Claude (AI), analyst team:** method, definitions, thresholds, standards, SQL and Python, QA, analysis, deliverables.
+- **GPT (AI), simulated Lily Moreno and executives:** business direction and acceptance at gates. Record as *"accepted by simulated Lily (GPT)"*; never "approved by Lily". Never "independent" or "human" review. Tool name to be confirmed by the owner.
+- **Owner:** manual execution (SQL and script runs, Tableau, git), carrying review packages, repository actions (commit, tag, publish), tie-break.
+- **Footer on every deliverable:** *Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work and publishing by the project owner.*
+- Verification wording: *reused, not re-run* (with the read-only check and date) · *traced* (matched to saved output, not recomputed) · *newly computed* (saved script, owner-run) · *replicated* (matches a separately computed earlier result; compared at G3 only).
+- Earlier attribution rules: `docs/archive/v3/project/master_plan.md` §7.4.
 
 ## 5. Files, tags and dates
 - Documents: lower-case `snake_case.md` in the step folder (README.md excepted). Superseded files move to `docs/archive/` with a `v2_` prefix where they are version-specific.

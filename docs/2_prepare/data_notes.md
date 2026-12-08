@@ -157,7 +157,7 @@ Found by profiling the exported summaries; **recorded, not changed** — none af
 Source: profiling of `exports/l2_station_stats.csv` and `exports/l1_trip_counts.csv`, 2026-12-02.
 
 ## 12. Source-documentation gaps (v3, 2026-12-06)
-Read-only check of the publisher's pages; recorded as **limitations**, not resolved. No data, check result or cleaning output changed. Full audit context: [`audit.md`](../4_analyse/audit.md) §4–§5.
+Read-only check of the publisher's pages; recorded as **limitations**, not resolved. No data, check result or cleaning output changed. Full audit context: [`audit.md`](../archive/v3/4_analyse/audit.md) §4–§5.
 
 | Gap | What the source says | Conflict / open question | Effect |
 |---|---|---|---|
