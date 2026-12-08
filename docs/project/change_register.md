@@ -5,3 +5,4 @@
 | # | Date | Raised by | Type | Item | Decision | Decided by |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-09 | Lily (GPT), ASK-03 reply | Nice-to-have | At the final recommendation stage, make explicit what tracking and operational approvals must be secured before the test can launch | Accepted for Stage 6: it fits the Act done-definition (test design, data needed). No action before Stage 6 | Senior Data Analyst |
+| 2 | 2026-12-09 | Owner | Deviation (recorded) | QA notes 1–3 on the Ask brief were produced in GPT, not in a separate Claude session as plan §2.1 requires. Their findings were valid and all were fixed; from QA note 4 on, QA runs in a separate Claude session | Recorded; attributions corrected; no rework | Owner |
