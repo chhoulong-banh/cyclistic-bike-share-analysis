@@ -20,14 +20,14 @@
    CHICAGO LOCAL time, stored as TIMESTAMP WITHOUT TIME ZONE so no session setting can shift them.
  - built_at is audit time (timestamptz), shown in the viewer's zone (DB_TIMEZONE).
 
- Rules (approved 2026-11-30, see master_plan Decision Log)
+ Rules (set 2026-11-30; recorded in docs/3_process/cleaning_audit.md)
    C1  exclude e-scooters                                   (scope)
    C2  keep one copy of duplicate ride_id (earliest file)   (R3: May/Jun 2024 overlap)
    C3  keep 1 min <= ride_length <= 24 h                    (R4, R6, R7)
    C4  text -> types (timestamps, coordinates)              (R4: all timestamps parse)
    C5  month from started_at, not from the file             (R10)
    C6  station NAME is the key; IDs kept but not used       (R9: IDs re-coded in 2025)
-   C7  blank stations kept, flagged has_start/end_station   (R8: H2 uses the flagged subset)
+   C7  blank stations kept, flagged has_start/end_station   (R8: station analysis uses the flagged subset)
    C8  exclude trips starting or ending at a station with action = 'exclude'
        in ref.station_map (depots, warehouses) — no station names in this file
  Exclusions are applied in order C1 -> C2 -> C3 -> C8: a row gets the FIRST reason that applies,

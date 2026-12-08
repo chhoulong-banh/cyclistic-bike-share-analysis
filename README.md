@@ -1,48 +1,47 @@
-# Cyclistic Bike-Share: Who, When and Where to Convert Casual Riders | AI-Augmented Workflow
+# Cyclistic Bike-Share: Who, When and Where to Convert Casual Riders
 
-**How do casual riders and annual members ride differently, and what does that mean for Lily Moreno's first conversion campaign: who to target, when to launch, and where to reach riders?**
+**How do casual riders and annual members ride differently, and what does that mean for Lily Moreno's first conversion campaign: who to target first, when to launch, and where to reach riders?**
 
-> **Simulated case study.** Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT, tool to be confirmed); data runs, tool work and publishing by the project owner.
+> **Simulated case study.** Cyclistic, Lily Moreno and the executive team are fictional. The analyst team is played by an AI (Claude); Lily Moreno and the executives are played by a second AI (GPT). The project owner runs all data work and tools, relays every message between the two, and publishes the work.
 
-## Status — the single source of current status (2026-12-08)
+> **Start here: read [`docs/project/plan.md`](docs/project/plan.md) in full before any work.** It is the only source of roles, rules, stages and standards for this project. If something is not in the plan, it is not agreed; ask the owner instead of assuming.
 
-| Gate | Phases | State |
-|---|---|---|
-| G0 Brief | Ask · Prepare (reused) · Process (reused) | ✅ Passed 2026-12-08 (2 rounds; accepted by simulated Lily, GPT) |
-| G1 Evidence | Analyse · Act (draft) | ✅ Passed 2026-12-08 (2 rounds + confirmation; accepted by simulated Lily, GPT) |
-| G2 Deliverables | Share | ⬜ Not started |
-| G3 Ship | Act (final) | ⬜ Not started |
+## Status (the only place current status is kept)
 
-**Plan:** [`docs/project/plan.md`](docs/project/plan.md) · **Rules:** [`docs/project/working_rules.md`](docs/project/working_rules.md) · **Why this run:** [`docs/project/v3_closing_note.md`](docs/project/v3_closing_note.md)
-
-**Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (stability only), loaded and cleaned earlier and reused here, not re-run ([`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md)). Data: Divvy / Lyft Bikes and Scooters, LLC (Divvy Data License Agreement). Raw data is not republished.
+| Stage | State |
+|---|---|
+| 1 Ask | ⬜ Not started |
+| 2 Prepare | ⬜ Not started |
+| 3 Process | ⬜ Not started |
+| 4 Analyse | ⬜ Not started |
+| 5 Share | ⬜ Not started |
+| 6 Act | ⬜ Not started |
 
 ## How this project is run
 
-| Role | Who | Owns |
+| Role | Played by | Does |
 |---|---|---|
-| Simulated Lily Moreno and executives | GPT | Business direction and acceptance at gates |
-| Analyst team | Claude | Method, standards, analysis, deliverables, QA |
-| Owner | Project owner | Data runs, Tableau, git, carrying reviews between Claude and GPT, repository actions |
+| Lily Moreno, Director of Marketing | GPT | Sets the request; reviews and accepts stage outputs |
+| Executive team | GPT | Reviews the final deliverables |
+| Senior Data Analyst · Data Analyst · QA Analyst | Claude (QA in a separate session) | Method, scripts, checks, deliverables |
+| Project owner | The owner | Runs all SQL and tools; relays every message between roles, unedited; commits and publishes |
 
-Work moves through four gates; acceptance is recorded as *"accepted by simulated Lily (GPT)"*. AI work is logged in [`ai_log.md`](ai_log.md); reviewer briefs are in [`prompts/`](prompts/).
-
-Earlier versions: tag `v3-closed` (v3, archived on this branch in `docs/archive/v3/`), branch `v2-junior-to-senior-ai` (v2), `archive/v1-guided-junior` (v1).
+**Data:** Divvy trip data, Jan–Dec 2025 (primary) and Jan–Dec 2024 (stability check), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
 
 ## Repository map
 
-| Path | What | Phase |
+| Path | What | Stage |
 |---|---|---|
-| [`docs/project/plan.md`](docs/project/plan.md) | Project plan: scope, roles, gates, analysis outline, change control, fallbacks | All |
-| [`docs/project/working_rules.md`](docs/project/working_rules.md) | Roles, gates, material vs routine, disputes, rules of engagement | All |
-| [`docs/project/standards.md`](docs/project/standards.md) | Writing, attribution and code standards | All |
+| [`docs/project/plan.md`](docs/project/plan.md) | **Project plan: read first.** Roles, stages, rules, standards, done-definitions | All |
+| [`CLAUDE.md`](CLAUDE.md) | Start-of-session instructions for the AI analyst team (points to the plan) | All |
 | [`docs/project/setup.md`](docs/project/setup.md) | Machine and database setup | All |
-| [`docs/project/v3_closing_note.md`](docs/project/v3_closing_note.md) | Why the previous version was closed | — |
-| [`docs/project/gate_records/change_register.md`](docs/project/gate_records/change_register.md) | Changes and out-of-scope items | All |
-| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md), [`raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Source and load record (reused) | Prepare |
-| [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | GPT reviewer briefs | All |
-| `scripts/00`–`03`, `db.py`, `run_sql.py`; `sql/00`–`03`, `sql/checks/` | Database setup, load and cleaning (reused, not re-run) | Prepare · Process |
-| `docs/archive/` | Earlier versions; `docs/archive/v3/` is off-limits until the G3 replication check | — |
+| [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
+| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Source notes; replaced by the Prepare record when Stage 2 is written | Prepare |
+| `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
+| `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
+| `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
+| [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`ai_log.md`](ai_log.md) | AI usage log | All |
+| `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |
 
-Every new file is added here in the same change.
+Every new file is added here in the same commit.

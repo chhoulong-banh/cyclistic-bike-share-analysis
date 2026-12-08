@@ -1,306 +1,362 @@
 # Cyclistic Bike-Share — Project Plan
 
-*Draft for review, 2026-12-08. Prepared by the analyst team (Claude). Takes effect when simulated Lily (GPT) accepts it at G0. This branch is a fresh, standalone run of the project; the earlier version is closed and archived (see §7).*
+**Status: Approved by the owner, 2026-12-09** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
-> **Simulated case study.** Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT, tool to be confirmed); data runs, tool work and publishing by the project owner.
+> **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
+
+> **Simulated case study.** Cyclistic, Lily Moreno and the executive team are fictional. The analyst team is played by an AI (Claude); Lily Moreno and the executives are played by a second AI (GPT). The project owner runs all data work and tools, relays every message between the two, and publishes the work.
 
 ---
 
 ## 1. Purpose
+Lily Moreno, Director of Marketing, wants to convert casual riders into annual members. She has asked the analyst team one question:
 
-Answer case question **Q1** (how casual riders and annual members ride differently) so that Lily Moreno, Director of Marketing, can brief her campaign team on:
+> **How do casual riders and annual members ride differently, and what does that mean for the first conversion campaign: who to target first, when to launch, and where to reach riders?**
 
-- **Who** to target first,
-- **When** to launch,
-- **Where** to reach riders.
-
-**Output:** three recommendations, each tied to a usage difference, with limits stated in proportion to how much they would change the recommendation.
+**Output:** three recommendations (Who, When, Where), each tied to a usage difference in the data, each with a test design, a success metric and a limit sized to how much it could change the recommendation.
 
 **Success test (both must be true):**
-1. Simulated Lily answers **"yes"** to *"Can I brief my campaign team with this on Monday?"*
-2. Simulated Lily and the executives find **nothing claimed that the data does not show**.
+1. Lily answers yes to *"Can I brief my campaign team with this on Monday?"*
+2. Lily and the executives find nothing claimed that the data does not show.
 
-**Why this run exists:** the previous version answered a different question (whether the evidence justified a pilot) and withheld the recommendation Lily needed. See `docs/project/v3_closing_note.md`.
-
----
-
-## 2. Scope
-
-| In scope | Out of scope (handed to Lily's team or other analysts) |
+**Project quality criteria:**
+| Criterion | Target |
 |---|---|
-| Q1: usage differences and what they mean for Lily's first campaign | Q2: why casual riders would buy a membership |
-| Who / When / Where, from 2025 trips; 2024 for stability only | Q3: digital media, app and checkout channels |
-| Three recommendations with proportionate limits | Pricing, the savings message, seasonal plan design |
-| Report, deck, dashboard | Proving that a campaign will convert riders |
-| | Rider-level counts (the data has trips, not riders) |
-| | Re-downloading or re-cleaning data |
-| | Revenue, weather, demographics or other external data |
-
-**Starting hypothesis (main bet, set by the analyst team from the owner's view):**
-Target casual riders making **everyday-style trips**, launch in **spring**, and reach them at the **stations where those trips concentrate**.
-**Switch** to leisure riders with a summer launch if the decision rule in §6 fires.
+| Reconciliation | Raw rows = clean rows + every exclusion; 0 unexplained |
+| Traceability | 100% of numbers in the report, deck and dashboard trace to a saved script output |
+| Actionability | Each recommendation names who, when, where, a test and a success metric |
+| Stability | 2024 shown beside 2025 for every decision rule |
+| Portfolio | A reviewer understands the project in 2 minutes (README), sees the insight in 5 (dashboard), can verify it in 20 (scripts, records, AI log) |
 
 ---
 
-## 2A. The six phases
+## 2. Roles and responsibilities
 
-This project is **standalone**: every phase is documented in its own current files, so a reader never needs an earlier version to follow it. Two phases **reuse** existing work. Reuse is stated openly and backed by a fresh read-only check, not by a link to an older version.
+### 2.1 Who plays whom
+Everyone acts as a real employee would in their job. Each AI stays in its role for the whole project and does not do another role's work.
 
-| Phase | Status | What happens | What is **not** done | Output | Gate |
-|---|---|---|---|---|---|
-| **1 Ask** | New | Lily's decision, her questions, scope, hypothesis, decision rule, done-definitions | — | `docs/1_ask/stakeholder_brief.md` | G0 |
-| **2 Prepare** | **Reused + checked** | Restate in full: data source, licence and credit wording, period (2025 primary, 2024 for stability), raw tables, fields used, known source gaps G1–G3 (licence, rider-type label mapping, very short trips). **Read-only check:** raw tables exist and row counts match the recorded counts | No re-download, no re-upload | `docs/2_prepare/data_source.md` | G0 |
-| **3 Process** | **Reused + audited** | Restate in full: every cleaning rule, what it removed, and its effect on casual vs member trips. **Read-only check:** cleaned table exists, row counts match, rule effects reproduce. **Audit:** is the cleaned data fit for Who/When/Where? | No re-cleaning, no changes to existing tables. Loading and cleaning scripts stay in `scripts/` with their numbers | `docs/3_process/cleaning_audit.md` | G0 |
-| **4 Analyse** | New | Who / When / Where; decision rule applied | Earlier results not consulted | `docs/4_analyse/results.md`, new numbered scripts in `scripts/`, outputs in `exports/` | G1 |
-| **5 Share** | New | Report, deck, dashboard | — | `docs/5_share/` (report, deck, dashboard spec) | G2 |
-| **6 Act** | New | Three recommendations, hand-offs to Lily's team, next steps; replication check against the archived earlier results | — | `docs/6_act/recommendations.md` | G1 (draft), G3 (final) |
-
-**Verification wording for reused phases:** *reused, not re-run; checked read-only on <date>* (counts and rule effects matched, or the difference stated). If a check fails, it is a material issue at G0 and the plan's fallback (§10) applies.
-
-**Read-only checks:** the analyst team writes the queries (SELECT statements only, the first new numbered script in `scripts/`); the owner runs them; results are saved to `exports/`.
-
----
-
-## 3. Roles and responsibilities
-
-### 3.1 Who does what
-
-| Role | Who | Owns | Does not |
-|---|---|---|---|
-| **Simulated Lily** | GPT | Business direction: what must be answered, whether a deliverable is useful, acceptance of recommendations | Prescribe implementation (wording, layout, code) or review work in progress |
-| **Simulated executives** | GPT (second persona) | Final business view at G2: is it clear, convincing and honest enough to approve? | Same as above |
-| **Analyst team** | Claude | Method, definitions, thresholds, standards, analysis, build, quality checks, routine fixes, reporting limitations | Change the question, scope or decision rule after G0; reopen a passed gate; add unrequested work |
-| **Owner** | You | Manual execution (SQL and script runs on Azure, Tableau, git), carrying review packages between Claude and GPT, repository actions (commit, tag, publish), tie-break when Claude and GPT cannot be separated | Direct the analysis or approve individual files between gates |
-
-### 3.2 RACI by activity
-
-R = does it · A = accountable for the outcome · C = consulted · I = informed
-
-| Activity | Analyst team (Claude) | Simulated Lily (GPT) | Simulated execs (GPT) | Owner |
-|---|---|---|---|---|
-| Stakeholder brief (G0) | R | A | I | I |
-| Definitions and thresholds | R, A | C | — | I |
-| Cleaning audit | R, A | I | — | R (runs queries) |
-| SQL / Python analysis | R, A | — | — | R (runs) |
-| Recommendations (G1) | R | A | I | I |
-| Report, deck, dashboard build | R, A | C | — | R (Tableau) |
-| Deliverable acceptance (G2) | R (fixes) | A | C | I |
-| Commit, tag, publish | Prepares | — | — | R, A |
-| Tie-break (business vs method dispute) | C | C | — | A |
-
-### 3.3 Expectations of each role
-
-**Analyst team (Claude)**
-- Fixes routine defects without asking; lists them at the gate.
-- Reports every material limitation at the gate, in one place, sized to its effect.
-- Gives a business reason for every threshold, written before any analysis query runs.
-- Prepares a ready-to-paste review package for each gate (deliverable + reviewer prompt).
-- Prepares exact steps for every manual task; states which steps are unverified.
-- Logs material AI work in `ai_log.md` the same day.
-
-**Simulated Lily and executives (GPT)**
-- Judges usefulness first, evidence second.
-- Returns: **accept / revise / reject**, plus at most **5 must-fix items**, each tied to usefulness or evidence.
-- Anything else goes on a *nice-to-have* list (not actioned unless promoted, see §8).
-- Gives no implementation instructions.
-
-**Owner**
-- Runs manual steps as written; sends a screenshot when a step does not match the screen.
-- Pastes reviewer replies back **unedited**.
-- Says yes or no to repository actions.
-- Writes 2–3 lines of **owner notes** at each gate (what happened, what you noticed).
-
-### 3.4 Dispute rule
-
-| Disagreement about… | Who wins | Condition |
+| Role (in the story) | Played by | Reports to |
 |---|---|---|
-| Business: right question, usefulness, emphasis | Simulated Lily | — |
-| Method: definition, statistic, what the data supports | Analyst team | Must state the reason in one line, visible to Lily |
-| Cannot be separated, or still unresolved after 2 rounds | Owner | Decides once; recorded in the decision log |
+| **Lily Moreno**, Director of Marketing | GPT | Executive team |
+| **Executive team** (approves the marketing programme) | GPT, second persona | — |
+| **Senior Data Analyst** (leads the analyst team) | Claude | Lily Moreno |
+| **Data Analyst** | Claude | Senior Data Analyst |
+| **QA Analyst** | Claude, in a **separate session** that has not seen the build | Senior Data Analyst |
+| **Project owner** (operator and relay) | You | — |
 
-### 3.5 What "material" means
+### 2.2 What each role does
+**Lily Moreno (GPT)**
+- Starts the project with a request and answers the analyst team's clarifying questions.
+- Reviews at the stages she would review as a director (§3): Ask, Analyse, Act, Share.
+- Judges usefulness first (*can I act on this?*), evidence second (*is anything overstated?*).
+- Replies: **ACCEPT / REVISE / REJECT**, at most 5 must-fix items, a nice-to-have list, and one line she would tell her campaign team.
+- Does not tell the analysts how to do their work (wording, layout, code).
 
-| Material — reported, decided by the gate owner | Routine — fixed by the analyst team, listed at the gate |
+**Executive team (GPT)**
+- Reviews the final deliverables only (Share).
+- Judges clarity (*do I know what is recommended in one minute?*), credibility, and whether the ask is specific enough to approve.
+- Replies in the same format, plus the one question they would ask Lily in the meeting.
+
+**Senior Data Analyst (Claude)**
+- Owns the method: definitions, decision rules and their business reasons, what the data can and cannot support.
+- Writes the stage documents, the recommendations and the deliverables.
+- Prepares every message to Lily or the executives as a complete, ready-to-paste package.
+- Fixes routine issues; reports material ones (§6) to the reviewer.
+- Does not change the question, scope or decision rules after Ask, and does not decide what belongs to Lily.
+
+**Data Analyst (Claude)**
+- Writes the SQL and Python scripts, read-only unless a stage requires a new table.
+- Gives the owner the exact command for each script and says what output to expect.
+- Builds charts and the deck; writes the dashboard specification.
+
+**QA Analyst (Claude, separate session)**
+- Checks each stage's output before it goes to a reviewer: totals reconcile, every number traces to a saved output, rules were applied as written.
+- Writes a QA note: what was checked, what failed, what was fixed.
+- Has not built the work it checks.
+
+**Project owner (you)**
+- **Runs** every script and query on the database and saves the output to `exports/`.
+- **Builds** the dashboard in Tableau from the specification.
+- **Relays every message between the roles:** pastes the analyst team's packages to GPT and pastes GPT's replies back, **unedited**, in both directions.
+- **Commits, tags and publishes** when you say yes. Nothing is pushed by the AI.
+- **Decides** only where two roles cannot agree after two review rounds (§5.3), or when asked to choose between options the analyst team lays out with a recommendation.
+- Writes 2–3 lines of owner notes at the end of each stage (optional; recorded as "none" if skipped).
+
+### 2.3 How messages travel
+```
+Lily / Executives (GPT)  ⇄  Project owner (copy, paste, save)  ⇄  Analyst team (Claude)
+                                       ⇅
+                        Database, Tableau, git (owner runs)
+```
+- Every message is a **numbered package** (e.g. `ASK-01 request`, `ASK-02 questions`, `ANALYSE-03 review package`).
+- The analyst team writes each outgoing package as **one block** that contains everything the reader needs; nothing is pasted separately.
+- The owner pastes it, then pastes the reply back unedited.
+- Both the package and the reply are saved, word for word, in that stage's record (§4).
+
+### 2.4 RACI by stage
+R = does it · A = accountable · C = consulted · I = informed
+
+| Stage | Senior Analyst | Data Analyst | QA Analyst | Lily | Executives | Owner |
+|---|---|---|---|---|---|---|
+| 1 Ask | R | — | C | A | I | R (relay) |
+| 2 Prepare | A | R | R | I | — | R (runs, relay) |
+| 3 Process | A | R | R | I | — | R (runs, relay) |
+| 4 Analyse | A | R | R | A (findings) | — | R (runs, relay) |
+| 5 Share | A | R | R | A | A | R (Tableau, relay) |
+| 6 Act | R | — | R | A | I | R (commit, tag, publish) |
+
+---
+
+## 3. The six stages, step by step
+Each stage ends with **its own output, its own record and its own review**. The next stage starts only when the current one has passed. This keeps a visible trail of progress.
+
+### Stage 1 — Ask
+**Goal:** agree what Lily needs to decide and what a useful answer looks like.
+| Step | Who | What |
+|---|---|---|
+| 1.1 | Lily → owner → analysts | `ASK-01` Lily's request: the business problem in her words |
+| 1.2 | Senior Analyst | `ASK-02` clarifying questions (5–7): the decision, audiences, constraints, what she already believes |
+| 1.3 | Lily | Answers `ASK-02` |
+| 1.4 | Senior Analyst | Writes the **stakeholder brief**: decision, Who/When/Where questions, what a useful answer looks like, scope, the main bet and its alternative, definitions, **decision rules with thresholds and a business reason for each**, done-definitions |
+| 1.5 | QA Analyst | Checks: every threshold has a reason; no rule depends on data already seen; terms defined |
+| 1.6 | Lily | Reviews `ASK-03` (the brief) |
+**Output:** `docs/1_ask/stakeholder_brief.md` · **Exit:** Lily accepts; scope and thresholds are frozen.
+
+### Stage 2 — Prepare
+**Goal:** know exactly what data we have, where it comes from and what it can't tell us.
+| Step | Who | What |
+|---|---|---|
+| 2.1 | Data Analyst | Raw checks on all files, read-only: row counts, columns, duplicates, timestamps, categories, durations, daylight saving, missing stations, name↔ID consistency, month edges |
+| 2.2 | Owner | Downloads the data, runs the checks and the load; saves outputs |
+| 2.3 | Senior Analyst | Writes the **data source record**: source, licence and credit wording, period, tables, fields used, known gaps, data-quality assessment |
+| 2.4 | QA Analyst | Checks loaded rows = file rows for every file; licence wording matches the licence page |
+| 2.5 | Lily | Informed: a one-paragraph summary (`PREPARE-01`), no review |
+**Output:** `docs/2_prepare/data_source.md` · **Exit:** QA note passed.
+
+### Stage 3 — Process
+**Goal:** a clean table that is fit to answer Who, When and Where, with every removal counted.
+| Step | Who | What |
+|---|---|---|
+| 3.1 | Senior Analyst | Proposes every cleaning rule, each traced to a raw-check finding, with its expected effect on casual vs member trips |
+| 3.2 | Data Analyst | Writes the cleaning script; raw data is never changed; excluded rows stay inspectable with their reason |
+| 3.3 | Owner | Runs it; saves the reconciliation |
+| 3.4 | Senior Analyst | Writes the **cleaning audit**: each rule, what it removed, effect by rider type, fit-for-purpose verdict for Who/When/Where |
+| 3.5 | QA Analyst | Checks: raw = removed + kept, in total and per rider type; 5 random rows traced back to raw |
+| 3.6 | Lily | Informed: one-paragraph summary (`PROCESS-01`) |
+**Output:** `docs/3_process/cleaning_audit.md` · **Exit:** QA note passed.
+
+### Stage 4 — Analyse
+**Goal:** apply the frozen decision rules and find out how the target group rides compared with members.
+| Step | Who | What |
+|---|---|---|
+| 4.1 | Data Analyst | Writes the analysis scripts (read-only), numbered |
+| 4.2 | Owner | Runs them; saves outputs to `exports/` |
+| 4.3 | Senior Analyst | Writes **results**: each rule applied exactly as frozen; the comparison with members; close calls stated; every figure with its source line |
+| 4.4 | QA Analyst | Checks every figure against `exports/`; totals reconcile with Process |
+| 4.5 | Lily | Reviews `ANALYSE-0n` (results + what they mean for her decision) |
+**Output:** `docs/4_analyse/results.md`, scripts, `exports/` · **Exit:** Lily accepts the findings.
+
+### Stage 5 — Share
+**Goal:** deliverables Lily can present and the executives can approve.
+| Step | Who | What |
+|---|---|---|
+| 5.1 | Senior + Data Analyst | Report, deck, dashboard specification |
+| 5.2 | Owner | Builds the dashboard in Tableau; sends screenshots of desktop and phone layouts |
+| 5.3 | QA Analyst | Every number traced; done-definitions checked |
+| 5.4 | Senior Analyst | **Verify and defend:** the 10 hardest questions the executives could ask, each answered or stated as a limit; a 5-minute run-through of the deck |
+| 5.5 | Lily | Reviews `SHARE-0n` |
+| 5.6 | Executives | Review after Lily accepts |
+**Output:** `docs/5_share/` · **Exit:** Lily and the executives accept.
+
+### Stage 6 — Act
+**Goal:** final recommendations and hand-offs, and a finished, published project.
+| Step | Who | What |
+|---|---|---|
+| 6.1 | Senior Analyst | Three recommendations, each with: the usage difference behind it, **a test design** (what is tested, against what comparison group), **a success metric** (casual → member conversion), its limit, and **the data Cyclistic needs** to measure it |
+| 6.2 | QA Analyst | Every figure traced; nothing claimed beyond the data |
+| 6.3 | Lily | Reviews `ACT-0n` |
+| 6.4 | Senior Analyst | README, AI log, prompt library completed |
+| 6.5 | Owner | Commits, tags the final commit, publishes the dashboard |
+**Output:** `docs/6_act/recommendations.md`, README · **Exit:** Lily accepts; owner publishes.
+
+> The draft recommendations are written at the end of Stage 4 so Lily can judge the findings in context; they are finalised in Stage 6.
+
+---
+
+## 4. Stage records (the progress trail)
+One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`), each with:
+1. **Opened / closed** dates and the README status at each.
+2. **Packages sent and replies received**, numbered, word for word.
+3. **QA note**: what was checked, what failed, what was fixed.
+4. **Routine fixes** made by the analyst team.
+5. **Material issues** and how the reviewer decided them.
+6. **Outcome**: accepted / not, rounds used.
+7. **Owner notes**.
+
+The README status table shows each stage: *not started / in progress / in review / passed*, with date and rounds. It is the only place current status lives.
+
+---
+
+## 5. Reviews
+
+### 5.1 Limits
+At most **5 must-fix items** per review; at most **2 review rounds** per stage. Anything else goes on the nice-to-have list.
+
+### 5.2 Who decides a disagreement
+| About | Decides |
 |---|---|
-| Changes a number, the recommendation, a stated limit, or what a reader would conclude | Layout, clipping, typos, label consistency, formatting, broken links |
+| Business: the right question, usefulness, emphasis | Lily |
+| Method: definitions, statistics, what the data supports | Senior Analyst, with a one-line reason Lily can see |
+| Unresolved after round 2 | Owner, once (§5.3) |
+
+### 5.3 After two rounds
+The owner chooses one of: accept on the analyst team's recommendation; or send Lily **one closing question** (are the round-2 items resolved, yes/no, no new must-fix items). Recorded in the change register.
 
 ---
 
-## 4. Gates
-
-| Gate | Entry | Analyst team delivers | Reviewer judges | Exit (pass) | Timebox |
-|---|---|---|---|---|---|
-| **G0 Brief** (Ask, Prepare, Process) | Branch set up; this plan, working rules, reviewer briefs in place | 1-page stakeholder brief (Lily's decision, her questions, what a useful answer looks like, scope, done-definitions, decision rule with thresholds); data source record and cleaning audit, each with its read-only check | Lily: *"If you answer these, can I act?"* | Lily accepts; **scope and thresholds frozen** | 1 session |
-| **G1 Evidence** | G0 passed | Who/When/Where results, decision rule applied, three draft recommendations, limits | Lily: *"Do I believe it, and can I use it?"* | Lily accepts the recommendations | 2 sessions |
-| **G2 Deliverables** | G1 passed | Report, deck, dashboard spec + independent QA record | Lily, then executives: *"Would I present / approve this?"* | Both accept | 2–3 sessions |
-| **G3 Ship** | G2 passed | Fixes, replication check against the archived earlier results, README, AI log, owner notes | — | Owner commits, tags the final commit, publishes dashboard | 1 session |
-
-**Review limits:** at most 5 must-fix items per review; at most **2 review rounds per gate**. After round 2, the dispute rule (§3.4) applies.
-
-**Independent QA at G2:** a fresh Claude session that has not seen the build checks figures against `exports/` and the done-definitions. Its findings go into the G2 package.
+## 6. Material vs routine
+| Material — reported to the reviewer, who decides | Routine — fixed by the analyst team and listed in the stage record |
+|---|---|
+| Changes a number, a recommendation, a stated limit, or what a reader would conclude | Layout, clipping, typos, label consistency, formatting, broken links |
 
 ---
 
-## 5. Analysis outline
-
-Definitions start from **how a marketer would describe the rider**, then translate into trip features. Thresholds are set at G0, with a business reason, before any query runs.
-
-| Question | Answer for Lily | Analysis | Decision rule (values fixed at G0) |
-|---|---|---|---|
-| **Who** | Which casual group to target first | Define *everyday-style* and *leisure-style* casual trips; size each; compare | If everyday-style trips are **below X%** of casual trips → main target becomes leisure riders |
-| **When** | Launch in spring or summer | Seasonal and weekly profile of each group, 2025; 2024 for stability | If everyday-style trips **peak in summer as sharply as** leisure trips → summer launch; otherwise spring |
-| **Where** | Where to reach riders | Stations where the target group's trips concentrate; stability 2024→2025 | Recommend the **top N** stations that hold up in both years; unstable stations reported, not recommended |
-
-**Handed to Lily's team (stated, not analysed):** pricing and the savings message; seasonal plan design; the app and checkout channel (Q3); whether regular casual riders have already rejected membership (Q2).
-
-**Data rules:** trips, not riders; 2025 primary, 2024 for stability; frozen cleaned tables (read-only); all new database objects in a separate schema, `analysis` (the database is shared with earlier versions, so the schema name is the one place a separation is still needed).
+## 7. Working rules
+1. **One step per turn.** Each step ends with its output, then the analyst team stops until the owner replies.
+2. **Announce before acting:** which file, what changes, what is replaced.
+3. **Backups** before overwriting any file the owner may have edited, to `private/backups/<date>_<name>`. For Word or PowerPoint files, compare with the last version the analyst team produced and stop if it changed.
+4. **Commit only on the owner's word; never push.**
+5. **Before every commit:** the commit checklist (§11).
+6. **Database:** existing tables are never altered or dropped; new objects go in schema `analysis`; checks are SELECT only; the owner runs all SQL.
+7. **Numbers:** every recorded number comes from a saved script the owner ran, saved in `exports/`. A derived figure shows its parts.
+8. **Questions before analysis:** every decision rule is written as "if X → the recommendation becomes Y", with a business reason, before any query that could answer it. If data was seen before a rule was set, the record says so.
+9. **Honesty:** mistakes are reported and logged when found; requests the data can't support are pushed back on.
+10. **Change register** (`docs/project/change_register.md`): anything not in this plan is logged before anyone acts on it.
+11. **Pace:** no more than one stage's work in one owner sitting. If it happens, stop and summarise.
 
 ---
 
-## 6. Deliverables and done-definitions
+## 8. Standards
+**Words.** "Trips labelled casual / member", never "riders" for a count. Stations: "trips starting or ending here". Every percentage names its denominator. Casual figures are shares of **valid casual bike trips**.
+**Tags.** [E] evidence · [A] assumption · [U] unknown, on every assumption.
+**Status labels** on the first line of every document: *Draft* · *Accepted by simulated Lily (GPT), date* · *Approved by the owner, date* · *Superseded by …*.
+**Attribution.** "Accepted by simulated Lily (GPT)", never "approved by Lily". Never "independent" or "human" review for AI reviews. Owner actions recorded as "owner".
+**Footer** on every deliverable: the simulated-case-study line above, plus the licence credit: *Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+**Colours** (one meaning each, in every output): casual `#257DE0` · member `#F47230` · everyday-style casual *(shade to be set and checked for contrast)* · pass `#1B6E3A` / fail `#B3261E`, always with the word · ink `#14213D` · soft text `#4A5568`.
+**Verification words.** *Newly computed* (saved script, owner run) · *traced* (matched to saved output) · *checked read-only* (with date).
+**Files.** Step folders `docs/1_ask` … `docs/6_act`; `snake_case.md`; dates `YYYY-MM-DD`; trip times in Chicago local time. Every new file is added to the README repository map in the same commit.
+**Code.** Every script starts with: purpose, Stage, Usage (exact command), Inputs, Outputs, Side effects, Requires; SQL adds Run order and Re-run safe; checks add Expected and *Result recorded in: <doc §> on <date>*. Section dividers; comments say why; SQL keywords uppercase; files numbered in run order; never print secrets.
 
-Fixed at G0. Once a gate passes, anything not in a done-definition goes on the limitations line, not into more work.
+**Size limits.** Report ≤ 2 pages of body · deck ≤ 8 main slides + appendix · dashboard ≤ 2 pages · pipeline ≤ 7 SQL files (read-only check and analysis scripts not counted).
 
-| Deliverable | Gate | Done means |
+---
+
+## 9. Deliverables and done-definitions
+| Deliverable | Stage | Done means |
 |---|---|---|
-| Stakeholder brief (Ask) | G0 | 1 page; accepted by Lily |
-| Data source record (Prepare) | G0 | Source, licence credit, period, tables, fields, gaps G1–G3 stated in full; read-only row-count check passed or difference explained |
-| Cleaning audit (Process) | G0 | Every cleaning rule and its effect on casual vs member trips stated in full; read-only check passed; fit-for-purpose verdict for Who/When/Where |
-| Results | G1 | Who/When/Where with the decision rule applied; every figure from a numbered script output saved in `exports/` with a check |
-| Recommendations | G1 | Three, each tied to a usage difference, each with its proportionate limit |
-| Report | G2 | ≤ 2 pages of body; opens with the three recommendations; one section each for Who/When/Where; one limits section |
-| Deck | G2 | ≤ 8 main slides (recommendation first, Who, When, Where, three recommendations, the ask, limits); appendix for definitions; exported PPTX checked |
-| Dashboard | G2 / G3 | 1–2 pages answering Who/When/Where; no cut-off text on desktop or phone; licence credit visible; one live check |
-| Replication check | G3 | Overlapping figures compared with the archived earlier results; matches and differences explained |
-
-Each deliverable carries the disclosure footer at the top of this plan.
+| Stakeholder brief | Ask | 1 page; accepted by Lily |
+| Data source record | Prepare | Source, licence, period, tables, fields, gaps; QA passed |
+| Cleaning audit | Process | Every rule and its effect by rider type; reconciliation exact; fit-for-purpose verdict; QA passed |
+| Results | Analyse | Every rule applied as frozen; comparison with members; every figure traced; accepted by Lily |
+| Report | Share | ≤ 2 pages body; opens with the three recommendations and the ask; standalone (terms defined, no file names in the body, sources in an appendix); limits ranked; closes with a short **AI reflection**: where AI helped, where it failed, what would be done differently |
+| Deck | Share | ≤ 8 main slides; recommendation first; definitions appendix; exact figures in notes; PPTX checked |
+| Dashboard | Share | 1–2 pages; only numbers from `results.md`; a check value per chart; headline = number + fact, ≤ 12 words; no internal codes; no cut-off text on desktop or a real phone; licence credit visible; one fixed workbook name, saved with Save only |
+| Recommendations | Act | Three; each with usage difference, test design, success metric, limit, data needed; accepted by Lily |
+| README | Act | The answer in the first 5 lines; the question; how the project was run (roles); how to verify; repository map |
 
 ---
 
-## 7. Repository structure (this branch)
-
-The branch marks the version, so current files carry no version prefix. One commit at set-up moves the earlier version's analysis into `docs/archive/v3/` (kept, off-limits until G3), so the step folders hold only current work.
-
-```
-README.md                          status table; "How this project was run"; link to the closing note
-ai_log.md                          continues after a divider row; adds Who and Gate columns
-docs/
-  project/
-    plan.md                        this plan
-    working_rules.md               rewritten: roles, gates, material vs routine, disputes
-    standards.md                   §4 attribution rewritten for the current roles; rest unchanged
-    v3_closing_note.md             why the previous version was closed (name kept: it is about that version)
-    setup.md                       carried over
-    gate_records/                  one file per gate (package sent, reviewer reply, outcome, owner notes)
-                                   + change_register.md
-  1_ask/stakeholder_brief.md       G0  Ask
-  2_prepare/data_source.md         G0  Prepare (reused + read-only check)
-  3_process/cleaning_audit.md      G0  Process (reused + read-only check + audit)
-  4_analyse/results.md             G1  Analyse
-  5_share/report.md, deck.pptx, dashboard_spec.md      G2  Share
-  6_act/recommendations.md         G1 draft, G3 final  Act
-  archive/v3/                      earlier analysis, share and act files, exports, analysis scripts
-                                   (moved, not deleted; opened only for the G3 replication check)
-prompts/
-  reviewer_lily.md, reviewer_execs.md   GPT briefs (kept in full)
-  step templates, added as work happens
-scripts/   loading and cleaning scripts kept with their numbers; new scripts continue the numbering
-exports/   new outputs only
-```
-
-**Stays in place:** data loading and cleaning scripts, `docs/2_prepare/data_notes.md` (source material for the Prepare record), `setup.md`, `standards.md`.
-**Moves to the archive:** earlier analysis, share and act documents, earlier exports, and analysis scripts beyond cleaning.
-
----
-
-## 8. Change control (out of scope)
-
-Any new idea, request or issue that is not in this plan goes to the **change register** (`docs/project/gate_records/change_register.md`) before anyone acts on it.
-
-| Type | Example | Handling |
+## 10. AI workflow
+| Stage | AI drafts | The responsible role checks |
 |---|---|---|
-| **Routine defect** | Label clipped, typo | Analyst team fixes; listed at the gate |
-| **Material issue inside scope** | A figure looks wrong; a limit changes a recommendation | Reported at the next gate; gate reviewer decides |
-| **Nice-to-have** | "Could we also show…" | Logged; actioned only if Lily promotes it at a gate **and** it fits the timebox |
-| **Out of scope** | Pricing analysis, Q2/Q3 work, new data | Logged as a hand-off or a future item; not actioned in this project |
-| **Change to question, scope or decision rule** | "Let's target tourists instead" after G0 | Only by reopening G0 with Lily's acceptance; resets the timebox for G1 |
+| Ask | Challenges the question; lists hidden assumptions | Senior Analyst; Lily accepts |
+| Prepare | Raw-check design; data notes | QA Analyst checks every count against saved output |
+| Process | Cleaning rules and script | QA Analyst checks reconciliation |
+| Analyse | Queries; results wording | QA Analyst traces every figure |
+| Share | Charts, deck, wording | QA Analyst; Lily and executives |
+| Act | Recommendations, test design | QA Analyst; Lily |
 
-Each register entry records: date, raised by, type, decision, who decided.
-
----
-
-## 9. Tracking progress and staying on track
-
-### 9.1 Status
-
-The README status table is the single source of status: each gate shows *not started / in progress / in review / passed*, with the date and the number of review rounds used.
-
-### 9.2 Off-track signals and responses
-
-| Signal | Threshold | Response |
-|---|---|---|
-| **Gate overruns** | A gate takes longer than its timebox + 1 session | Stop. Analyst team writes a ½-page status: what's done, what's blocking, options. Owner picks: cut scope, extend once, or stop |
-| **Review loop** | Round 2 of a gate ends with must-fix items still open | Dispute rule (§3.4). No round 3 |
-| **Polish creep** | Analyst team proposes work not in a done-definition | Goes to the change register; not done |
-| **Scope drift** | Work starts answering a question not in the G0 brief | Stop that work; check against G0; register it |
-| **Earlier framing returning** | Definitions or language from the archived version (e.g. "member-like rules", segments) without a fresh business reason | Reviewer rejects; analyst team restates from marketing logic |
-| **Evidence weaker than expected** | The decision rule cannot be applied, or results are unstable across years | Use the fallback in §10, not a softer conclusion |
-| **Manual step blocked** | Owner cannot complete a step after one retry | Screenshot to analyst team; one alternative route; if still blocked, record as a limitation |
-
-### 9.3 Overall stop rule
-
-If **G1 is not passed within 3 sessions of G0 passing**, stop and reassess with Lily. Do not continue by polishing.
+- **AI log** (`ai_log.md`): every material AI output, the same day: stage, who (role and tool), task, output, how it was checked, issue found, time saved/lost (filled by the owner).
+- **Prompt library** (`prompts/1_ask.md` … `6_act.md`, plus reviewer briefs): the real instructions used, generalised with `<placeholders>`, each with *Used for* (file and AI-log row) and *What to check*. Written at the end of each stage.
+- **Target:** at least 3 logged cases where an AI was wrong and it was caught.
+- **Private handling:** no chat transcripts, credentials, host names or personal details published; raw data never republished.
 
 ---
 
-## 10. Alternatives and fallbacks
+## 11. Commit checklist (before every commit)
+1. Which stage does this serve? None → don't commit.
+2. Does it break a size limit or a working rule?
+3. AI touched it → AI-log row added.
+4. Secret scan clean (pattern in the private handling policy).
+5. New files added to the README repository map.
+6. Message is specific, with a stage prefix: `ask:`, `prepare:`, `process:`, `analyse:`, `share:`, `act:`, `plan:`, `record:`.
 
+---
+
+## 12. Change control
+| Type | Handling |
+|---|---|
+| Routine defect | Fixed; listed in the stage record |
+| Material issue in scope | Reported at the next review; reviewer decides |
+| Nice-to-have | Logged; done only if Lily promotes it and it fits the time |
+| Out of scope | Logged as a hand-off |
+| Change to the question, scope or decision rules | Only by reopening Ask with Lily's acceptance |
+| Change to this plan | Owner's yes; `plan:` commit |
+
+---
+
+## 13. Tracking and staying on track
+| Signal | Response |
+|---|---|
+| A stage takes 1 session longer than planned | Stop; ½-page status; owner picks: cut scope, extend once, or stop |
+| Round 2 ends with must-fix items open | §5.3 |
+| Work proposed that is not in a done-definition | Change register; not done |
+| Work answers a question not in the brief | Stop; check against the brief |
+| A decision rule can't be applied | Fallback (§14) |
+| A manual step is blocked after one retry | Screenshot; one alternative route; else a stated limit |
+| More than one stage in one sitting | Stop and summarise (§7.11) |
+
+Planned time: Ask 1 session · Prepare 1 · Process 1 · Analyse 2 · Share 2–3 · Act 1.
+
+---
+
+## 14. Fallbacks
 | If… | Then… |
 |---|---|
-| **Main bet fails** (everyday-style share below threshold, or it peaks in summer) | Switch to the alternative bet: leisure riders, summer launch. This is a finding, not a failure. Recommendations still due at G1 |
-| **"Everyday-style" cannot be defined cleanly from trip features** | Use the simplest defensible proxy (e.g. weekday, non-leisure hours), state it as a proxy, and recommend Lily's team validate it with survey or app data (hand-off) |
-| **Cleaning audit finds the frozen data unfit for a question** | Drop or narrow that question at G0 (e.g. Where at area level instead of station level). No re-cleaning |
-| **Station results unstable across years** | Recommend at area level, or recommend the stable subset only; report the rest as context |
-| **Lily rejects the G0 brief twice** | Owner tie-break on the question; if still unresolved, the project stops at G0 and the brief itself is the record |
-| **Dashboard cannot be completed cleanly** | Ship the report and deck; dashboard reduced to one page answering Who/When/Where; remaining issues listed as limitations |
-| **Timebox exhausted at G2** | Ship the report (minimum viable deliverable); deck and dashboard listed as not done |
+| The main target group is below its threshold | Switch to the alternative group; this is a finding, not a failure |
+| A trip style can't be defined cleanly | Simplest defensible proxy, stated as a proxy; validation handed to Lily's team |
+| The clean data is unfit for a question | Narrow that question at Ask (e.g. areas instead of stations) |
+| Stations unstable across years | Recommend the stable subset only |
+| Lily rejects the brief twice | Owner decides; if unresolved, the project stops at Ask |
+| Dashboard can't be completed cleanly | Ship report and deck; dashboard reduced to one page |
+| Time runs out at Share | Ship the report; deck and dashboard listed as not done |
 
-**Minimum viable result:** an accepted stakeholder brief, accepted Who/When/Where results, three recommendations and the report. Deck and dashboard are valuable but come after these.
-
----
-
-## 11. Risks
-
-| Risk | Likelihood | Effect | Mitigation |
-|---|---|---|---|
-| Analyst team anchors on earlier results it remembers | Medium | Thresholds drift towards known results | Thresholds set from marketing logic before any query; reviewer rejects thresholds without a business reason |
-| Reviewer drifts back to rigour-only reviewing | Medium | The previous failure repeats: work says less each round | Reviewer brief puts usefulness first; "rigorous but unusable" is a reject |
-| Relay through the owner adds delay or distortion | Medium | Slow gates; edited reviews | Ready-to-paste packages; replies pasted unedited |
-| Trip data cannot distinguish everyday vs leisure riders well | Medium | Weak Who answer | Fallback proxy (§10); hand-off for validation |
-| Owner's contribution invisible in a portfolio | High | Project reads as AI-only | Owner notes at each gate; "How this project was run" section |
-| Simulated approval read as real | Low | Misleading record | Always "accepted by simulated Lily (GPT)"; disclosure footer |
+**Minimum result:** an accepted brief, accepted results, three recommendations and the report.
 
 ---
 
-## 12. AI use and attribution
-
-- **Attribution (standards §4, rewritten):** Claude = analyst team; GPT = simulated Lily and executives; owner = manual execution and repository actions.
-- **Approvals:** recorded as *"accepted by simulated Lily (GPT)"*, never *"approved by Lily"*. Repository actions recorded as *"owner"*.
-- **AI log:** continues numbering after a divider row marking this run; adds *Who* and *Gate* columns; logs reviewer verdicts and must-fix items.
-- **Prompts:** reviewer briefs kept in full; step templates generalised, each with an attribution line.
-- **Verification wording:** *reused, not re-run* (with the read-only check), *traced*, *newly computed*, and **replicated** (a result matching a separately computed earlier result, compared at G3).
-- **Disclosure footer** on every deliverable (top of this plan).
+## 15. Risks
+| Risk | Mitigation |
+|---|---|
+| The analyst team anchors on results it expects | Rules and thresholds set and accepted before any query |
+| The reviewer drifts to rigour only, and the work says less each round | Reviewer brief puts usefulness first; "rigorous but unusable" is a reject |
+| Relay adds delay or distortion | One-block packages; replies pasted unedited; both saved |
+| The analyst team marks its own work | QA Analyst in a separate session |
+| AI work goes faster than the owner can follow | One step per turn; one stage per sitting |
+| The owner's part is invisible in the portfolio | Owner notes; roles in the README; owner-run outputs |
+| Simulated acceptance read as real | Attribution wording; footer |
 
 ---
 
-## 13. Start-up steps
+## 16. Definition of done (whole project)
+- [ ] All six stages passed, each with its stage record
+- [ ] The answer in the README's first 5 lines and in the report
+- [ ] 100% of report, deck and dashboard numbers traced to saved outputs
+- [ ] Verify and defend done (10 hardest questions, 5-minute run-through)
+- [ ] 2-minute and 20-minute tests passed
+- [ ] Dashboard live; checked on desktop and a real phone
+- [ ] AI log complete with ≥ 3 caught AI errors; prompt library for every stage
+- [ ] Presented out loud in ≤ 5 minutes to one real person
 
-| # | Step | Who |
-|---|---|---|
-| 1 | Commit the v3 closing files (README, master plan, v3 closing note) | Owner approves; Claude runs or owner runs |
-| 2 | Tag `v3-closed`; create the new branch | Owner approves |
-| 2a | On the new branch: move the earlier analysis, share and act files, exports and analysis scripts to `docs/archive/v3/` in one commit | Claude prepares the move list; owner approves |
-| 3 | Add this plan, working rules, standards §4, reviewer briefs, gate-record folder, AI log divider | Claude |
-| 4 | Confirm which GPT tool is used (for attribution) | Owner |
-| 5 | Start a GPT session with the Lily brief | Owner |
-| 6 | Begin G0: stakeholder brief (Ask), data source record (Prepare), cleaning audit (Process) | Claude writes; owner runs the read-only check queries |
+---
+*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

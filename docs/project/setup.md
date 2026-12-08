@@ -221,7 +221,7 @@ python3 scripts/run_sql.py sql/checks/01_load_reconciliation.sql
 - Each file lists its expected result and an actual example in its comments.
 
 ## 10. Analysis steps
-The analysis steps for this run are added here as their scripts are written (plan §2A). The earlier version's steps 10–17 are archived in `docs/archive/v3/project/setup_analysis_steps.md`.
+The analysis steps are added here as their scripts are written (plan §3, Stage 4).
 
 ## Troubleshooting
 | Symptom | Fix |

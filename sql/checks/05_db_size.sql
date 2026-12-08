@@ -13,8 +13,8 @@
                                paste this whole file -> Run
                     (if the window is on another database, the guard below STOPS it)
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
- Context:      Azure B1ms, 32 GiB storage. Before the v2 load: v1 schemas ~4.9 GB.
- Result recorded in: master_plan Decision Log / charter §9 (O4), on 2026-11-30
+ Context:      Azure B1ms, 32 GiB storage. Before the project load: older schemas ~4.9 GB.
+ Result recorded in: docs/2_prepare/data_source.md, on 2026-11-30
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.
@@ -43,6 +43,6 @@ FROM information_schema.tables
 WHERE table_schema NOT IN ('pg_catalog', 'information_schema')
 GROUP BY 1
 ORDER BY 1;
--- Example (actual run, 2026-11-30, BEFORE the v2 load — v1 tables only):
+-- Example (actual run, 2026-11-30, BEFORE the project load — older tables only):
 --   audit 1 table 112 kB | public 11 tables 2415 MB | quarantine 1 table 120 kB | stg 1 table 2453 MB
---   (after the v2 load, raw / ref / clean appear as well)
+--   (after the project load, raw / ref / clean appear as well)

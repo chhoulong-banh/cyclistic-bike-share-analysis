@@ -5,7 +5,7 @@
  Run by:       scripts/00_setup_db.py (or paste into a query window)
  Run order:    after sql/00_schemas.sql; before scripts/02_load_raw.py
  Re-run safe:  yes — every object uses IF NOT EXISTS; existing data is never changed
- Touches:      schema "raw" only. v1 tables in other schemas are not affected.
+ Touches:      schema "raw" only. tables in other schemas are not affected.
 
  Duplicates:   a unique index on (src_file, ride_id) makes the database itself refuse
                the same trip from the same file twice — even from a manual INSERT.
