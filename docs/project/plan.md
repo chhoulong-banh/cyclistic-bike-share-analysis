@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -110,6 +110,19 @@ R = does it · A = accountable · C = consulted · I = informed
 ## 3. The six stages, step by step
 Each stage ends with **its own output, its own record and its own review**. The next stage starts only when the current one has passed. This keeps a visible trail of progress.
 
+### 3.0 Required reading before each stage
+Before a stage starts, the analyst team reads the stage's course document and the case study's roadmap for that stage (guiding questions, key tasks, deliverable), and lists in the stage record which of them apply. These files are the owner's course material, kept on the owner's machine and **never copied into the repository** (paid course material).
+
+| Stage | Case study (`Case Study 1 - Cyclistic bike/Case Study 1_ How does a bike-share navigate speedy success.pdf`) | Course material (`Study Material/`) |
+|---|---|---|
+| 1 Ask | Scenario, characters, Ask roadmap (business task statement, key stakeholders) | `02 - Ask Questions to Make Data-Driven Decisions` (SMART questions, problem types, structured thinking, scope of work, stakeholders) |
+| 2 Prepare | Prepare roadmap | `03 - Prepare Data for Exploration` |
+| 3 Process | Process roadmap | `04 - Process Data from Dirty to Clean` |
+| 4 Analyse | Analyze roadmap | `05 - Analyze Data to Answer Questions`; `07 - Introduction to Data Analysis Using Python`; `Your-Intermediate-Guide-to-SQL.pdf` |
+| 5 Share | Share roadmap | `06 - Share Data Through the Art of Visualization`; `How to choose a data visualization.pdf`; `Sharing your data findings in presentations _ Tips and Tricks.pdf` |
+| 6 Act | Act roadmap; the six report deliverables | `08 - Google Data Analytics Capstone Complete a Case Study`; `Your portfolio and case study checklist.pdf` |
+| All (prompts) | — | `08` capstone: prompting framework **TCREI** (task, context, references, evaluate, iterate) |
+
 ### Stage 1 — Ask
 **Goal:** agree what Lily needs to decide and what a useful answer looks like.
 | Step | Who | What |
@@ -193,6 +206,19 @@ One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`),
 6. **Outcome**: accepted / not, rounds used.
 7. **Owner notes**.
 
+8. **Course and case mapping**: a short table of the stage's course and case deliverables (§3.0) and where each is met.
+
+**Stage close-out checklist** (at the end of every stage record; a stage is not marked passed while a box is empty):
+- [ ] Course and case deliverables for this stage mapped and met (§3.0)
+- [ ] QA note passed
+- [ ] Review reply saved word for word (or summary sent, for Prepare and Process)
+- [ ] Outcome written
+- [ ] Prompt library for the stage written (`prompts/<n>_<stage>.md`, TCREI format)
+- [ ] AI log up to date
+- [ ] README status and repository map updated
+- [ ] Owner notes asked for
+- [ ] Commit checklist run (§11)
+
 The README status table shows each stage: *not started / in progress / in review / passed*, with date and rounds. It is the only place current status lives.
 
 ---
@@ -258,7 +284,7 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 | Data source record | Prepare | Source, licence, period, tables, fields, gaps; QA passed |
 | Cleaning audit | Process | Every rule and its effect by rider type; reconciliation exact; fit-for-purpose verdict; QA passed |
 | Results | Analyse | Every rule applied as frozen; comparison with members; every figure traced; accepted by Lily |
-| Report | Share | ≤ 2 pages body; opens with the three recommendations and the ask; standalone (terms defined, no file names in the body, sources in an appendix); limits ranked; closes with a short **AI reflection**: where AI helped, where it failed, what would be done differently |
+| Report | Share | Covers the case study's six deliverables: business task statement, data sources, cleaning documentation, analysis summary, visualizations and key findings, top three recommendations; ≤ 2 pages body; opens with the three recommendations and the ask; standalone (terms defined, no file names in the body, sources in an appendix); limits ranked; closes with a short **AI reflection**: where AI helped, where it failed, what would be done differently |
 | Deck | Share | ≤ 8 main slides; recommendation first; definitions appendix; exact figures in notes; PPTX checked |
 | Dashboard | Share | 1–2 pages; only numbers from `results.md`; a check value per chart; headline = number + fact, ≤ 12 words; no internal codes; no cut-off text on desktop or a real phone; licence credit visible; one fixed workbook name, saved with Save only |
 | Recommendations | Act | Three; each with usage difference, test design, success metric, limit, data needed; accepted by Lily |
@@ -277,7 +303,7 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 | Act | Recommendations, test design | QA Analyst; Lily |
 
 - **AI log** (`ai_log.md`): every material AI output, the same day: stage, who (role and tool), task, output, how it was checked, issue found, time saved/lost (filled by the owner).
-- **Prompt library** (`prompts/1_ask.md` … `6_act.md`, plus reviewer briefs): the real instructions used, generalised with `<placeholders>`, each with *Used for* (file and AI-log row) and *What to check*. Written at the end of each stage.
+- **Prompt library** (`prompts/1_ask.md` … `6_act.md`): how the analyst used AI to do the stage's work, written from the employee's point of view, generalised with `<placeholders>`, in the course's **TCREI** format (task, context, references, evaluate, iterate), each with *Used for* (file and AI-log row). Written at the end of each stage. How the simulation is run (stakeholder set-up, relay, QA session) is kept separately in `prompts/roleplay_setup.md`.
 - **Target:** at least 3 logged cases where an AI was wrong and it was caught.
 - **Private handling:** no chat transcripts, credentials, host names or personal details published; raw data never republished.
 
