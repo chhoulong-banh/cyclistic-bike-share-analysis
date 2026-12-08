@@ -11,7 +11,9 @@
 
 **Read the [final report](docs/5_share/final_report.md)** (Word copy: `docs/5_share/final_report.docx`) · decision detail: [`docs/6_act/decision_support.md`](docs/6_act/decision_support.md).
 
-## Status — the single source of current status (2026-12-06)
+> **v3 is closed (2026-12-08).** This branch is frozen as the v3 record; work continues as v4 on its own branch. Why: [`docs/project/v3_closing_note.md`](docs/project/v3_closing_note.md).
+
+## Status at v3 closing (2026-12-08)
 Other files link here instead of repeating it ([standards §3](docs/project/standards.md)).
 
 | Step | State |
@@ -21,7 +23,7 @@ Other files link here instead of repeating it ([standards §3](docs/project/stan
 | Process | ✅ 10,983,564 clean trips (reused, not re-run) |
 | Analyse | ✅ Levels 1–2 and the 2024 comparison · station comparison (A1) run by the owner · station-level timing (A2) **deferred** |
 | Act | ✅ Decision confirmed: gather prerequisites before selecting a pilot |
-| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** page 2 updated by the owner; open: station axis still says *Casual station touches*, test table and small print cut off, *Jun-Aug* row not renamed · 🟡 **Deck** v3 replaced (`final_deck.pptx`): content and 12 slide layouts accepted by the owner; export checked in LibreOffice only (not PowerPoint/Keynote); still labelled *Draft for review* until the final check · ✅ AI log (rows 42–57) and prompts grouped by step · ⬜ final check, dry run, version labels removed |
+| Share | ✅ Report (Markdown + Word) · 🟡 **Dashboard** partly complete, not finished (open on page 2: truncated result cells, clipped licence line, truncated station names, four labels; guide §8) · 🟡 **Deck** v3 replaced (`final_deck.pptx`): content and 12 slide layouts accepted by the owner; export checked in LibreOffice only (not PowerPoint/Keynote); still labelled *Draft for review* until the final check · ✅ AI log (rows 42–57) and prompts grouped by step · ⬜ final check, dry run, version labels removed: **not done, v3 closed in favour of v4** |
 
 **Data:** Divvy trips Jan–Dec 2025 (primary), Jan–Dec 2024 (comparison only). **Dashboard:** [Tableau Public — Cyclistic: Casual riders vs members](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride). **Plan and decision log:** [`docs/project/master_plan.md`](docs/project/master_plan.md). Earlier versions: branch `v2-junior-to-senior-ai` (v2), `archive/v1-guided-junior` (v1).
 
@@ -88,6 +90,7 @@ The single list of what is in this repo. Every new file is added here in the sam
 | [`decision_support.md`](docs/6_act/decision_support.md) | Current decision: gather prerequisites; three unranked opportunities with shortlists; unknowns; hypothetical prerequisite plan | Act |
 | **Project** (`docs/project/`) | | |
 | [`master_plan.md`](docs/project/master_plan.md) | How the project runs: levels, approval gates, AI workflow, **decision log** | All |
+| [`v3_closing_note.md`](docs/project/v3_closing_note.md) | Why v3 was closed: status at closing, what it got right, what went wrong, why v4 | All |
 | [`working_rules.md`](docs/project/working_rules.md) | Roles (Claude / Codex / owner), rules of engagement, approval gates; dated review history | All |
 | [`standards.md`](docs/project/standards.md) | Words, status labels, attribution, file naming, code standards | All |
 | [`setup.md`](docs/project/setup.md) | Step-by-step setup and run guide (Windows / macOS) | All |

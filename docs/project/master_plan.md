@@ -94,7 +94,7 @@ It selected a target by size and assumed reachability, which conflicts with the 
 *Weeks 1–6 above are the v2 schedule (complete; week 6 outputs now historical as a decision basis).*
 
 ### 5.1 v3 approval gates (2026-12-05 →)
-*Current status lives in the [README](../../README.md#status--the-single-source-of-current-status-2026-12-06); this table records the gate history.*
+*Current status lives in the [README](../../README.md#status-at-v3-closing-2026-12-08); this table records the gate history.*
 | Gate | Serves step(s) | Output | Status (2026-12-06) |
 |---|---|---|---|
 | 0 Kick-off and framing | Ask | Decision brief + Ask addendum | **Done** (owner-approved) |
