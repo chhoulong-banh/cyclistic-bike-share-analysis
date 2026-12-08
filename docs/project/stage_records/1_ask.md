@@ -1,6 +1,6 @@
 # Stage record — 1 Ask
 
-**Status: In progress.** Opened 2026-12-09. Plan: `docs/project/plan.md` §3 Stage 1.
+**Status: Reopened 2026-12-09.** Brief accepted in round 1; reopened the same day to add the course and case items required by plan §3.0 (amended 2026-12-09), for Lily's confirmation in round 2. Plan: `docs/project/plan.md` §3 Stage 1.
 
 ## Disclosure (plan §7.8)
 The analyst team (Claude) has seen results from an earlier exploration of this data, including how often casual trips fall on weekday daytimes, their seasonal pattern and their busiest stations. This Ask stage is therefore **not blind**. Any decision rule set in this stage will be set from Lily's answers and marketing logic, and the stakeholder brief will repeat this disclosure so Lily sees it before she accepts any threshold.
@@ -121,10 +121,22 @@ Two things to weigh:
 === BRIEF === (full text of docs/1_ask/stakeholder_brief.md, body and appendix, without the status line and footer)
 ```
 
+### ASK-03 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+> * Verdict: ACCEPT — The brief answers my request and provides a usable basis for choosing the first campaign. I accept the proposed thresholds as business judgments, with the prior-data disclosure acknowledged. Scope and decision rules are now frozen.
+> * Must-fix: None.
+> * Nice-to-have: At the final recommendation stage, make explicit what tracking and operational approvals must be secured before the test can launch.
+> * Campaign-team line: We will choose one trip-defined audience, a supported launch season and a manageable set of stable locations, then test for additional membership conversions.
+>
+> Accepted by simulated Lily (GPT), 2026-12-09.
+
 ## Routine fixes
+None beyond the QA fixes listed above.
 
 ## Material issues
+None raised by Lily. QA found 7 issues across 3 rounds (notes 1–3), all fixed before Lily saw the brief.
 
 ## Outcome
+**Accepted by simulated Lily (GPT), 2026-12-09, in review round 1 of 2.** Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
 
 ## Owner notes
+*(2–3 lines from the owner, optional; recorded as "none" if skipped)*

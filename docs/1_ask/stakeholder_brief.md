@@ -1,4 +1,4 @@
-**Status: Draft (2026-12-09)** · Senior Data Analyst (Claude) · Stage 1 Ask · revised after QA notes 1–2 · not yet reviewed by Lily.
+**Status: Accepted by simulated Lily (GPT), 2026-12-09** (ASK-03, round 1) · **scope and decision rules frozen**; changes only by reopening Ask (plan §12) · Senior Data Analyst (Claude).
 
 # Stakeholder brief — Lily Moreno's first conversion campaign
 

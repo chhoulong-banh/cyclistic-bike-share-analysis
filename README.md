@@ -10,7 +10,7 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | 🟡 In progress (2026-12-09): QA passed; ASK-03 sent to Lily for review |
+| 1 Ask | 🟡 Reopened 2026-12-09: brief accepted (round 1); adding course and case items (business task, stakeholders, SMART, problem type, timeline) for Lily's confirmation |
 | 2 Prepare | ⬜ Not started |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
@@ -35,6 +35,7 @@
 | [`docs/project/plan.md`](docs/project/plan.md) | **Project plan: read first.** Roles, stages, rules, standards, done-definitions | All |
 | [`CLAUDE.md`](CLAUDE.md) | Start-of-session instructions for the AI analyst team (points to the plan) | All |
 | [`docs/project/setup.md`](docs/project/setup.md) | Machine and database setup | All |
+| [`docs/project/change_register.md`](docs/project/change_register.md) | Anything not in the plan: nice-to-haves, hand-offs, changes | All |
 | [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
@@ -43,6 +44,8 @@
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
+| [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage | Ask |
+| [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
 | [`ai_log.md`](ai_log.md) | AI usage log | All |
 | `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |
 
