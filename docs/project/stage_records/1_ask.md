@@ -65,7 +65,40 @@ Please label your reply "ASK-02 reply".
 > 7. The brief. Monday's immediate audience is the campaign team; executives will review the final proposal. I need three clear recommendations, why they follow from the evidence, the proposed test, and what resources or decisions you need from me. Make assumptions and material unknowns visible.
 
 ## QA note
-*(at the end of the stage)*
+### QA note 1 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+> * Checked: Read the full plan, Ask stage record and stakeholder brief. Checked business reasons, traceability to Lily's answers, prior-data disclosure, definitions and tags, test design, tracking needs, length and credits. All three decision rows contain business reasons. Prior exposure to results is disclosed. The simulation footer and licence credit are present.
+> * Failed:
+>    1. Brief §§3–4 — Proposal attribution and tags: Lily did not specify the hours, duration or numerical decision thresholds. These are not consistently identified as analyst proposals with [A] tags. Claims that the thresholds ensure sufficient station activity are assumptions, while "a trip share is not a count of potential customers" is incorrectly tagged [A]. This blurs proposed business judgments and established facts.
+>    2. Brief §§3–4 — Incomplete rule definitions: The cleaning band lacks a precise calculation and threshold comparison; the round-trip sensitivity lacks its calculation and denominator. "Areas" and their selection/stability rules are undefined, as is the outcome when coordinate coverage fails. These gaps prevent consistent application after freezing.
+>    3. Brief §5 — Conversion attribution: Subtracting conversion counts at matched stations does not by itself establish additional conversions caused by the campaign. The measure lacks eligible-population denominators, a conversion window and treatment of baseline differences. Tracking also omits comparison-group assignment and exposure timing. These omissions could make unequal audiences or pre-existing differences look like campaign effects.
+>    4. Brief §7 — Unknown classified ambiguously: The publisher's casual label is an observed category; its mapping to pass types is the unknown. The current [U] row combines the two, obscuring what is known.
+>    5. Brief overall — Length and status: At 1,065 words with several tables, the brief does not demonstrate the required approximately one-page length. Its Draft status also appears below the title rather than on the first line required by plan §8.
+> * Verdict: FIX FIRST
+
+### Fixes made after QA note 1 (2026-12-09)
+| # | Fix |
+|---|---|
+| 1 | Hours, duration and every threshold marked "analyst proposal [A]"; activity claims tagged [A]; "trip share is not a count of customers" now [E] (no rider identifier) |
+| 2 | Appendix A1–A5: exact cleaning band formula and close-call test; round-trip numerator and denominator; station ranking (starts or ends, ties, missing 2024 names); areas defined (0.01° grid, same rank rule); outcome when coordinate coverage also fails |
+| 3 | Appendix A6: paired assignment recorded before launch; eligible riders; conversion window; effect adjusted for the pre-launch difference; tracking adds group assignment and exposure timing |
+| 4 | Label split: the "casual" label [E]; its mapping to pass types [U] |
+| 5 | Status moved to the first line; body cut to 611 words (one page), exact calculations moved to an appendix |
+Backup of the first draft: `private/backups/2026-12-09/stakeholder_brief_before_QA1.md`.
+
+
+### QA note 2 — QA Analyst (same separate session), relayed by the owner 2026-12-09
+> * Resolved: 1, 2, 4, 5. Proposal labels and tags are corrected; calculation definitions and fallbacks are supplied; observed labels are separated from unknown pass types; status is first and the shortened body has a separate appendix.
+> * Not resolved or new:
+>    * Item 3 — §4 / Appendix A6: The conversion window extends through 30 days after campaign end, but the effect calculation says "during the campaign." The baseline eligible population is undefined, and riders visiting both campaign and comparison stations have no group-assignment rule. The additions improve the design, but these ambiguities still prevent a reproducible conversion-rate comparison.
+>    * New — Appendix A4: Shared ranks can produce more than ten recommended stations, conflicting with "up to 10." The rule needs a defined outcome when ties exceed the capacity limit.
+> * Verdict: FIX FIRST
+
+### Fixes made after QA note 2 (2026-12-09)
+| # | Fix |
+|---|---|
+| 3 | A6: measurement period (launch to 30 days after campaign end) and baseline period of equal length before launch; eligible riders defined for each; a rider's group = where most of their pre-period trips were, even splits excluded and counted; effect = difference in M minus difference in P |
+| New | A4: at most 10 stations; ties beyond 10 ordered by 2024 rank, then name; stations cut by a tie reported |
+Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA2.md`.
 
 ## Routine fixes
 

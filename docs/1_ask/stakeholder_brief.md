@@ -1,56 +1,63 @@
+**Status: Draft (2026-12-09)** · Senior Data Analyst (Claude) · Stage 1 Ask · revised after QA notes 1–2 · not yet reviewed by Lily.
+
 # Stakeholder brief — Lily Moreno's first conversion campaign
 
-**Status: Draft (2026-12-09)** · Senior Data Analyst (Claude) · Stage 1 Ask, step 1.4 · from `ASK-01` and `ASK-02 reply` · not yet checked by QA or reviewed by Lily.
-Tags: [E] evidence · [A] assumption · [U] unknown.
+Tags: [E] evidence · [A] assumption or analyst proposal · [U] unknown. Exact rule calculations are in the appendix.
 
 ## 1. The decision
-Lily Moreno must brief her campaign team on Monday on the first campaign to convert casual riders into annual members: **who** to target first, **when** to launch, **where** to reach them, and **how to test it and judge success**. Executives review the final proposal.
+Lily Moreno briefs her campaign team on Monday on the first campaign to convert casual riders into annual members: **who** to target, **when** to launch, **where** to reach them, and **how to test it**. Executives review the final proposal.
 
-## 2. What a useful answer looks like
-| Question | Useful answer | Not useful |
-|---|---|---|
-| Who | One named group of casual trips, its share, and how it differs from member trips | "Casual riders differ from members" with no group chosen |
-| When | Spring or summer, with the activity pattern behind it | A monthly chart with no choice |
-| Where | A shortlist of up to 10 stations that hold up across two years | A long ranked list |
-| Test | Campaign stations vs comparable stations, same period, with the success measure and the tracking it needs | "Track promo codes" |
+## 2. Definitions
+- **Everyday-style casual trip** — Lily's description: *short trips during the working week to get somewhere (work, errands, appointments)*. **Analyst proposal [A]** for the data: weekday (Mon–Fri), starting 06:00–19:59, lasting 30 minutes or less. The hours cover the working day, not only commuting; 30 minutes marks a trip to get somewhere rather than a ride for its own sake.
+- **Leisure-style casual trip** — every other casual trip.
+- These are **trip patterns, not people** [E: the data has a trip key, no rider identifier]. They don't show whether a rider is local or a visitor, and no one is excluded by location.
 
-## 3. Definitions (from Lily's description of the rider)
-- **Everyday-style casual trip** [A]: a short trip during the working week to get somewhere (work, errands, appointments). In trip data: **weekday (Mon–Fri) and starts 06:00–19:59 and lasts 30 minutes or less**.
-  - *Why these limits:* 06:00–19:59 covers the working day including errands and appointments, not only commuting hours; 30 minutes is a "getting somewhere" trip rather than a ride for its own sake.
-  - *Why not "different end station":* about a third of e-bike trips have no recorded station [E, raw check R8], so a round-trip test would classify those trips differently. Round trips are used only as a sensitivity check on trips with both stations.
-- **Leisure-style casual trip:** every other casual trip.
-- These are **trip patterns, not people** [E]. They say nothing about whether a rider is local, a visitor or likely to buy; no one is excluded by location.
-
-## 4. Starting belief and decision rules (fixed before analysis)
-**Starting belief (Lily's, `ASK-01`):** casual riders whose trips resemble member trips are a promising first audience. **Alternative:** leisure-style trips, if the evidence points there.
+## 3. Starting belief and decision rules (fixed before analysis)
+Lily's starting belief: everyday-style trips are the first audience. Alternative: leisure-style trips. All thresholds below are **analyst proposals [A]**; Lily set none of them.
 
 | | Rule (2025 decides; 2024 checks stability) | Business reason |
 |---|---|---|
-| **Who** | If everyday-style trips are **below 30%** of casual trips, recommend leisure-style trips as the first audience. **Close call** if the share is within the cleaning band (the most that cleaning removals could shift it, computed before the share) or if the round-trip sensitivity lands on the other side of 30%; close calls are reported with both figures | At 30%, about 1 in 3 casual trips, this pattern is a mainstream way casual riders use the bikes, not a niche, so station-based promotion would meet it often enough to be worth a first test. A trip share is not a count of potential customers [A], so the test (§5) decides whether the group converts |
-| **When** | **Spring launch** if the target group's March–May trips are **at least 50%** of its June–August trips; otherwise **summer**. If 2024 gives the other answer, it is a close call | Lily prefers starting early only if there is enough target activity to make the test useful. At half the summer level, a spring test would see enough target riders at the stations; below that, a summer start gives the test a fair chance |
-| **Where** | Up to **10** stations: the target group's top stations by trips starting or ending there in 2025 that are also in its **2024 top 20**. Fewer is fine. If under 60% of the target group's trips have a recorded start station, recommend areas instead (only if ≥ 95% have start coordinates) | Lily's team can cover about 10 locations [A, provisional]. Requiring a place in both years keeps one-year spikes out of a test that will run for weeks |
+| **Who** | Everyday-style share of casual trips **below 30%** → leisure-style trips become the first audience. Close calls reported (A1, A2) | At about 1 in 3 casual trips the pattern is a common way casual riders use the bikes, so station promotion would meet it often [A]. A trip share is not a count of potential customers [E]; the test decides whether the group converts |
+| **When** | Target group's March–May trips **at least 50%** of its June–August trips → **spring**; otherwise **summer** (A3) | Lily starts early only with enough target activity for a useful test. Half the summer level is proposed as "enough" [A] |
+| **Where** | Up to **10** stations in the target group's 2025 top 10 that are also in its 2024 top 20; fewer is fine (A4–A5) | Lily's team can cover about 10 locations [A, provisional]. Two-year stability keeps one-year spikes out of a weeks-long test |
 
-## 5. Test and success measure (to be completed with the recommendations)
-- **Design:** campaign stations vs comparable stations without the campaign, matched on target-group activity and area, over the same period.
-- **Success measure:** additional casual → member conversions attributable to the campaign (campaign stations minus comparison stations).
-- **Tracking needed** [U]: rider account linked across casual trips and the membership purchase; the station where the rider was exposed; purchase date. Promo codes alone don't show that the campaign caused a purchase.
+## 4. Test and success measure (analyst proposal [A])
+Campaign stations compared with matched stations without the campaign, over the same period. Success = the **difference in conversion rate** (casual riders who buy a membership ÷ eligible casual riders), campaign minus comparison, **adjusted for the same difference before launch**. Definitions and tracking needs: A6.
+
+## 5. Assumptions and unknowns
+| Item | Type |
+|---|---|
+| Station signage and on-site promotion are available; about 10 locations can be covered | [A] provisional (Lily) |
+| Staffing and budget for a spring start | [U] |
+| Systems can link a rider's casual trips, campaign exposure and membership purchase | [U] — without it the test cannot measure success |
+| Trips carry the publisher's label "casual" or "member" | [E] |
+| How that label maps to pass types (single ride, day pass) | [U] |
+| The analyst team has seen earlier figures from this data, so the thresholds were **not set blind** | Disclosure |
 
 ## 6. Scope
-**In:** how casual and member trips differ; Who / When / Where; the test design and the data it needs. 2025 trips, with 2024 for stability.
-**Out (handed to others):** why riders buy (Q2); app, email and paid media (channel team); pricing and the offer; staffing and budget; proving conversion before the test.
+**In:** how casual and member trips differ; Who / When / Where; test design and the data it needs. **Out:** why riders buy; app, email and paid media; pricing and the offer; staffing and budget.
 
-## 7. Assumptions and unknowns Lily should see now
-| Item | Type | Effect |
-|---|---|---|
-| Station signage and on-site promotion are available | [A] provisional | Shapes Where |
-| About 10 locations can be covered | [A] provisional | Caps the shortlist |
-| Staffing and budget for a spring start | [U] | Could move When regardless of the data |
-| Systems can link casual use, exposure and purchase | [U] | Without it, the test can't measure success |
-| "Casual" means trips labelled casual by the publisher, not a confirmed pass type | [U] | Interpretation only |
-| The analyst team has seen earlier figures from this data, so these thresholds were **not set blind** | Disclosure | Lily should weigh this before accepting them |
+---
 
-## 8. What we will deliver
-Analyse: results with these rules applied and a comparison with member trips. Act: three recommendations, each with the evidence, the test, the success measure, limits, and what we need from Lily. Share: report, deck and dashboard for the campaign team and executives (plan §9).
+## Appendix — exact rule calculations
+**A1 Cleaning band.** R = 2025 casual trips removed by data-quality rules in Process (scope exclusions such as vehicle type not counted); C = 2025 casual trips kept. Band B = 100 × R ÷ (C + R) percentage points: the most the share could move if all or none of the removed trips were everyday-style. Computed before the share. **Close call** if |share − 30| ≤ max(B, 3).
+
+**A2 Round-trip sensitivity.** Denominator: 2025 casual trips with both start and end station recorded. Numerator: those trips that are everyday-style **and** end at a different station. **Close call** if this share and the main share fall on opposite sides of 30%.
+
+**A3 When.** Ratio = target group's 2025 trips starting March–May ÷ those starting June–August (Chicago time). ≥ 0.50 → spring. Same ratio for 2024; if 2024 is on the other side, close call; 2025 decides.
+
+**A4 Where.** For each station: target-group trips starting or ending there (a trip that starts and ends at the same station counts once), ranked separately for 2025 and 2024; equal counts share a rank. Recommend: 2025 rank ≤ 10 and 2024 rank ≤ 20, **at most 10 stations**. If a tie would take the list past 10, the tied stations are ordered by their 2024 rank, then by name, and the list stops at 10; stations cut by the tie are reported. A station with no 2024 trips under that name is reported as "stability not testable", not recommended.
+
+**A5 Coverage fallback.** If under 60% of the target group's 2025 trips have a recorded start station, use **areas** instead: grid cells of start coordinates rounded to 0.01° latitude and longitude (about 1.1 km × 0.8 km), with the same rank rule as A4. If under 95% have start coordinates as well, Where is reported as **not answerable from trip data**, and choosing locations is handed to Lily's team.
+
+**A6 Test.**
+- *Assignment:* before launch, stations are paired on the target group's trips in the 8 weeks before launch and on area; one of each pair is chosen for the campaign; the assignment is recorded.
+- *Two periods of equal length:* **measurement period** M = launch to 30 days after the campaign ends; **baseline period** P = the same length, ending the day before launch.
+- *Eligible riders, for each period:* casual riders with at least one trip at an assigned station in the 8 weeks before the period starts.
+- *A rider's group:* the group (campaign or comparison) of the assigned stations where they made most of those trips; riders split evenly are excluded and their number is reported.
+- *Conversion rate, per group and period:* eligible riders who buy a membership within the period ÷ eligible riders.
+- *Effect:* (campaign rate − comparison rate) in M, minus (campaign rate − comparison rate) in P.
+- *Tracking needed [U]:* rider account on every trip; membership purchase date and account; each station's group and campaign dates; the date a rider was first exposed (first trip at a campaign station after launch). Promo codes alone don't show that the campaign caused a purchase.
 
 ---
 *Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
