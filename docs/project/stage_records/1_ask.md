@@ -55,6 +55,15 @@ fine; "I don't know" is a useful answer too.
 Please label your reply "ASK-02 reply".
 ```
 
+### ASK-02 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+> 1. Audience. I picture short trips made during the working week to get somewhere—work, errands or appointments. Commuting is one possibility, not the whole audience. My preference is people who could use Cyclistic regularly; don't exclude visitors based on location alone or assume a trip pattern proves someone is local.
+> 2. Size. I don't have a defensible minimum share. Propose a cutoff with a business reason, remembering that trip share is not a count of potential customers. If the group is too small to support a practical first test, recommend an alternative.
+> 3. Timing. Spring and summer are both options for planning. I prefer starting early if there is already enough target activity to make the test useful; otherwise, wait for summer. Actual staffing and budget availability still need confirmation.
+> 4. Places. For planning, assume we could cover roughly ten locations. That is a provisional capacity assumption, not a requirement to fill ten slots. A smaller, useful shortlist is fine.
+> 5. Channels. Plan around station signage and on-site promotion provisionally. I cannot confirm app, email or paid-media access yet; the channel team needs to do that. Identify useful places and times without assuming we can contact individual riders.
+> 6. Testing. I would prefer campaign locations or areas compared with comparable locations without the campaign, over the same period. Success means additional casual-to-member conversions attributable to the campaign. I don't know whether our systems can link prior casual use, exposure and membership purchases. Specify the tracking we would need; promo-code purchases alone may not establish that effect.
+> 7. The brief. Monday's immediate audience is the campaign team; executives will review the final proposal. I need three clear recommendations, why they follow from the evidence, the proposed test, and what resources or decisions you need from me. Make assumptions and material unknowns visible.
+
 ## QA note
 *(at the end of the stage)*
 
