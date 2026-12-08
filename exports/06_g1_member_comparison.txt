@@ -1,0 +1,24 @@
+﻿File: scripts/06_g1_member_comparison.sql  ->  database: demo_db  (read-only)
+
+grp                       | trips     | median_min | pct_commute_window | pct_morning_commute | pct_ebike | pct_round_trip
+--------------------------+-----------+------------+--------------------+---------------------+-----------+---------------
+1 casual everyday         | 838,020   | 9.6        | 35.5               | 10.2                | 70.5      | 5.0           
+2 casual leisure          | 1,077,736 | 15.0       | 3.3                | 0.5                 | 60.9      | 10.5          
+3 member all              | 3,484,067 | 8.7        | 28.3               | 11.6                | 63.4      | 2.2           
+4 member everyday-pattern | 2,206,626 | 8.2        | 42.6               | 17.7                | 64.0      | 1.4           
+(4 rows)
+
+member_rank | station                      | member_touches | everyday_casual_rank
+------------+------------------------------+----------------+---------------------
+1           | Kingsbury St & Kinzie St     | 62,088         | 9                   
+2           | Clinton St & Washington Blvd | 50,009         | 12                  
+3           | Clinton St & Madison St      | 44,327         | 13                  
+4           | Canal St & Madison St        | 43,786         | 10                  
+5           | Clark St & Elm St            | 41,792         | 14                  
+6           | State St & Chicago Ave       | 38,179         | 24                  
+7           | Wells St & Elm St            | 37,069         | 16                  
+8           | Wells St & Concord Ln        | 36,500         | 15                  
+9           | Clinton St & Jackson Blvd    | 35,951         | 19                  
+10          | Wells St & Huron St          | 34,498         | 17                  
+(10 rows)
+
