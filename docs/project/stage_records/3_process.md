@@ -109,6 +109,15 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 | M4 distinct names | fewer after | 2,027 → 1,989. **Hand-check (rule 14) expected 1,988**: 16 spelling + 3 (Navy Pier group) + 9 other renames + 6 numbered + 3 concurrent + 1 excluded + 1 Rockwell = 39 |
 **Gap found:** the old Rockwell name ends in a literal backslash and "t" (two characters, checked in the raw bytes of the 07 output), not a tab, so trimming didn't merge it. **Fix:** one explicit row added to the map (spelling 17); expected M4 after re-run: 1,988. Re-run is safe (replaces the map rows and rebuilds the lookup).
 
+## Step 3.9 — mapping run 2 (owner, 2026-12-10 00:44; output `exports/08_station_name_map_run2.txt`)
+| Check | Expected | Result |
+|---|---|---|
+| M1 every decision matches a stored name | 38 rows, no 0 | ✅ |
+| M2 decisions by kind | spelling 17 · rename 11 · numbered 6 · same position 3 · operational 1 | ✅ |
+| M3 trips removed | 42 | ✅ |
+| M4 distinct names | 2,027 → 1,988 | ✅ (matches the hand-count) |
+**Station-name cleaning complete.** All analysis uses `analysis.trips`.
+
 ## Packages and replies
 *(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
 
