@@ -10,8 +10,8 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | ✅ Passed 2026-12-09 (2 review rounds + closing confirmation; accepted by simulated Lily, GPT) |
-| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed (all 8 queries); data source record next |
+| 1 Ask | ✅ Passed 2026-12-09 (reopened twice; latest 12 months chosen in ASK-06; accepted by simulated Lily, GPT) |
+| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed; data source record revised after QA; Lily chose the latest 12 months; 11 new monthly files to prepare |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
@@ -26,7 +26,7 @@
 | Senior Data Analyst · Data Analyst · QA Analyst | Claude (QA in a separate session) | Method, scripts, checks, deliverables |
 | Project owner | The owner | Runs all SQL and tools; relays every message between roles, unedited; commits and publishes |
 
-**Data:** Divvy trip data, Jan–Dec 2025 (primary) and Jan–Dec 2024 (stability check), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
+**Data:** Divvy trip data, Dec 2025–Nov 2026 (decision year) and Dec 2024–Nov 2025 (stability year), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
 
 ## Repository map
 
@@ -39,7 +39,8 @@
 | [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
-| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Source notes; replaced by the Prepare record when Stage 2 is written | Prepare |
+| [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
+| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Earlier source notes; removed when the data source record is accepted | Prepare |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |

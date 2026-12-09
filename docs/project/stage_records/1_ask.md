@@ -1,6 +1,6 @@
 # Stage record — 1 Ask
 
-**Status: Passed 2026-12-09.** Reopened earlier the same day; Brief accepted in round 1; reopened the same day to add the course and case items required by plan §3.0 (amended 2026-12-09), for Lily's confirmation in round 2. Plan: `docs/project/plan.md` §3 Stage 1.
+**Status: Passed 2026-12-09** (reopened twice; second reopening closed by ASK-06: latest 12 months). Reopened earlier the same day; Brief accepted in round 1; reopened the same day to add the course and case items required by plan §3.0 (amended 2026-12-09), for Lily's confirmation in round 2. Plan: `docs/project/plan.md` §3 Stage 1.
 
 ## Disclosure (plan §7.8)
 The analyst team (Claude) has seen results from an earlier exploration of this data, including how often casual trips fall on weekday daytimes, their seasonal pattern and their busiest stations. This Ask stage is therefore **not blind**. Any decision rule set in this stage will be set from Lily's answers and marketing logic, and the stakeholder brief will repeat this disclosure so Lily sees it before she accepts any threshold.
@@ -575,6 +575,49 @@ None raised by Lily in round 1. QA notes 1–3 found 7 issues, all fixed before 
 
 ## Owner notes
 None (owner, 2026-12-09).
+
+## Reopening 2 (2026-12-09): newer data (scope question only)
+Raised in Prepare by QA (QA note 1: Prepare, item 1): the publisher released January–November 2026 files; the frozen years are 2025 (decides) and 2024 (stability). Plan §12: a change of scope only by reopening Ask with Lily's acceptance. **Owner decision:** ask Lily (analyst recommendation: latest 12 months). Rules, thresholds and test design are not reopened.
+
+### ASK-06 — analyst team → Lily (prepared 2026-12-09)
+```
+ASK-06: scope question on newer data (Ask reopened for this question only)
+
+Lily, while preparing the data our QA Analyst found that the publisher has
+released trip files for January to November 2026 (November posted on
+7 December). The brief you accepted uses 2025 to decide every rule and 2024
+to check stability, so the analysis would be up to 11 months older than
+what is available. The case brief asks for the previous 12 months of data.
+Changing the years is a change of scope, so it's yours to decide.
+
+Option A: keep the frozen years (2025 decides, 2024 checks stability).
+- No extra work. The age of the data is stated as a limit in every
+  deliverable.
+
+Option B (our recommendation): use the latest 12 months.
+- December 2025 to November 2026 decides every rule; December 2024 to
+  November 2025 checks stability.
+- The rules, thresholds and test design stay exactly as you accepted
+  them; only the two 12-month windows move.
+- Benefits: the most recent riding, which is closest to your launch season;
+  it meets the case brief's "previous 12 months"; and our team has never
+  seen January to November 2026, so the rules would be tested on data they
+  were not set from. That removes most of the "not set blind" concern.
+- Cost: about two extra working sessions to download, check and clean 11
+  new monthly files before analysis. It does not change what you will
+  receive, only when.
+
+Please reply labelled "ASK-06 reply":
+- Choice: A / B
+- Anything you want us to tell the campaign team about the timing effect
+```
+
+### ASK-06 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+> * Choice: B. Use December 2025–November 2026 for decisions and December 2024–November 2025 for stability. Keep the accepted rules, thresholds and test design unchanged. Retain the prior-data disclosure while distinguishing the newly unseen months.
+> * Campaign-team timing: Allow approximately two additional working sessions for data preparation. Monday remains a planning update; findings follow after Analyse is accepted. Explain that the extra work makes the recommendations more current, and report any further timing risk before promising dates.
+
+### After ASK-06 (2026-12-09)
+Brief updated: decision year (Dec 2025–Nov 2026) and stability year (Dec 2024–Nov 2025) defined in §2 and used throughout in place of 2025 and 2024; disclosure now separates months seen (all of the stability year, December 2025) from unseen (January–November 2026); timing note added. Rules, thresholds, test design unchanged. A replacement error ("December decision-year–November 2026") was caught on read-back and fixed. Change register #6 decided. Backup: `private/backups/2026-12-09/stakeholder_brief_before_ASK06.md`. QA of these edits folded into the next Prepare QA note.
 
 ## Stage close-out checklist (plan §4)
 - [x] Course and case deliverables mapped and met (mapping table above)

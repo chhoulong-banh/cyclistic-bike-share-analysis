@@ -1,3 +1,5 @@
+**Status: Superseded by [`data_source.md`](data_source.md) (2026-12-09).** Kept only until that record is accepted; some lines are stale (it mentions a sample file and a report that are not in this branch).
+
 # Data Notes — Cyclistic (Divvy) Trip Data
 
 > Prepare phase — signed off 2026-11-30. Tags: [E] evidence · [A] assumption · [U] unknown.

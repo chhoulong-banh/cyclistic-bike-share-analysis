@@ -51,6 +51,23 @@ Output: `exports/04_prepare_check.txt`. Compared by script with every expected v
 **Verdict:** the earlier download and load are complete and unchanged. Wording: *reused, checked read-only on 2026-12-09*.
 Routine: the `exports/` folder had been removed in the branch clean-up (empty folders aren't kept by git), so the first run failed before reaching the database; folder recreated. The analyst's first comparison script read the wrong table (R10) and flagged false mismatches; corrected before recording.
 
+## Step 2.3 — data source record drafted (2026-12-09)
+`docs/2_prepare/data_source.md`, organised by the case's seven Prepare questions. Licence and publisher data pages re-read on 2026-12-09 (two terms not in earlier notes: no correlating the data with customers' information; "data mining" listed as prohibited while analysis is permitted, recorded as [U]).
+**Rule 12 mapping (shown to the owner with the output):**
+| Course / case item | Where in the record |
+|---|---|
+| Where is the data located? (case) | §1 |
+| How is it organised? (case); structured/long data, data types, primary key, metadata, naming conventions, population vs sample (course 3) | §2 |
+| Bias and credibility; ROCCC (case, course 3); sampling, confirmation, interpretation bias (course 3) | §3 |
+| Licensing, privacy, security, accessibility (case); anonymisation, consent, ownership, openness, access control (course 3) | §4 |
+| How was integrity verified? (case) | §5 |
+| How does it help answer the question? (case) | §6 |
+| Any problems with the data? (case) | §7 |
+| Key tasks: store appropriately (§1, §4), identify organisation (§2), sort and filter (§2, Q1–Q8), determine credibility (§3) | as listed |
+| Deliverable: description of all data sources used | the whole record |
+| Starter script approach (case folder) | §5 |
+**Rule 14 check:** traced by hand: 2,258,624, 2,347,958, 12,767 and 11,413,562 appear in the check output; 2024 and 2025 file totals (5,860,568 / 5,552,994) re-summed from R1; 277,923 = 143,918 + 134,005 (R6).
+
 ## Analyst reflection (mid-stage, 2026-12-09, after step 2.2)
 **Went well:** required reading done before any work; reuse vs redo decided openly by the owner; check output compared with every expected value by script.
 **Went wrong:** (1) the first version of the check covered only what already existed; three course items (primary key, date coverage, completeness) were added only after the owner asked about the learning material; (2) the branch clean-up removed `exports/`, and the owner found it through a failed run; (3) the first comparison script read the wrong table (caught before recording).
@@ -61,6 +78,77 @@ Routine: the `exports/` folder had been removed in the branch clean-up (empty fo
 *(Lily is informed only, at the end of the stage: `PREPARE-01`.)*
 
 ## QA note
+### QA note 1: Prepare — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+*(Word for word as relayed, including the QA session's working notes at the start.)*
+> Most headline figures match so far. Next I'll check the sums by script and confirm the sources behind the dates, the "times" field, and the 2.2 GB figure.
+>
+> The course 3 copy is the glossary only, as the stage record says, so I'm checking against its definitions. Now the live licence page and the publisher's file listing.
+>
+> The licence page and the publisher's listing are read; the listing turns up something important. Two last checks: where the "May and June 2024" claim comes from, and the 2.2 GB figure.
+>
+> **QA note 1: Prepare**
+>
+> I edited no files. I read the case study's Prepare section and course 3 from your connected folders; your copy of course 3 is the glossary only, so I checked against its definitions. I also read `exports/04_prepare_check.txt`, the live licence page and the publisher's file listing.
+>
+> **Checked**
+> - **Plan step 2.4, loaded rows = file rows.** I compared all 24 per-file counts in the database (Q1) with the counts taken from the files (R1) using my own script: no differences. The load log (Q3) shows 24 files, 24 ok and 0 mismatches. This passes.
+> - **Figures trace to the outputs.** All of these match `04_prepare_check.txt` or `raw_checks_results.md`:
+>   - total 11,413,562; casual 4,151,155 and member 7,262,407; the three bike-type counts;
+>   - missing start stations 2,258,624 (= 2,190,975 + 67,649) and missing end stations 2,347,958 (= 13,122 + 2,264,496 + 70,340);
+>   - 12,767 missing end coordinates; 256 trips ending before they start; 496 of zero length;
+>   - 277,923 trips under a minute (= 143,918 + 134,005). The script counts 0 to under 60 seconds, so the "publisher says these were removed" claim holds;
+>   - "about a third" of e-bike trips have no start station (33.3%) or no end station (34.4%);
+>   - the 211 trips that appear in two files; `data_notes.md` confirms both copies are in the May and June 2024 files;
+>   - the date range and the load times.
+> - **The case's Prepare roadmap.** All seven guiding questions have a section (§1–§7). All four key tasks are mapped and the deliverable is met.
+> - **Licence wording.** It matches the live page: Lyft Bikes and Scooters, LLC is the licensor and the City of Chicago owns the data. Use for non-commercial analyses and reports is permitted. The record's list of prohibited uses is accurate, including the data-mining clause, and Motivate isn't named anywhere on the page. The page doesn't require any credit wording, so the record's credit line is the project's own standard, which is fine.
+> - **"Days and times"** in §6 traces to Lily's ASK-04 reply.
+>
+> **Failed**
+> 1. **ROCCC "Current", §3: newer data exists and the record doesn't say so (material).**
+>    - *What's wrong:* the publisher's listing has monthly files for January–November 2026; November 2026 was posted on 7 December. The record says the download page was checked on 30 November 2026, when January–October 2026 were already there, and it still marks "Current" as [E] with no qualification. The case asks for "the previous 12 months" of data. 2025 isn't that any more.
+>    - *Why it matters:* the brief has 2025 decide every rule. A reviewer, or the executives, will ask why the analysis uses data that's 11 months older than what's available. It's also a ROCCC finding the record is required to report.
+>    - *Fix:* Prepare can't change the years used, because plan §12 allows that only by reopening Ask. State the fact as [E], mark "Current" as **partly**, and give the reason (2025 was frozen in Ask with 2024 as the stability check). Then let the owner decide whether this goes to Lily as a scope question or is recorded as a stated limit.
+> 2. **The year totals in §2 are file years, not trip years.**
+>    - *What's wrong:* "2024: 5,860,568; 2025: 5,552,994" are totals by file. R10 shows files group trips by start month up to May 2024 and by end month from June 2024. So some trips that started in December 2024 sit in a 2025 file: 53 trips in the January 2025 file started outside that month.
+>    - *Why it matters:* every rule counts trips by `started_at`. A reader will take these as trip-year totals, and plan §8 requires every count to say what it counts.
+>    - *Fix:* label them "by file year" (§7 already notes that the file month differs from the trip month).
+> 3. **"Every recorded trip" overstates what the data covers (§2 population, §3 Comprehensive, §3 sampling bias).**
+>    - *What's wrong:* §7 says the publisher removed staff trips and says it removed trips under 60 seconds. So the files hold the trips the publisher *released*, a processed selection of what was recorded.
+>    - *Why it matters:* the record says "every recorded trip" in three places, and §7 contradicts all three.
+>    - *Fix:* say "population of the **released** trips", and add the publisher's processing as a known selection.
+> 4. **Course 3 concepts are applied wrongly in three places.**
+>    - **Sampling bias.** Course 3 defines it as over- or under-representing members of a population by working with a non-representative subset. Station-based results use only trips that have a station, and those lean towards classic bikes. That *is* sampling bias in the course's terms, yet the record says "none" and invents a "missing-station bias" instead. Fix: put it under sampling bias. Also note that observer bias doesn't apply to machine-recorded trips, so a reviewer sees it was considered.
+>    - **First-party data.** Inside the story, the data is Cyclistic's own, so first-party. In reality, the analysts are outsiders using open data the operator published, which isn't first-party for them. Fix: state both and show which one the "Reliable" verdict rests on.
+>    - **Long data, and "frequent riders count many times".** Course 3 defines long data as one subject with several rows. The subject here is a rider, and there's no rider identifier, so "many trips per rider" can't be observed. Fix: tag both claims [A], not [E].
+> 5. **§3 confirmation bias overstates the safeguard.** It says the risk is "guarded by decision rules fixed before analysis". But the Ask disclosure says every rule was set by someone who had seen the numbers it tests. Fix: say "reduced, not removed: thresholds were not set blind (brief §5)". Otherwise the record claims a protection that the brief itself says is partial.
+>
+> **Not blocking**
+> - §1 says 2.2 GB, but `data_notes.md` says 2.30 GB (2,303,423,500 bytes). Use one figure, and say whether it's GB or GiB.
+> - §7 says "496 last zero time"; it should be "496 have zero length".
+> - §4 says "Cyclistic's real systems", but Cyclistic is fictional. Say "the operator's own systems".
+> - §4 security is tagged [E], but QA can't verify it. Cite the private handling policy as the source instead.
+> - `data_notes.md`, which §1 cites, has two stale lines: it says the repository "holds only a small sample", but no sample file is tracked; and it refers to `docs/5_share/final_report.md`, which isn't in this branch. That contradicts §4, so mark it superseded or correct it.
+>
+> **Verdict: FIX FIRST.**
+> - Items 2–5 are wording and tag fixes that change no figure.
+> - Item 1 is material. It needs the owner's decision on whether the 2026 data goes to Lily as a scope question or is stated as a limit, before `PREPARE-01` is sent.
+>
+> The licence terms come from a fetch tool's summary of the page, not a verbatim copy. A human check of the exact wording before publishing would be prudent.
+
+### Fixes made after QA note 1: Prepare (2026-12-09)
+| # | Fix |
+|---|---|
+| 1 | Confirmed by the analyst on the publisher's bucket listing (eleven 2026 files, January–November; November posted 2026-12-07). §3 "Current" now **Partly**, with the fact [E] and the reason (years frozen in Ask). **Owner decision pending:** scope question to Lily, or stated limit |
+| 2 | §2 totals labelled "by file year" |
+| 3 | "Released" trips, a processed selection, in §2 and §3 |
+| 4 | Sampling bias now covers station-based results; observer bias considered and set aside; first-party stated both ways; long data and repeat riding tagged [A] |
+| 5 | Confirmation bias "reduced, not removed" (thresholds not set blind) |
+| NTH | 2.30 GB (2,303,423,500 bytes); "496 have zero length"; "operator's own systems"; security sourced to the private handling policy; `data_notes.md` marked superseded |
+| 1 (decision) | **Owner decision (2026-12-09): ask Lily** whether to move to the latest 12 months; Ask reopened for that question only (ASK-06). Prepare waits for her answer: under option B, 11 new files must be downloaded, checked and loaded before Prepare can close |
+| Open | QA's note that licence terms came from a fetch tool's summary: the owner should read the licence page once before publishing |
+Backup: `private/backups/2026-12-09/data_source_before_QA1.md`.
+
 
 ## Routine fixes
 
