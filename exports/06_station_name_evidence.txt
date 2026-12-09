@@ -1,0 +1,57 @@
+﻿File: scripts/06_station_name_evidence.sql  ->  database: demo_db  (read-only)
+
+name_as_stored                            | touches | trimmed_name_touches
+------------------------------------------+---------+---------------------
+"Franklin St & Adams St "                 | 15,530  | NULL                
+"Sheffield Ave & Addison St "             | 14,017  | NULL                
+"Green St & Lake St "                     | 7,741   | NULL                
+"Clark St & Eddy St "                     | 4,341   | NULL                
+"LaSalle St & Calhoun Pl "                | 3,995   | NULL                
+"Public Rack - Prairie Ave & 47th St "    | 262     | NULL                
+"Public Rack - Rockwell Ave & Touhy Ave " | 240     | NULL                
+"Public Rack - Forest Glen Station "      | 196     | NULL                
+"Public Rack - Norwood Park Station "     | 141     | NULL                
+"NEW HASTINGS "                           | 42      | NULL                
+"Public Rack - Ashburn Metra "            | 2       | NULL                
+(11 rows)
+
+name_key                       | name                            | starts | classic_starts | lat      | lng       | metres_from_main | first_month | last_month
+-------------------------------+---------------------------------+--------+----------------+----------+-----------+------------------+-------------+-----------
+BURLING ST & DIVERSEY PKWY     | Burling St & Diversey Pkwy      | 10,611 | 5,002          | 41.93314 | -87.64776 | 0                | 2025-01-01  | 2025-12-01
+BURLING ST & DIVERSEY PKWY     | Burling St & Diversey Pkwy*     | 28     | 6              | 41.93314 | -87.64776 | 0                | 2025-02-01  | 2025-02-01
+FORT DEARBORN DR & 31ST ST     | Fort Dearborn Dr & 31st St*     | 4,079  | 2,664          | 41.83868 | -87.60883 | 0                | 2025-01-01  | 2025-12-01
+FORT DEARBORN DR & 31ST ST     | Fort Dearborn Dr & 31st St      | 1,607  | 880            | 41.83856 | -87.60822 | 53               | 2025-01-01  | 2025-12-01
+FRANKLIN ST & CHICAGO AVE      | Franklin St & Chicago Ave       | 12,831 | 5,908          | 41.89679 | -87.63564 | 0                | 2025-01-01  | 2025-12-01
+FRANKLIN ST & CHICAGO AVE      | Franklin St & Chicago Ave*      | 176    | 89             | 41.89679 | -87.63564 | 0                | 2025-02-01  | 2025-02-01
+HALSTED ST & DICKENS AVE       | Halsted St & Dickens Ave        | 10,847 | 4,201          | 41.91994 | -87.64883 | 0                | 2025-01-01  | 2025-12-01
+HALSTED ST & DICKENS AVE       | Halsted St & Dickens Ave*       | 94     | 30             | 41.91994 | -87.64883 | 0                | 2025-02-01  | 2025-02-01
+LASALLE ST & WASHINGTON ST     | LaSalle St & Washington St      | 6,737  | 3,390          | 41.88266 | -87.63253 | 0                | 2025-01-01  | 2025-12-01
+LASALLE ST & WASHINGTON ST     | Lasalle St & Washington St      | 11     | 4              | 41.88324 | -87.63211 | 72               | 2025-08-01  | 2025-08-01
+LEAVITT ST & NORTH AVE         | Leavitt St & North Ave          | 5,257  | 2,194          | 41.91021 | -87.68235 | 0                | 2025-01-01  | 2025-12-01
+LEAVITT ST & NORTH AVE         | Leavitt St/North Ave            | 1,888  | 793            | 41.91008 | -87.68231 | 16               | 2025-01-01  | 2025-09-01
+LOOMIS ST & LEXINGTON ST       | Loomis St & Lexington St        | 12,659 | 6,791          | 41.87223 | -87.66136 | 0                | 2025-01-01  | 2025-12-01
+LOOMIS ST & LEXINGTON ST       | Loomis St & Lexington St*       | 166    | 75             | 41.87223 | -87.66136 | 0                | 2025-02-01  | 2025-02-01
+MILWAUKEE AVE & WABANSIA AVE   | Milwaukee Ave & Wabansia Ave    | 1,888  | 803            | 41.91262 | -87.68139 | 0                | 2025-01-01  | 2025-12-01
+MILWAUKEE AVE & WABANSIA AVE   | Milwaukee Ave & Wabansia Ave*   | 90     | 40             | 41.91262 | -87.68139 | 0                | 2025-02-01  | 2025-02-01
+NAVY PIER                      | Navy Pier                       | 34,535 | 19,448         | 41.89228 | -87.61204 | 0                | 2025-07-01  | 2025-12-01
+NAVY PIER                      | NAVY PIER                       | 171    | 87             | 41.89228 | -87.61204 | 0                | 2025-07-01  | 2025-07-01
+SEDGWICK ST & NORTH AVE        | Sedgwick St & North Ave         | 11,456 | 5,809          | 41.91098 | -87.63853 | 0                | 2025-01-01  | 2025-12-01
+SEDGWICK ST & NORTH AVE        | Sedgwick St & North Ave*        | 109    | 53             | 41.91098 | -87.63853 | 0                | 2025-02-01  | 2025-02-01
+SHEFFIELD AVE & FULLERTON AVE  | Sheffield Ave & Fullerton Ave   | 16,498 | 7,774          | 41.92562 | -87.65366 | 0                | 2025-01-01  | 2025-12-01
+SHEFFIELD AVE & FULLERTON AVE  | Sheffield Ave & Fullerton Ave*  | 205    | 69             | 41.92562 | -87.65366 | 0                | 2025-02-01  | 2025-02-01
+SHEFFIELD AVE & KINGSBURY ST   | Sheffield Ave & Kingsbury St    | 11,723 | 5,352          | 41.91052 | -87.65311 | 0                | 2025-01-01  | 2025-12-01
+SHEFFIELD AVE & KINGSBURY ST   | Sheffield Ave & Kingsbury St*   | 102    | 48             | 41.91052 | -87.65311 | 0                | 2025-02-01  | 2025-02-01
+SOUTHPORT AVE & WAVELAND AVE   | Southport Ave & Waveland Ave    | 16,468 | 6,940          | 41.94823 | -87.66407 | 0                | 2025-01-01  | 2025-12-01
+SOUTHPORT AVE & WAVELAND AVE   | Southport Ave & Waveland Ave*   | 142    | 62             | 41.94823 | -87.66407 | 0                | 2025-02-01  | 2025-02-01
+SOUTHPORT AVE & WRIGHTWOOD AVE | Southport Ave & Wrightwood Ave  | 8,489  | 3,574          | 41.92877 | -87.66391 | 0                | 2025-01-01  | 2025-12-01
+SOUTHPORT AVE & WRIGHTWOOD AVE | Southport Ave & Wrightwood Ave* | 88     | 35             | 41.92877 | -87.66391 | 0                | 2025-02-01  | 2025-02-01
+STREETER DR & GRAND AVE        | Streeter Dr & Grand Ave         | 29,575 | 18,451         | 41.89228 | -87.61204 | 0                | 2025-01-01  | 2025-07-01
+STREETER DR & GRAND AVE        | Streeter Dr/Grand Ave           | 3,487  | 2,006          | 41.89240 | -87.61239 | 32               | 2025-01-01  | 2025-07-01
+WENTWORTH AVE & CERMAK RD      | Wentworth Ave & Cermak Rd*      | 6,112  | 2,824          | 41.85321 | -87.63187 | 0                | 2025-01-01  | 2025-12-01
+WENTWORTH AVE & CERMAK RD      | Wentworth Ave & Cermak Rd       | 98     | 38             | 41.85308 | -87.63193 | 15               | 2025-01-01  | 2025-02-01
+WILTON AVE & DIVERSEY PKWY     | Wilton Ave & Diversey Pkwy      | 10,745 | 4,516          | 41.93242 | -87.65271 | 0                | 2025-01-01  | 2025-12-01
+WILTON AVE & DIVERSEY PKWY     | Wilton Ave & Diversey Pkwy*     | 5,005  | 2,569          | 41.93242 | -87.65271 | 0                | 2025-01-01  | 2025-12-01
+WOOD ST & MILWAUKEE AVE        | Wood St & Milwaukee Ave         | 8,375  | 3,167          | 41.90766 | -87.67255 | 0                | 2025-01-01  | 2025-12-01
+WOOD ST & MILWAUKEE AVE        | Wood St & Milwaukee Ave*        | 106    | 34             | 41.90766 | -87.67255 | 0                | 2025-02-01  | 2025-02-01
+(36 rows)
+

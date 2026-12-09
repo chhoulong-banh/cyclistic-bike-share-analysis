@@ -1,0 +1,88 @@
+﻿File: scripts/05_process_check.sql  ->  database: demo_db  (read-only)
+
+running_in | checked_at                      
+-----------+---------------------------------
+demo_db    | 2026-12-09 22:25:38.100849+11:00
+(1 row)
+
+step                           | rows       | casual_rows | member_rows | built_at                        
+-------------------------------+------------+-------------+-------------+---------------------------------
+C1 e-scooter                   | 144,337    | 85,215      | 59,122      | 2026-11-30 23:11:35.610863+11:00
+C2 duplicate ride_id           | 211        | 132         | 79          | 2026-11-30 23:11:35.610863+11:00
+C3 length outside 1 min - 24 h | 285,316    | 151,393     | 133,923     | 2026-11-30 23:11:35.610863+11:00
+C8 operational station         | 134        | 14          | 120         | 2026-11-30 23:11:35.610863+11:00
+KEPT (clean.trips)             | 10,983,564 | 3,914,401   | 7,069,163   | 2026-11-30 23:11:35.610863+11:00
+(5 rows)
+
+step                           | rows       | casual_rows | member_rows
+-------------------------------+------------+-------------+------------
+C1 e-scooter                   | 144,337    | 85,215      | 59,122     
+C2 duplicate ride_id           | 211        | 132         | 79         
+C3 length outside 1 min - 24 h | 285,316    | 151,393     | 133,923    
+C8 operational station         | 134        | 14          | 120        
+KEPT (clean.trips)             | 10,983,564 | 3,914,401   | 7,069,163  
+(5 rows)
+
+clean_rows | range_ride_length | mandatory_missing | unique_ride_id | set_membership | range_calendar | cross_field_end_before_start | cross_field_day_of_week | years     
+-----------+-------------------+-------------------+----------------+----------------+----------------+------------------------------+-------------------------+-----------
+10,983,564 | 0                 | 0                 | 0              | 0              | 0              | 0                            | 0                       | 2024, 2025
+(1 row)
+
+trip_year | member_casual | trips    
+----------+---------------+----------
+2,024     | casual        | 1,998,645
+2,024     | member        | 3,585,096
+2,025     | casual        | 1,915,756
+2,025     | member        | 3,484,067
+(4 rows)
+
+names_with_extra_spaces | trips_affected
+------------------------+---------------
+11                      | 46507         
+(1 row)
+
+groups_with_variants | touches_under_minor_spellings
+---------------------+------------------------------
+18                   | 26845                        
+(1 row)
+
+name_key                       | name                            | touches
+-------------------------------+---------------------------------+--------
+NAVY PIER                      | Navy Pier                       | 68,958 
+NAVY PIER                      | NAVY PIER                       | 332    
+STREETER DR & GRAND AVE        | Streeter Dr & Grand Ave         | 59,290 
+STREETER DR & GRAND AVE        | Streeter Dr/Grand Ave           | 7,041  
+SOUTHPORT AVE & WAVELAND AVE   | Southport Ave & Waveland Ave    | 33,156 
+SOUTHPORT AVE & WAVELAND AVE   | Southport Ave & Waveland Ave*   | 275    
+SHEFFIELD AVE & FULLERTON AVE  | Sheffield Ave & Fullerton Ave   | 32,632 
+SHEFFIELD AVE & FULLERTON AVE  | Sheffield Ave & Fullerton Ave*  | 412    
+WILTON AVE & DIVERSEY PKWY     | Wilton Ave & Diversey Pkwy      | 22,044 
+WILTON AVE & DIVERSEY PKWY     | Wilton Ave & Diversey Pkwy*     | 9,855  
+LOOMIS ST & LEXINGTON ST       | Loomis St & Lexington St        | 24,832 
+LOOMIS ST & LEXINGTON ST       | Loomis St & Lexington St*       | 348    
+FRANKLIN ST & CHICAGO AVE      | Franklin St & Chicago Ave       | 24,263 
+FRANKLIN ST & CHICAGO AVE      | Franklin St & Chicago Ave*      | 327    
+SHEFFIELD AVE & KINGSBURY ST   | Sheffield Ave & Kingsbury St    | 23,350 
+SHEFFIELD AVE & KINGSBURY ST   | Sheffield Ave & Kingsbury St*   | 191    
+SEDGWICK ST & NORTH AVE        | Sedgwick St & North Ave         | 22,743 
+SEDGWICK ST & NORTH AVE        | Sedgwick St & North Ave*        | 200    
+HALSTED ST & DICKENS AVE       | Halsted St & Dickens Ave        | 22,283 
+HALSTED ST & DICKENS AVE       | Halsted St & Dickens Ave*       | 187    
+BURLING ST & DIVERSEY PKWY     | Burling St & Diversey Pkwy      | 21,409 
+BURLING ST & DIVERSEY PKWY     | Burling St & Diversey Pkwy*     | 59     
+SOUTHPORT AVE & WRIGHTWOOD AVE | Southport Ave & Wrightwood Ave  | 17,179 
+SOUTHPORT AVE & WRIGHTWOOD AVE | Southport Ave & Wrightwood Ave* | 172    
+WOOD ST & MILWAUKEE AVE        | Wood St & Milwaukee Ave         | 17,101 
+WOOD ST & MILWAUKEE AVE        | Wood St & Milwaukee Ave*        | 215    
+LEAVITT ST & NORTH AVE         | Leavitt St & North Ave          | 10,541 
+LEAVITT ST & NORTH AVE         | Leavitt St/North Ave            | 3,795  
+LASALLE ST & WASHINGTON ST     | LaSalle St & Washington St      | 13,511 
+LASALLE ST & WASHINGTON ST     | Lasalle St & Washington St      | 35     
+WENTWORTH AVE & CERMAK RD      | Wentworth Ave & Cermak Rd*      | 12,768 
+WENTWORTH AVE & CERMAK RD      | Wentworth Ave & Cermak Rd       | 185    
+FORT DEARBORN DR & 31ST ST     | Fort Dearborn Dr & 31st St*     | 8,240  
+FORT DEARBORN DR & 31ST ST     | Fort Dearborn Dr & 31st St      | 3,030  
+MILWAUKEE AVE & WABANSIA AVE   | Milwaukee Ave & Wabansia Ave    | 3,838  
+MILWAUKEE AVE & WABANSIA AVE   | Milwaukee Ave & Wabansia Ave*   | 186    
+(36 rows)
+

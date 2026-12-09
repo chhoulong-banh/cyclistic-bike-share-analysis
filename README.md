@@ -12,7 +12,7 @@
 |---|---|
 | 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
-| 3 Process | ⬜ Not started |
+| 3 Process | 🟡 In progress (2026-12-09): reuse and verify (A); read-only check with the owner |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
 | 6 Act | ⬜ Not started |
@@ -45,6 +45,10 @@
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
 | [`scripts/04_prepare_check.sql`](scripts/04_prepare_check.sql) | Prepare: read-only check that the download and load are complete | Prepare |
+| [`scripts/05_process_check.sql`](scripts/05_process_check.sql) | Process: read-only check of the cleaning, and station-name profiling | Process |
+| [`scripts/06_station_name_evidence.sql`](scripts/06_station_name_evidence.sql) | Process: evidence (location, months) for each station-name merge | Process |
+| [`scripts/07_station_rename_evidence.sql`](scripts/07_station_rename_evidence.sql) | Process: stations renamed at the same dock, and 2024 spelling variants | Process |
+| [`scripts/08_station_name_map.sql`](scripts/08_station_name_map.sql) | Process: station-name mapping and the `analysis.trips` view (writes only to schema `analysis`) | Process |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |

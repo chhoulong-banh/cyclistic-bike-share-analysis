@@ -1,0 +1,62 @@
+﻿File: scripts/08_station_name_map.sql  ->  database: demo_db  (read-write)
+
+name_key                       | kind                      | stored_names_matching
+-------------------------------+---------------------------+----------------------
+ARCHER & WENTWORTH             | rename                    | 1                    
+BUCKINGHAM FOUNTAIN            | rename                    | 1                    
+DAMEN AVE & GRAND AVE          | rename                    | 1                    
+FRANKLIN ST & ADAMS ST (TEMP)  | rename                    | 1                    
+FULTON MARKET                  | same position, concurrent | 1                    
+KINGSBURY ST & KINZIE ST 1     | numbered dock             | 1                    
+KINGSBURY ST & KINZIE ST 2     | numbered dock             | 1                    
+LARRABEE ST & CHICAGO AVE      | rename                    | 1                    
+LARRABEE ST & KINGSBURY ST 1   | numbered dock             | 1                    
+LARRABEE ST & KINGSBURY ST 2   | numbered dock             | 1                    
+LASALLE ST & CALHOUN PL        | same position, concurrent | 1                    
+LOWELL AVE & ARMITAGE          | rename                    | 1                    
+MUSEUM OF SCIENCE AND INDUSTRY | rename                    | 1                    
+NEW HASTINGS                   | operational               | 1                    
+RAINBOW - BEACH                | rename                    | 1                    
+ST. CLAIR ST & ERIE ST 1       | numbered dock             | 1                    
+ST. CLAIR ST & ERIE ST 2       | numbered dock             | 1                    
+WABANSIA & MILWAUKEE           | rename                    | 1                    
+WOOD ST & BEACH AVE            | same position, concurrent | 1                    
+BURLING ST & DIVERSEY PKWY     | spelling                  | 2                    
+FORT DEARBORN DR & 31ST ST     | spelling                  | 2                    
+FRANKLIN ST & CHICAGO AVE      | spelling                  | 2                    
+HALSTED ST & DICKENS AVE       | spelling                  | 2                    
+LASALLE ST & WASHINGTON ST     | spelling                  | 2                    
+LEAVITT ST & NORTH AVE         | spelling                  | 2                    
+LOOMIS ST & LEXINGTON ST       | spelling                  | 2                    
+MILWAUKEE AVE & WABANSIA AVE   | spelling                  | 2                    
+NAVY PIER                      | rename                    | 2                    
+SEDGWICK ST & NORTH AVE        | spelling                  | 2                    
+SHEFFIELD AVE & FULLERTON AVE  | spelling                  | 2                    
+SHEFFIELD AVE & KINGSBURY ST   | spelling                  | 2                    
+SOUTHPORT AVE & WAVELAND AVE   | spelling                  | 2                    
+SOUTHPORT AVE & WRIGHTWOOD AVE | spelling                  | 2                    
+STREETER DR & GRAND AVE        | rename                    | 2                    
+WENTWORTH AVE & CERMAK RD      | spelling                  | 2                    
+WILTON AVE & DIVERSEY PKWY     | spelling                  | 2                    
+WOOD ST & MILWAUKEE AVE        | spelling                  | 2                    
+(37 rows)
+
+kind                      | action  | keys
+--------------------------+---------+-----
+numbered dock             | map     | 6   
+operational               | exclude | 1   
+rename                    | map     | 11  
+same position, concurrent | map     | 3   
+spelling                  | map     | 16  
+(5 rows)
+
+trips_removed_by_view
+---------------------
+42                   
+(1 row)
+
+names_before | names_after
+-------------+------------
+2,027        | 1,989      
+(1 row)
+
