@@ -241,6 +241,11 @@ Backup: `private/backups/2026-12-09/data_source_before_QA1.md`.
 **Pattern:** most misses come from relying on earlier notes and the document in hand instead of re-reading sources on the day, and from not pricing work in the owner's terms.
 **Changes:** rules 12–14 (in the plan); for rule 13, search the whole repository for references before any removal, not only the obvious file; re-read external sources on the day they are cited; state the owner's cost in sessions and runs before any recommendation that adds work.
 
+## Addendum after close: course reflection round (2026-12-09, owner request)
+Mechanical check of the Prepare outputs against every course 3 glossary term, the case and capstone Prepare roadmaps, the starter script, and course 1 (not read before). Added to `data_source.md` (no figure changed): §2 complete data types and database design (single table, redundancy, foreign-key join, load metadata); §3 external data; §4 data governance and GDPR (not applicable); new §4b data life cycle with archive and destroy **proposals** for the owner to decide at Act (change register #8). Judged not worth adding: unbiased sampling, metadata repository, interoperability, notebook, data element, data model. Plan amended: course 1 for all stages (§3.0); reflections use the five whys (§4); rule 15 data strategy for recommendations; rule 13 now requires a repository-wide reference search. QA of the addendum in the next QA round. Backups: `private/backups/2026-12-09/data_source_before_addendum.md`, `plan_before_course1.md`.
+
+**Five whys on this stage's main miss** (applying the new rule to this record): (1) Why were course items missed? The check and record were built from the case roadmap and earlier notes. (2) Why only those? The course material was read as a list of topics, not checked term by term against the output. (3) Why not checked term by term? There was no step that compared output against the course mechanically. (4) Why no such step? The plan required reading, not a coverage check. (5) Why? Reading was assumed to be enough to apply. **Root cause:** reading without a coverage check. **Change:** rule 12 now applies term by term (as done in this round), not topic by topic.
+
 ## Owner notes
 None given at close (owner asked for the commit and a final reflection round).
 

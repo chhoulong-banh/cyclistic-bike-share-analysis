@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -122,6 +122,7 @@ Before a stage starts, the analyst team reads the stage's course document and th
 | 5 Share | Share roadmap | `06 - Share Data Through the Art of Visualization`; `How to choose a data visualization.pdf`; `Sharing your data findings in presentations _ Tips and Tricks.pdf` |
 | 6 Act | Act roadmap; the six report deliverables | `08 - Google Data Analytics Capstone Complete a Case Study`; `Your portfolio and case study checklist.pdf` |
 | All (prompts) | — | `08` capstone: prompting framework **TCREI** (task, context, references, evaluate, iterate) |
+| All stages | — | `01 - Foundations Data, Data, Everywhere`: the **data life cycle** (plan, capture, manage, analyse, archive, destroy); the five analytical skills (curiosity, context, technical mindset, data design, **data strategy**); **five whys** for root causes; gap analysis |
 
 ### Stage 1 — Ask
 **Goal:** agree what Lily needs to decide and what a useful answer looks like.
@@ -207,7 +208,7 @@ One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`),
 7. **Owner notes**.
 
 8. **Course and case mapping**: a short table of the stage's course and case deliverables (§3.0) and where each is met.
-9. **Analyst reflection** (at close): what went well, what went wrong, the pattern behind it, and what changes next.
+9. **Analyst reflection** (at close): what went well, what went wrong, the root cause found with the **five whys** (course 1), and what changes next.
 
 **Stage close-out checklist** (at the end of every stage record; a stage is not marked passed while a box is empty):
 - [ ] Course and case deliverables for this stage mapped and met (§3.0)
@@ -262,8 +263,9 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 10. **Change register** (`docs/project/change_register.md`): anything not in this plan is logged before anyone acts on it.
 11. **Pace:** no more than one stage's work in one owner sitting. If it happens, stop and summarise.
 12. **Map before making:** before a script or document is shown to the owner, the analyst team lists the course and case items that apply to it (§3.0) and how the output covers each, and shows that list with the output. Not after being asked.
-13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts.
+13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts, found by **searching the whole repository** for references, not only the obvious file.
 14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table.
+15. **Data strategy for recommendations:** any recommendation that adds work states its cost as tools, time and effort for whoever does it (course 1, data strategy), before the owner or Lily decides.
 
 ---
 

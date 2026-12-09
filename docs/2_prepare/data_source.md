@@ -1,4 +1,4 @@
-**Status: Draft (2026-12-09)** · Stage 2 Prepare, step 2.3 · Senior Data Analyst (Claude) · not yet checked by QA.
+**Status: Passed QA (QA note 2: Prepare, 2026-12-09); addendum from the course reflection (§2, §3, §4, §4b) added 2026-12-09, awaiting QA in the next QA round.** · Senior Data Analyst (Claude).
 
 # Data source record
 
@@ -24,6 +24,8 @@ Case deliverable: *a description of all data sources used*. Organised by the cas
 | Primary key | `ride_id` is unique within each file; 211 trips appear in two files (May and June 2024), so it is not unique across files [E, Q6]; handled in Process |
 | Metadata | *Descriptive*: file names give year and month. *Structural*: 13 columns, one row per trip. *Administrative*: publisher, download date and load log (§1) |
 | Naming convention | Publisher's `YYYYMM-divvy-tripdata.csv` kept unchanged; database objects named by layer (`raw.`, `ref.`, `clean.`) |
+| Data types, complete (course 3) | No **ordinal** or **Boolean** fields in the raw data; trip counts derived from it are **discrete**; ride length and coordinates are **continuous**. Boolean flags (e.g. has a start station) are created in Process |
+| Database design (course 3) | `raw.trips` is one wide table, not **normalised**: station names repeat on every trip (**redundancy**), and the 211 trips in two files are redundant rows. The station decisions table `ref.station_map` joins to trips on station name, acting as a **foreign key**; `raw.load_log` holds the load metadata |
 | Sort and filter (case key task) | Shown by the read-only check: rows by file, by rider type and bike type, by blank fields and by date range (Q1–Q8) |
 
 **Size and content** [E, Q1–Q2]: 11,413,562 trips (**by file year**: 2024 files 5,860,568; 2025 files 5,552,994; trip years differ slightly because file month ≠ trip month, §7). Casual 4,151,155; member 7,262,407. Electric bike 6,585,548; classic bike 4,683,677; electric scooter 144,337.
@@ -32,7 +34,7 @@ Case deliverable: *a description of all data sources used*. Organised by the cas
 | ROCCC | Assessment |
 |---|---|
 | **Reliable** | Inside the case story this is Cyclistic's own **first-party** data; in reality the analysts use open data published by the operator, which is not first-party to them [E]. The verdict rests on it being the operator's own record of its trips. Structurally sound: all columns and categories as expected; all dates parse [E, R2–R5, Q2, Q7]. Known faults are measured (§7) |
-| **Original** | Published by the operator itself [E] |
+| **Original** | Published by the operator itself [E]. For the analysts it is **external** data (course 3): generated outside their organisation, published as open data |
 | **Comprehensive** | All released trips in both years, all 24 months present [E, Q7]; the release excludes trips the publisher removed (§7). But **no rider identifier, demographics, prices paid or trip purpose** [E], and about a third of e-bike trips have no station (§7) |
 | **Current** | **Partly.** The files used end in December 2025. The publisher has since released monthly files for January–November 2026 (November posted 7 December 2026) [E, publisher's file listing, read 2026-12-09], so the data used is up to 11 months older than what is available, and the case's "previous 12 months" would now be December 2025–November 2026. The years were fixed in Ask (2025 decides, 2024 for stability) and can change only by reopening Ask [E, plan §12]. **Decision (ASK-06/07):** the years are kept as calendar 2025 and 2024 for capacity reasons; the age of the data is a **stated limit** in every deliverable, and the newer months are a later check for Lily's team |
 | **Cited** | Public, under a published licence [E]; licensor naming conflict noted in §4 |
@@ -48,10 +50,22 @@ Case deliverable: *a description of all data sources used*. Organised by the cas
   Prohibited, among others: hosting or distributing the data **as a stand-alone dataset**; **correlating the data with customers' names, addresses or other information**; implying endorsement by Bikeshare; using the Divvy name or logo without permission.
 - **Naming conflict** [U]: the case study says the data is made available by **Motivate International Inc.**; the current licence names Lyft Bikes and Scooters, LLC and doesn't mention Motivate. Which applied historically is unresolved; this project credits the current licensor.
 - **"Data mining" clause** [U]: the licence also lists data mining on the website or the data among prohibited uses, while expressly permitting analysis. This project analyses the published files in aggregate for a non-commercial case study, which the permitted-use terms cover [A]; the clause's intended scope is not defined on the page.
+- **Data governance** (course 3): the City of Chicago owns the data; the licence sets permitted use; inside this project, the plan's rules govern who may change data (raw data never changed; new objects in a separate schema) [E].
+- **GDPR** (course 3): not applicable: the data is from the United States and contains no personal fields [E].
 - **Credit wording, on every deliverable:** *Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
 - **Privacy** [E]: trips are anonymised; no personal fields. The case adds that analysts may not use riders' personal information, and the licence forbids linking the data to customers. Course 3: *data anonymization* is already done by the publisher; *consent* and *ownership* sit with the operator's own systems, which is why the conversion test is computed by their owners (brief A6).
 - **Security** (per the owner's private handling policy): database credentials only in the owner's private settings, never in the repository or given to an AI tool; read-only sessions for checks.
 - **Accessibility and openness** [E]: open data; the repository holds scripts and aggregate outputs only. Raw files are **not republished**; readers are linked to the download page.
+
+## 4b. Data life cycle (course 1: plan, capture, manage, analyse, archive, destroy)
+| Stage | This project |
+|---|---|
+| Plan | Data needed and rules fixed in the stakeholder brief before any query [E] |
+| Capture | 24 monthly files downloaded from the publisher (§1) [E] |
+| Manage | Original files on the owner's machine (inside a OneDrive folder, so also held by OneDrive's cloud copy); a scratch DuckDB file for the raw checks, outside the repository; PostgreSQL on Azure: `raw`, `ref`, `clean` for this project, plus older tables from earlier work in other schemas. Credentials private [E] |
+| Analyse | Read-only scripts; new objects only in schema `analysis` (plan) [E] |
+| Archive | **Proposal [A], owner decides at Act:** keep the repository (scripts, records, aggregate outputs); keep the original files until the project is published, then rely on the publisher's archive (the files can be downloaded again) |
+| Destroy | **Proposal [A], owner decides at Act:** delete the scratch DuckDB file; drop or export the project's database objects and decide on the older tables; confirm nothing of the raw data is in the repository. The Azure account's free offer end date is not recorded here [U]; it sets a deadline for this decision |
 
 ## 5. How was integrity verified?
 | Check | Result |
