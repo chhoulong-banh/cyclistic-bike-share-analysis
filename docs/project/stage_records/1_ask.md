@@ -619,6 +619,38 @@ Please reply labelled "ASK-06 reply":
 ### After ASK-06 (2026-12-09)
 Brief updated: decision year (Dec 2025–Nov 2026) and stability year (Dec 2024–Nov 2025) defined in §2 and used throughout in place of 2025 and 2024; disclosure now separates months seen (all of the stability year, December 2025) from unseen (January–November 2026); timing note added. Rules, thresholds, test design unchanged. A replacement error ("December decision-year–November 2026") was caught on read-back and fixed. Change register #6 decided. Backup: `private/backups/2026-12-09/stakeholder_brief_before_ASK06.md`. QA of these edits folded into the next Prepare QA note.
 
+### Owner decision after ASK-06 (2026-12-09)
+The owner chose not to spend the extra data-preparation sessions (download, check and load of 11 files) and to use the existing data (Option A). Owner's choice of route: tell Lily (ASK-07) rather than record an override. The analyst team had recommended B without weighing the owner's time; recorded in the Prepare reflection.
+
+### ASK-07 — analyst team → Lily (prepared 2026-12-09)
+```
+ASK-07: change to ASK-06 (data years), for your acknowledgement
+
+Lily, after your ASK-06 choice we checked what preparing the 11 new monthly
+files would take. The data-preparation capacity for those extra sessions
+isn't available, so the team will use Option A instead: calendar 2025
+decides every rule and 2024 checks stability, exactly as in the brief you
+accepted before ASK-06. Rules, thresholds and test design are unchanged.
+
+What this means:
+- The analysis is up to 11 months older than the newest data available
+  (January-November 2026). This is stated as a limit in every deliverable,
+  and the newer months are named as a check your team could run later.
+- The prior-data disclosure returns to its earlier form: the thresholds
+  were not set blind for any of the data used.
+- Timing: no extra preparation sessions. Monday remains a planning update;
+  findings follow after Analyse is accepted.
+
+Please reply labelled "ASK-07 reply":
+- Acknowledged: YES / NO (if NO, one line on what you need instead)
+```
+
+### ASK-07 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+> * Acknowledged: YES
+
+### After ASK-07 (2026-12-09)
+Brief restored from `private/backups/2026-12-09/stakeholder_brief_before_ASK06.md` (calendar 2025 decides, 2024 stability; disclosure as before); status line updated; the age of the data added to §5 as a stated limit [E]. The ASK-06 version is kept at `private/backups/2026-12-09/stakeholder_brief_ASK06_version.md`. Change register #6 updated.
+
 ## Stage close-out checklist (plan §4)
 - [x] Course and case deliverables mapped and met (mapping table above)
 - [x] QA note passed (notes 1–3 in GPT; 4–9 in a separate Claude session; note 9 PASS subject to two fixes, made)

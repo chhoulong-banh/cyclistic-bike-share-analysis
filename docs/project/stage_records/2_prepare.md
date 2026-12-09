@@ -68,10 +68,18 @@ Routine: the `exports/` folder had been removed in the branch clean-up (empty fo
 | Starter script approach (case folder) | §5 |
 **Rule 14 check:** traced by hand: 2,258,624, 2,347,958, 12,767 and 11,413,562 appear in the check output; 2024 and 2025 file totals (5,860,568 / 5,552,994) re-summed from R1; 277,923 = 143,918 + 134,005 (R6).
 
+## Part 2: the 11 new monthly files (after ASK-06, 2026-12-09)
+Lily chose the latest 12 months, so January–November 2026 must be downloaded, checked and loaded. December 2025 and all of the stability year are already loaded and checked.
+**Scripts checked before any instruction (rule 13):** `02_load_raw.py` loads one file per run, replaces that file's rows if re-run (no duplicates), accepts only official file names: safe for adding files. `01_raw_checks.py` had 2024–2025 daylight-saving dates only; **2026 dates added** (8 March, 1 November; checked against the US rule). It writes its report to a named file, so the new run writes to a new file and the original results stay unchanged.
+**Steps for the owner (one per turn):** (1) download and unzip the 11 files; (2) check database space; (3) raw checks on all 35 files, written to `raw_checks_results_2026.md`; (4) load the 11 files; (5) re-run an extended read-only check.
+
+**Part 2 cancelled (2026-12-09):** the owner declined the extra sessions; Lily acknowledged Option A (ASK-07). The 2026 daylight-saving dates added to `01_raw_checks.py` are kept (correct and harmless).
+
 ## Analyst reflection (mid-stage, 2026-12-09, after step 2.2)
 **Went well:** required reading done before any work; reuse vs redo decided openly by the owner; check output compared with every expected value by script.
 **Went wrong:** (1) the first version of the check covered only what already existed; three course items (primary key, date coverage, completeness) were added only after the owner asked about the learning material; (2) the branch clean-up removed `exports/`, and the owner found it through a failed run; (3) the first comparison script read the wrong table (caught before recording).
 **Pattern:** the analyst follows the document being worked on but not the materials around it (course material, side effects); the owner, not the analyst's own checks, caught the gaps.
+**Added after ASK-06/07:** the analyst team recommended a scope change (latest 12 months) without weighing the owner's time; the owner reversed it. Recommendations that cost the owner work now state that cost in the owner's terms (sessions, downloads, runs) before the owner decides.
 **Changes (plan amended, working rules 12–14):** map course and case items before showing an output; state side effects before any delete or move; check any comparison script against one hand-traced value before trusting it.
 
 ## Packages and replies

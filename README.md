@@ -10,8 +10,8 @@
 
 | Stage | State |
 |---|---|
-| 1 Ask | ✅ Passed 2026-12-09 (reopened twice; latest 12 months chosen in ASK-06; accepted by simulated Lily, GPT) |
-| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed; data source record revised after QA; Lily chose the latest 12 months; 11 new monthly files to prepare |
+| 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
+| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed; data source record revised after QA; existing data kept (ASK-07); QA re-check next |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
@@ -26,7 +26,7 @@
 | Senior Data Analyst · Data Analyst · QA Analyst | Claude (QA in a separate session) | Method, scripts, checks, deliverables |
 | Project owner | The owner | Runs all SQL and tools; relays every message between roles, unedited; commits and publishes |
 
-**Data:** Divvy trip data, Dec 2025–Nov 2026 (decision year) and Dec 2024–Nov 2025 (stability year), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
+**Data:** Divvy trip data, Jan–Dec 2025 (primary) and Jan–Dec 2024 (stability check), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
 
 ## Repository map
 

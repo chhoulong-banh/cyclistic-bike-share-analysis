@@ -37,7 +37,7 @@ EXPECTED_HEADER = [
 LOCATION_COLUMNS = EXPECTED_HEADER[4:12]
 
 # US daylight-saving change dates for Chicago in the data period (R7).
-DST_DATES = {"spring": ["2024-03-10", "2025-03-09"], "fall": ["2024-11-03", "2025-11-02"]}
+DST_DATES = {"spring": ["2024-03-10", "2025-03-09", "2026-03-08"], "fall": ["2024-11-03", "2025-11-02", "2026-11-01"]}
 
 # DuckDB limits: keep memory low so it runs on small machines.
 DUCKDB_SETTINGS = "SET memory_limit='2GB'; SET threads=2; SET preserve_insertion_order=false;"
