@@ -1,0 +1,74 @@
+﻿File: scripts/04_prepare_check.sql  ->  database: demo_db  (read-only)
+
+running_in | checked_at                      
+-----------+---------------------------------
+demo_db    | 2026-12-09 10:49:46.655320+11:00
+(1 row)
+
+src_file                  | rows    | casual  | member 
+--------------------------+---------+---------+--------
+202401-divvy-tripdata.csv | 144,873 | 24,460  | 120,413
+202402-divvy-tripdata.csv | 223,164 | 47,163  | 176,001
+202403-divvy-tripdata.csv | 301,687 | 82,550  | 219,137
+202404-divvy-tripdata.csv | 415,025 | 131,810 | 283,215
+202405-divvy-tripdata.csv | 609,493 | 231,018 | 378,475
+202406-divvy-tripdata.csv | 710,721 | 301,127 | 409,594
+202407-divvy-tripdata.csv | 748,962 | 320,546 | 428,416
+202408-divvy-tripdata.csv | 755,639 | 318,280 | 437,359
+202409-divvy-tripdata.csv | 821,276 | 346,804 | 474,472
+202410-divvy-tripdata.csv | 616,281 | 216,446 | 399,835
+202411-divvy-tripdata.csv | 335,075 | 93,078  | 241,997
+202412-divvy-tripdata.csv | 178,372 | 38,376  | 139,996
+202501-divvy-tripdata.csv | 138,689 | 24,153  | 114,536
+202502-divvy-tripdata.csv | 151,880 | 27,754  | 124,126
+202503-divvy-tripdata.csv | 298,155 | 85,869  | 212,286
+202504-divvy-tripdata.csv | 371,341 | 109,216 | 262,125
+202505-divvy-tripdata.csv | 502,456 | 182,637 | 319,819
+202506-divvy-tripdata.csv | 678,904 | 292,093 | 386,811
+202507-divvy-tripdata.csv | 763,432 | 323,337 | 440,095
+202508-divvy-tripdata.csv | 790,177 | 337,738 | 452,439
+202509-divvy-tripdata.csv | 714,759 | 265,461 | 449,298
+202510-divvy-tripdata.csv | 646,039 | 224,010 | 422,029
+202511-divvy-tripdata.csv | 356,628 | 99,149  | 257,479
+202512-divvy-tripdata.csv | 140,534 | 28,080  | 112,454
+(24 rows)
+
+raw_rows   | casual    | member    | other_rider_type | electric_bike | classic_bike | electric_scooter | other_bike
+-----------+-----------+-----------+------------------+---------------+--------------+------------------+-----------
+11,413,562 | 4,151,155 | 7,262,407 | 0                | 6,585,548     | 4,683,677    | 144,337          | 0         
+(1 row)
+
+files | ok | row_mismatch | rows_loaded | first_logged                     | last_logged                     
+------+----+--------------+-------------+----------------------------------+---------------------------------
+24    | 24 | 0            | 11413562    | 2026-11-30 15:15:49.995144+11:00 | 2026-11-30 15:28:10.245620+11:00
+(1 row)
+
+rideable_type    | rows      | no_start_station | no_end_station
+-----------------+-----------+------------------+---------------
+classic_bike     | 4,683,677 | 0                | 13,122        
+electric_bike    | 6,585,548 | 2,190,975        | 2,264,496     
+electric_scooter | 144,337   | 67,649           | 70,340        
+(3 rows)
+
+action  | station_type | stations
+--------+--------------+---------
+exclude | operational  | 5       
+keep    | public       | 1       
+keep    | temporary    | 3       
+(3 rows)
+
+null_or_blank | extra_within_file | extra_across_files
+--------------+-------------------+-------------------
+0             | 0                 | 211               
+(1 row)
+
+earliest_start      | latest_start               | starts_outside_2024_2025 | start_months | ended_before_start | zero_length
+--------------------+----------------------------+--------------------------+--------------+--------------------+------------
+2024-01-01 00:00:39 | 2025-12-31 23:53:24.274000 | 0                        | 24           | 256                | 496        
+(1 row)
+
+ride_id | rideable_type | started_at | ended_at | start_station_name | start_station_id | end_station_name | end_station_id | start_lat | start_lng | end_lat | end_lng | member_casual
+--------+---------------+------------+----------+--------------------+------------------+------------------+----------------+-----------+-----------+---------+---------+--------------
+0       | 0             | 0          | 0        | 2,258,624          | 2,258,624        | 2,347,958        | 2,347,958      | 0         | 0         | 12,767  | 12,767  | 0            
+(1 row)
+

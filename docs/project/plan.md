@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -207,6 +207,7 @@ One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`),
 7. **Owner notes**.
 
 8. **Course and case mapping**: a short table of the stage's course and case deliverables (§3.0) and where each is met.
+9. **Analyst reflection** (at close): what went well, what went wrong, the pattern behind it, and what changes next.
 
 **Stage close-out checklist** (at the end of every stage record; a stage is not marked passed while a box is empty):
 - [ ] Course and case deliverables for this stage mapped and met (§3.0)
@@ -216,6 +217,7 @@ One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`),
 - [ ] Prompt library for the stage written (`prompts/<n>_<stage>.md`, TCREI format)
 - [ ] AI log up to date
 - [ ] README status and repository map updated
+- [ ] Analyst reflection written
 - [ ] Owner notes asked for
 - [ ] Commit checklist run (§11)
 
@@ -259,6 +261,9 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 9. **Honesty:** mistakes are reported and logged when found; requests the data can't support are pushed back on.
 10. **Change register** (`docs/project/change_register.md`): anything not in this plan is logged before anyone acts on it.
 11. **Pace:** no more than one stage's work in one owner sitting. If it happens, stop and summarise.
+12. **Map before making:** before a script or document is shown to the owner, the analyst team lists the course and case items that apply to it (§3.0) and how the output covers each, and shows that list with the output. Not after being asked.
+13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts.
+14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table.
 
 ---
 

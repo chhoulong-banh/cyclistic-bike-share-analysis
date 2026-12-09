@@ -11,7 +11,7 @@
 | Stage | State |
 |---|---|
 | 1 Ask | ✅ Passed 2026-12-09 (2 review rounds + closing confirmation; accepted by simulated Lily, GPT) |
-| 2 Prepare | ⬜ Not started |
+| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed (all 8 queries); data source record next |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
@@ -43,6 +43,8 @@
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
+| [`scripts/04_prepare_check.sql`](scripts/04_prepare_check.sql) | Prepare: read-only check that the download and load are complete | Prepare |
+| [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
