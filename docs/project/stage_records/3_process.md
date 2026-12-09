@@ -118,6 +118,13 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 | M4 distinct names | 2,027 → 1,988 | ✅ (matches the hand-count) |
 **Station-name cleaning complete.** All analysis uses `analysis.trips`.
 
+## Analyst reflection (mid-stage, 2026-12-10, after step 3.9)
+**Went well:** evidence (distance, months, source line) before every merge; rule 14 caught the slow first draft of 08 and the missed Rockwell merge; the first write script was limited to schema `analysis`, one transaction, re-run safe, with changelog fields.
+**Went wrong:** (1) spelling-based grouping could not see renames (Streeter Dr & Grand Ave → Navy Pier); (2) script 06 checked 2025 only, a subset (course 4 pitfall), so 07 was needed; (3) a literal `\t` was read as a tab and one merge was missed until the count check; (4) the owner was asked to approve a method decision that is the analyst's (plan §2.2); (5) five owner runs (05, 06, 07, 08, 08 re-run) against a plan of one session for this stage, close to the §13 over-run signal.
+**Five whys:** (1) Why so many runs? Each evidence script answered only the last question. (2) Why? Checks were designed one step at a time. (3) Why? "What else could explain this?" wasn't asked before writing the next script. (4) Why not? What the output displayed (spelling, a tab) was trusted. (5) Why? No step requires listing alternative explanations before designing a check. **Root cause:** evidence checks designed step by step without first listing alternative explanations.
+**Changes:** plan rule 12 now requires listing alternative explanations before any evidence or check script and covering them in one run where possible (all years, positions as well as names, unusual characters); text cleaning checks the actual characters, not the printed text; each owner run is stated against the stage's planned time.
+**Course 4 "fix the source":** the renames come from the publisher and can't be fixed at source; the cleaning audit will say that station names change without notice, so the campaign team checks names on the ground (a feedback note, within scope).
+
 ## Packages and replies
 *(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
 
