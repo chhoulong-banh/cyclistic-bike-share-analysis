@@ -1,4 +1,4 @@
-**Status: In progress.** Opened 2026-12-09. Check passed; data source record next. Plan: `docs/project/plan.md` §3 Stage 2.
+**Status: Passed 2026-12-09.** Opened and closed 2026-12-09. Plan: `docs/project/plan.md` §3 Stage 2.
 
 # Stage record — 2 Prepare
 
@@ -83,7 +83,35 @@ Lily chose the latest 12 months, so January–November 2026 must be downloaded, 
 **Changes (plan amended, working rules 12–14):** map course and case items before showing an output; state side effects before any delete or move; check any comparison script against one hand-traced value before trusting it.
 
 ## Packages and replies
-*(Lily is informed only, at the end of the stage: `PREPARE-01`.)*
+*(Lily is informed only, at the end of the stage.)*
+
+### PREPARE-01 — analyst team → Lily (for information, prepared 2026-12-09)
+```
+PREPARE-01: data preparation status (for information; no review needed)
+
+Lily, the data is ready for cleaning. In short:
+- What we have: 11.4 million bike-share trips from January 2024 to December
+  2025, all 24 monthly files, checked and loaded unchanged. Every file
+  matches its source row for row.
+- What it is: one row per trip. It has no rider identifier, so every result
+  will be a share of trips, not of people.
+- Credibility: the operator's own published records, under a licence that
+  allows non-commercial analysis. Riders' personal information is not in
+  the data and won't be used.
+- Known gaps, all handled in the next stage:
+  - about a third of e-bike trips have no station recorded, so station
+    results lean towards classic-bike riding;
+  - 211 trips appear in two files; some trips have clock errors or last
+    under a minute;
+  - how the "casual" label maps to single-ride and day passes is not
+    published.
+- Agreed limit: the data is up to 11 months older than the newest
+  available (as you acknowledged in ASK-07).
+- Timing: on plan. Next is cleaning; Monday remains a planning update.
+
+No reply needed. The full data source record is available if you want it.
+```
+
 
 ## QA note
 ### QA note 1: Prepare — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
@@ -153,27 +181,77 @@ Lily chose the latest 12 months, so January–November 2026 must be downloaded, 
 | 4 | Sampling bias now covers station-based results; observer bias considered and set aside; first-party stated both ways; long data and repeat riding tagged [A] |
 | 5 | Confirmation bias "reduced, not removed" (thresholds not set blind) |
 | NTH | 2.30 GB (2,303,423,500 bytes); "496 have zero length"; "operator's own systems"; security sourced to the private handling policy; `data_notes.md` marked superseded |
-| 1 (decision) | **Owner decision (2026-12-09): ask Lily** whether to move to the latest 12 months; Ask reopened for that question only (ASK-06). Prepare waits for her answer: under option B, 11 new files must be downloaded, checked and loaded before Prepare can close |
+| 1 (decision) | **Owner decision (2026-12-09): ask Lily** whether to move to the latest 12 months; Ask reopened for that question only (ASK-06). Prepare waits for her answer: under option B, 11 new files must be downloaded, checked and loaded before Prepare can close. **Ended:** Lily chose B; the owner declined the extra work; Lily acknowledged Option A (ASK-07). Existing data kept; no new files |
 | Open | QA's note that licence terms came from a fetch tool's summary: the owner should read the licence page once before publishing |
 Backup: `private/backups/2026-12-09/data_source_before_QA1.md`.
 
+
+### QA note 2: Prepare — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+*(Word for word as relayed, including the QA session's working notes at the start.)*
+> The brief differs from the backup only where expected, and the README and change register #6 agree. Next, the data source record itself and the Ask record from ASK-06 onwards.
+> The fixes are all in place. One quick look at the superseded marking in `data_notes.md`, then the note.
+> QA note 2: Prepare
+> I compared the current files with the backups taken before QA note 1 and before ASK-06. I edited no files.
+> Resolved
+>
+> 1. Items 1–5 in `data_source.md`.
+>    * Item 1, newer data: "Current" is now Partly. The 2026 releases are stated as fact [E], the decision from ASK-06/07 is given, and the age of the data is a stated limit in every deliverable.
+>    * Item 2: the totals are labelled "by file year", with a pointer to why trip years differ.
+>    * Item 3: the record now says "released" trips, a processed selection, in §2 and in the ROCCC "Comprehensive" row.
+>    * Item 4:
+>       * sampling bias now covers station-based results, with the course 3 definition quoted;
+>       * observer bias is considered and set aside;
+>       * first-party is stated both ways (inside the story, and in reality);
+>       * long data and repeat riding are tagged [A].
+>    * Item 5: confirmation bias is "reduced, not removed", with a pointer to the brief.
+>    * Nice-to-haves: all are applied. The file size is 2.30 GB (2,303,423,500 bytes), "496 have zero length" is fixed, "operator's own systems" replaces "Cyclistic's real systems", security is sourced to the private handling policy, and `data_notes.md` carries a superseded banner.
+> 2. The brief. It differs from `stakeholder_brief_before_ASK06.md` only in the status line and the new limit row in §5. The brief §5, `data_source.md` §3 ("Current"), the README (status table and data line) and change register #6 all agree: calendar 2025 decides, 2024 checks stability, and the age of the data is a stated limit.
+> 3. Nothing new in `data_source.md`. Apart from the fixes listed, the file matches the backup taken before QA note 1 line for line. No figure changed.
+>
+> Not resolved or new
+> None that blocks. Three routine record items:
+>
+> * Prepare stage record: the last row of the fixes table still says "Prepare waits for her answer: under option B, 11 new files must be downloaded…". Add one line saying how it ended: ASK-07 acknowledged, existing data kept, no new files.
+> * Ask stage record: the close-out checklist's "Review reply saved word for word" lists ASK-03 to ASK-05 only. Add ASK-06 and ASK-07, which are saved above it.
+> * `data_source.md` §1 cites `data_notes.md` for the file size and download dates, but `data_notes.md` is marked to be kept only until this record is accepted. Under plan rule 13 (side effects), move those two facts into `data_source.md`, or cite the file metadata directly, before `data_notes.md` is removed.
+>
+> Verdict: PASS.
+>
+> * Step 2.4 is met: loaded rows equal file rows for all 24 files, and the licence wording matches the page.
+> * The three routine items can go in with the close-out commit without another QA check.
+> * The open point stays with you: read the licence page yourself once before publishing.
+
+### Fixes made after QA note 2: Prepare (2026-12-09)
+| # | Fix |
+|---|---|
+| 1 | Fixes table: how item 1 ended (ASK-07 acknowledged; existing data kept; no new files) |
+| 2 | Ask close-out checklist lists ASK-03 to ASK-07 |
+| 3 | `data_source.md` §1 now states the file size and download dates as its own facts (from the file metadata recorded on 2026-11-30), no longer citing `data_notes.md` |
 
 ## Routine fixes
 
 ## Material issues
 
 ## Outcome
+**Passed 2026-12-09.** Data reused and checked read-only (all 8 queries matched). Data source record written and passed QA (note 2). Lily informed (PREPARE-01, sent by the owner; no reply). One scope question raised and settled with Lily (ASK-06/07: data years kept, age of data a stated limit). `data_notes.md` **kept** (partly superseded): `data_source.md` no longer cites it, but six other files do (setup guide, cleaning script, four check queries) for Process content; it goes when the Stage 3 cleaning audit replaces those sections. The analyst first removed it after checking only `data_source.md`; a repository-wide reference check caught the six other files before the commit, and the removal was undone (rule 13 miss).
+
+## Analyst reflection (final, at close)
+**Went well:** reading done before any work; every check value compared by script; QA's newer-data finding confirmed on the source and taken to Lily rather than buried; the record names course concepts as the course defines them.
+**Went wrong:** the check first covered only existing work (owner caught it); `exports/` lost in the clean-up; a comparison script read the wrong table; an older note's "current" claim was repeated without re-checking the publisher; course concepts misapplied (QA caught them); a scope change was recommended without stating the owner's cost, then reversed.
+**Pattern:** most misses come from relying on earlier notes and the document in hand instead of re-reading sources on the day, and from not pricing work in the owner's terms.
+**Changes:** rules 12–14 (in the plan); for rule 13, search the whole repository for references before any removal, not only the obvious file; re-read external sources on the day they are cited; state the owner's cost in sessions and runs before any recommendation that adds work.
 
 ## Owner notes
+None given at close (owner asked for the commit and a final reflection round).
 
 ## Stage close-out checklist (plan §4)
-- [ ] Course and case deliverables mapped and met
-- [ ] QA note passed
-- [ ] Summary sent to Lily (`PREPARE-01`)
-- [ ] Outcome written
-- [ ] Prompt library written (`prompts/2_prepare.md`, TCREI format)
-- [ ] AI log up to date
-- [ ] README status and repository map updated
-- [ ] Analyst reflection written (mid-stage reflection above; final at close)
-- [ ] Owner notes asked for
-- [ ] Commit checklist run
+- [x] Course and case deliverables mapped and met (step 2.3 mapping table)
+- [x] QA note passed (QA note 2: Prepare)
+- [x] Summary sent to Lily (`PREPARE-01`, by the owner)
+- [x] Outcome written
+- [x] Prompt library written (`prompts/2_prepare.md`, TCREI format)
+- [x] AI log up to date
+- [x] README status and repository map updated
+- [x] Analyst reflection written (mid-stage and final)
+- [x] Owner notes asked for (none given at close)
+- [x] Commit checklist run

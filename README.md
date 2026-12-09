@@ -11,7 +11,7 @@
 | Stage | State |
 |---|---|
 | 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
-| 2 Prepare | 🟡 In progress (2026-12-09): read-only check passed; data source record revised after QA; existing data kept (ASK-07); QA re-check next |
+| 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
 | 3 Process | ⬜ Not started |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
@@ -40,7 +40,7 @@
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
-| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Earlier source notes; removed when the data source record is accepted | Prepare |
+| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Earlier notes, partly superseded; kept until Stage 3 replaces the sections scripts still cite | Prepare · Process |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
@@ -48,6 +48,7 @@
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
+| [`prompts/2_prepare.md`](prompts/2_prepare.md) | How the analyst used AI in the Prepare stage (TCREI format) | Prepare |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
 | [`ai_log.md`](ai_log.md) | AI usage log | All |
 | `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |

@@ -10,8 +10,8 @@ Case deliverable: *a description of all data sources used*. Organised by the cas
 |---|---|
 | Source | Divvy trip data, published at https://divvy-tripdata.s3.amazonaws.com/index.html [E] |
 | Why this data | Cyclistic is fictional; the case study uses Divvy (Chicago) data as its stand-in [E, case brief] |
-| Files used | 24 monthly CSV files, `YYYYMM-divvy-tripdata.csv`, January 2024 – December 2025; 2.30 GB (2,303,423,500 bytes) [E, `data_notes.md`] |
-| Downloaded | 2024 files monthly from February 2024 to January 2025; 2025 files on 23 June 2026; checked against the download page on 30 November 2026 [E, file dates recorded in `data_notes.md`] |
+| Files used | 24 monthly CSV files, `YYYYMM-divvy-tripdata.csv`, January 2024 – December 2025; 2.30 GB (2,303,423,500 bytes) [E, file metadata recorded 2026-11-30] |
+| Downloaded | 2024 files monthly from February 2024 to January 2025; 2025 files on 23 June 2026; checked against the download page on 30 November 2026 [E, file metadata recorded 2026-11-30] |
 | Stored | Original files on the owner's machine (not in the repository; see §4). Loaded unchanged into PostgreSQL on Azure, table `raw.trips` (every field as text), with a load log `raw.load_log` [E] |
 
 ## 2. How is the data organised?

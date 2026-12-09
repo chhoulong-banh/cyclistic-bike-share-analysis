@@ -654,7 +654,7 @@ Brief restored from `private/backups/2026-12-09/stakeholder_brief_before_ASK06.m
 ## Stage close-out checklist (plan §4)
 - [x] Course and case deliverables mapped and met (mapping table above)
 - [x] QA note passed (notes 1–3 in GPT; 4–9 in a separate Claude session; note 9 PASS subject to two fixes, made)
-- [x] Review reply saved word for word (ASK-03, ASK-04, ASK-05)
+- [x] Review reply saved word for word (ASK-03, ASK-04, ASK-05, ASK-06, ASK-07)
 - [x] Outcome written
 - [x] Prompt library written (`prompts/1_ask.md`, TCREI format; simulation set-up in `prompts/roleplay_setup.md`)
 - [x] AI log up to date (rows 3–20)

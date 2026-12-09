@@ -1,4 +1,4 @@
-**Status: Superseded by [`data_source.md`](data_source.md) (2026-12-09).** Kept only until that record is accepted; some lines are stale (it mentions a sample file and a report that are not in this branch).
+**Status: Partly superseded (2026-12-09).** Source, licence and data-quality content: superseded by [`data_source.md`](data_source.md). Still cited by `setup.md`, `sql/03_clean.sql` and `sql/checks/01`–`04` for definitions (§5), station decisions (§5b), load reconciliation (§8) and cleaning results (§9–§10); kept until the Stage 3 cleaning audit replaces those sections and the references are updated. Some lines are stale (it mentions a sample file and a report that are not in this branch).
 
 # Data Notes — Cyclistic (Divvy) Trip Data
 
