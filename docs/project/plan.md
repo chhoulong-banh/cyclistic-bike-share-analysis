@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection; rule 13 read superseded records first, rule 14 wording checks, §13 run count, from the Process final reflection 2026-12-10; QA checklist adopted from Share: §2.2, §4, §10, 2026-12-10, change register #10)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection; rule 13 read superseded records first, rule 14 wording checks, §13 run count, from the Process final reflection 2026-12-10; QA checklist adopted from Share: §2.2, §4, §10, 2026-12-10, change register #10; rules 14 and 16, §13 relays and step 5.4, from the Analyse reflection, 2026-12-10, change register #11)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -179,7 +179,7 @@ Before a stage starts, the analyst team reads the stage's course document and th
 | 5.1 | Senior + Data Analyst | Report, deck, dashboard specification |
 | 5.2 | Owner | Builds the dashboard in Tableau; sends screenshots of desktop and phone layouts |
 | 5.3 | QA Analyst | Every number traced; done-definitions checked |
-| 5.4 | Senior Analyst | **Verify and defend:** the 10 hardest questions the executives could ask, each answered or stated as a limit; a 5-minute run-through of the deck |
+| 5.4 | Senior Analyst | **Verify and defend:** the 10 hardest questions the executives could ask, each answered or stated as a limit, always including whether small differences are real (no measure of noise in the rules) and what the trip-pattern definition cannot show about riders; a 5-minute run-through of the deck |
 | 5.5 | Lily | Reviews `SHARE-0n` |
 | 5.6 | Executives | Review after Lily accepts |
 **Output:** `docs/5_share/` · **Exit:** Lily and the executives accept.
@@ -267,8 +267,9 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 11. **Pace:** no more than one stage's work in one owner sitting. If it happens, stop and summarise.
 12. **Map before making:** before a script or document is shown to the owner, the analyst team lists the course and case items that apply to it (§3.0) and how the output covers each, and shows that list with the output. Not after being asked. **Before any evidence or check script**, it also lists the other possible explanations for what is being checked (course 1: "what did we not consider before?"), and covers them in one run where it can: all years in scope, positions as well as names, unusual characters as well as visible text.
 13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts, found by **searching the whole repository** for references, not only the obvious file. When a record replaces or supersedes another, the old one is read in full for open items **before** the new one is written, not at retirement.
-14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table. **Wording too:** before a record is shown, every [E] tag and every superlative or generalisation ("widest", "all", "only", "same months", "none") is checked against the exact output line it cites; every query's comment states its grain (per year, month, name), and no claim is finer than that grain.
+14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table. **Wording too:** before a record is shown, every [E] tag and every superlative or generalisation ("widest", "all", "only", "same months", "none") is checked against the exact output line it cites; every query's comment states its grain (per year, month, name), and no claim is finer than that grain. **Outcomes and comparisons too:** before results are shown, each decision's stated outcome is checked word for word against the frozen rule's outcome; every comparison with a threshold uses the figure the threshold was defined on; after any edit that adds or changes a figure, every sentence comparing figures is re-read.
 15. **Data strategy for recommendations:** any recommendation that adds work states its cost as tools, time and effort for whoever does it (course 1, data strategy), before the owner or Lily decides.
+16. **Promises tracked:** every "we will" in a package to Lily or the executives is added to the stage record's carried items when the package is sent, and closed there when done or withdrawn.
 
 ---
 
@@ -344,7 +345,8 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 ## 13. Tracking and staying on track
 | Signal | Response |
 |---|---|
-| A stage takes 1 session longer than planned | Stop; ½-page status; owner picks: cut scope, extend once, or stop. At every owner run the analyst states the running count of runs and sittings against the plan, so the signal is raised when reached |
+| A stage takes 1 session longer than planned | Stop; ½-page status; owner picks: cut scope, extend once, or stop. At every owner run the analyst states the running count of runs, relays (packages and QA notes the owner carries) and sittings against the plan, so the signal is raised when reached |
+| Drift from the purpose (§1) | At the start and close of every stage, and whenever the owner asks: a 5-line **goal check** in the stage record: does the work still answer the §1 question; would Lily say yes to the success test today; is each recommendation getting stronger or weaker; is process time growing faster than insight; what the owner did that builds their own skill. Any "no" or "weaker" → one corrective action named before the next step |
 | Round 2 ends with must-fix items open | §5.3 |
 | Work proposed that is not in a done-definition | Change register; not done |
 | Work answers a question not in the brief | Stop; check against the brief |
