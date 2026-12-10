@@ -16,9 +16,13 @@
  Course link:  course 4: TRIM, inconsistent strings, changelog (each row: what, why, evidence, date,
                who decided); course 3: foreign key (trip station names reference analysis.station_names.raw_name,
                which holds every stored name)
- Merge distance [A]: two names are one place only if their docks are within 75 m (all accepted merges are
-               0-72 m; a street corner's docks lie within about 75 m, the next corner is further). 07's 30 m was a
-               search radius for renames, not a merge threshold; the older 200 m rule is not used.
+ Merge distance [A]: two names are one place only if their docks are within 75 m (accepted merges are 0-72 m;
+               the widest is the LaSalle lowercase variant, 72 m). Plan rule 8: the 75 m was set AFTER the
+               distances were seen, so it fits them by construction; its business reason is that a campaign is
+               placed at one street corner. 07's 30 m was a search radius for renames, not a merge threshold;
+               the older 200 m rule is not used.
+ Judgement merges [A]: 7 (Fulton Market, LaSalle & Calhoun, Wood & Beach, Wilton, Fort Dearborn, Leavitt,
+               Streeter "/"): all are probably two docks at one corner, merged per corner (QA note 2: Process).
  Result recorded in: docs/3_process/cleaning_audit.md, on <run date>
 */
 
@@ -90,9 +94,9 @@ VALUES
     ('KINGSBURY ST & KINZIE ST 1',     'Kingsbury St & Kinzie St',       'map', 'numbered dock', 'Dock split into numbered docks, Dec 2025', '07 R1: 18 m', 'Senior Data Analyst', '2026-12-10'),
     ('KINGSBURY ST & KINZIE ST 2',     'Kingsbury St & Kinzie St',       'map', 'numbered dock', 'Dock split into numbered docks, Dec 2025', '07 R1: 10 m', 'Senior Data Analyst', '2026-12-10'),
     -- Same position, used at the same time [A]: merged as one campaign location; flagged
-    ('FULTON MARKET',                  'Halsted St & Fulton St',         'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI01880 on both', 'Senior Data Analyst', '2026-12-10'),
-    ('WOOD ST & BEACH AVE',            'Wood St & Milwaukee Ave',        'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI00329 on both', 'Senior Data Analyst', '2026-12-10'),
-    ('LASALLE ST & CALHOUN PL',        'LaSalle St & Washington St',     'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Aug–Dec 2025', '07 R1: 0 m; 09 S1: CHI01666 on both', 'Senior Data Analyst', '2026-12-10'),
+    ('FULTON MARKET',                  'Halsted St & Fulton St',         'map', 'same position, concurrent', 'Probably two docks during the overlap: the main name gained a new ID in 2025 and its old ID moved to this label (09 S1, QA note 2); [A] merged because a campaign is placed at a corner; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI02118 new on main name, CHI01880 on label', 'Senior Data Analyst', '2026-12-10'),
+    ('WOOD ST & BEACH AVE',            'Wood St & Milwaukee Ave',        'map', 'same position, concurrent', 'Probably two docks during the overlap: the main name gained a new ID in 2025 and its old ID moved to this label (09 S1, QA note 2); [A] merged because a campaign is placed at a corner; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI02119 new on main name, CHI00329 on label', 'Senior Data Analyst', '2026-12-10'),
+    ('LASALLE ST & CALHOUN PL',        'LaSalle St & Washington St',     'map', 'same position, concurrent', 'Probably two docks during the overlap: the main name gained a new ID in 2025 and its old ID moved to this label (09 S1, QA note 2); [A] merged because a campaign is placed at a corner; both names in use Aug–Dec 2025', '07 R1: 0 m; 09 S1: CHI02101 new on main name, CHI01666 on label', 'Senior Data Analyst', '2026-12-10'),
     -- Operational name missed by cleaning rule C8
     ('NEW HASTINGS',                   NULL,                             'exclude', 'operational', 'Depot: about 10 m from "Hastings St Depot LWS" (excluded in C8); not a customer station', '06 E1: 42 trip ends; 09 S2 position', 'Senior Data Analyst', '2026-12-10'),
     ('HASTINGS LWS',                   NULL,                             'exclude', 'operational', 'Depot: same coordinates as "Hastings St Depot LWS" (excluded in C8), same LWS suffix; used Jun–Oct 2025, before the depot name appears', '09 S2: 796 trip ends, not caught by C8', 'Senior Data Analyst', '2026-12-10')

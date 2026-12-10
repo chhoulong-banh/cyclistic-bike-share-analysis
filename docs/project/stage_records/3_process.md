@@ -166,6 +166,14 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 - **Missed earlier record:** `data_notes.md` (Prepare, superseded) already listed "Hastings LWS" and "NEW HASTINGS" as possible operational names with 661 + 42 trips, left in pending a rebuild. The counts match this run exactly, which confirms the decision, but the cleaning audit did not carry that open item forward. Lesson for the final reflection: when replacing `data_notes.md` (change register #7), carry every open item into the audit, not only the sections other files cite.
 - Audit §3B, §4, §5 and §8 now carry the final figures. Ready for QA note 2: Process.
 
+## Step 3.14 — fixes for QA note 2: Process (Senior Data Analyst, 2026-12-10)
+- **Item 1, decision: re-tag, not re-run.** All 7 same-corner merges are judgement [A]. A month-grouped re-run could only change the tag, not the decision to merge per corner, so it is not worth a run (rule 15). **Correction to step 3.12:** "[A] dropped" for Fulton Market, LaSalle & Calhoun and Wood & Beach was wrong: 09 S1 grouped IDs over the whole year, and the pattern (main name gains a new ID in 2025, old ID moves to the new label) points to two docks. The 09 S1 comment now says so.
+- **Item 2:** widest merge is the LaSalle lowercase variant at 72 m, not Fort Dearborn at 53 m (also corrects step 3.11). **Plan rule 8 disclosure:** the 75 m rule was set after the distances were seen, so it fits them by construction; its business reason is one street corner per campaign location.
+- **Item 3:** §7 now says some "*" labels (Wilton, Fort Dearborn) are separate charging docks. **Item 4:** §3B says 39 decisions.
+- **QA's three conditions for per-corner merges, accepted and scheduled** (change register #9): (1) PROCESS-01 tells Lily that Where ranks corners (standard names), not single docks, and lists the merged corners; (2) Analyse shows the dock split for any recommended merged corner and whether it is still recommended unmerged (Wilton first); (3) in the A7 pairing a merged corner is one location, never split between groups.
+- **Map run 5 (owner):** script 08 reasons changed, so the decision table in the database is refreshed to match. Expected M2–M4 unchanged (operational 2, rename 11, same position 6, spelling 14, numbered dock 6; 703 trips; 1,987 names). 09 not re-run: no figure changes.
+- QA: "I don't need to check again" once these are recorded.
+
 ## Packages and replies
 *(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
 
@@ -243,6 +251,63 @@ I read the plan sections, the stage record, the cleaning audit, scripts 05–08 
 - Item 2 changes what the audit tells the reader about Where.
 - Items 3–5 are wording fixes plus one extra query, which can go in the same read-only script as item 1, so it's one run for you.
 
+### QA note 2: Process (2026-12-10, word for word)
+
+**QA note 2: Process**
+
+I read both commits, the stage record's fixes, the updated audit, scripts 08 and 09, map run 4 and both trace runs. I edited no files.
+
+**Resolved**
+- **Item 1, plan step 3.5, is now met.**
+  - *T1:* the 5 random rows match raw for rider type, bike type, start time and station names. I recomputed all five ride lengths from the raw timestamps (13.76, 2.75, 15.12, 21.06 and 7.09 minutes) and checked each weekday against a calendar (for example, 13 August 2025 was a Wednesday). All correct.
+  - *T2:* a 2024 Streeter Dr & Grand Ave trip maps to Navy Pier, so the rename works in the stability year too.
+  - *T4:* 0 rows, so no name key still has two standard names.
+- **Your requested checks, the §4 table and the year figures.** Every number reconciles:
+  - view removals 27 + 12 + 81 + 583 = 703; casual 108, member 595;
+  - `analysis.trips` = 10,982,861; casual 3,914,293 (−5.71%); member 7,068,568 (−2.67%);
+  - year totals: 1,998,618 / 3,585,084 / 1,915,675 / 3,483,484, each equal to 05 Q4 minus 09 T3;
+  - 42 at NEW HASTINGS + 661 at Hastings LWS = 703, which also fits the months in S2: 39 trips in 2024 and 664 in 2025.
+- **Your requested check, the T5 arithmetic.**
+  - R = 83,704 + 81 = 83,785 and C = 1,915,675, so the band would be B ≈ 4.19 points. I'm stating that only as a check; A1 computes it in Analyse.
+  - *Cross-check:* R + C = 1,999,460, against 1,999,497 casual trips in the 2025 files. The gap of 37 fits 2025 e-scooters plus trips that cross the file-month boundary [A].
+  - Counting the view's operational removals in R is consistent with A1's "removed by data-quality rules", and it's fixed before Analyse.
+- **Item 4, the depot names.** S2 is strong evidence:
+  - Hastings LWS has exactly the depot's coordinates;
+  - NEW HASTINGS is about 10 m from the depot.
+
+  Excluding both is well supported, and §7 now words it correctly.
+- **Item 5, the Prepare addendum.** All four fixes are correct:
+  - the table is now called "flat, denormalised";
+  - the foreign-key example is now `analysis.station_names`;
+  - the personal-data paragraph is tagged [A], gives the right basis and is labelled as not legal advice;
+  - the life-cycle "Plan" row now says capture and cleaning came first.
+- **Not-blocking items.** All done: the A2 round-trip effect is in §8, script 08 clears the map table before each run, and both framings of "external data" are stated.
+
+**Not resolved or new**
+1. **S1 doesn't show "one dock, two labels [E]" for the three pairs. The evidence points the other way.**
+   - *What's wrong:* the comment in script 09 says it compares IDs "within the months both names were used", but the query groups IDs across all of 2025.
+   - *What the IDs suggest:* each of the three main names gained a new ID in 2025 (CHI02118, CHI02101, CHI02119). Meanwhile its older ID (CHI01880, CHI01666, CHI00329) moved to the new label from August or September. That pattern fits a new second dock with the old dock relabelled, which means two docks during the overlap months, the same situation as the other four.
+   - *Why it matters:* the audit tells the reader 3 of these merges are proven and only 4 are judgement. On this evidence all 7 are judgement.
+   - *Fix:* either re-tag the three as [A] and say "7 judgement merges" in §3B and §8, or re-run S1 grouped by month to earn the [E]. The decision to merge per corner doesn't change either way.
+2. **The 75 m rule names the wrong widest merge, and the threshold was set after seeing the distances.**
+   - *Wrong widest merge:* the audit says the widest merge is Fort Dearborn at 53 m. The widest is the LaSalle lowercase variant at 72 m, which script 08's own header acknowledges ("0–72 m").
+   - *Set after seeing:* 75 m was chosen after all the distances were known, so it fits them by construction.
+   - *Fix:* correct the widest merge to 72 m and say plainly that the threshold was set after seeing the distances. Plan rule 8 requires the record to say so whenever data was seen before a rule was set.
+3. **§7 generalises from two cases.** It says "'*' labels sit on separately numbered docks". Only Wilton and Fort Dearborn show that, and S1's own row for Wood St & Milwaukee Ave* shows the plain name's ID (13221). Say "some '*' labels (Wilton, Fort Dearborn) are separate charging docks".
+4. **One stale count.** The opening line of §3B still says "38 dated decisions"; map run 4 has 39.
+
+**Your question: are the per-corner merges acceptable for Where?**
+Yes, under three conditions. Note that, on the evidence in item 1, there are 7 such merges, not 4.
+- **Why per corner is right:** a campaign is placed at a corner, and Lily's capacity is about 10 locations. Counting two docks at one corner separately could spend two of those slots on one place, or split a busy corner so it drops out of the list.
+- **Condition 1, PROCESS-01:** this changes what "station" means in brief A4, which plan §6 treats as material. PROCESS-01 must tell Lily plainly that Where ranks **corners (standard names), not single docks**, and list the merged corners.
+- **Condition 2, Analyse:** for any recommended location that is a merged corner, Analyse shows the split by dock and whether the corner would still be recommended unmerged. Wilton Ave & Diversey Pkwy matters most: about 15,750 starts in 2025 merged, against 10,745 for its larger dock alone. Navy Pier stays at the top either way.
+- **Condition 3, the test design:** a merged corner counts as one location in the A7 pairing, so its two docks are never split between the campaign group and the comparison group.
+
+**Verdict: FIX FIRST.**
+- All four items are wording and tag fixes, and no figure changes.
+- Item 1 needs either the re-tag or the month-grouped re-run, at the analyst team's choice.
+- Once these are fixed, the team can record them in the stage record and move to PROCESS-01 with the three conditions above; I don't need to check again.
+
 ## Routine fixes
 Fixes for QA note 1: Process (2026-12-10). Re-check due as QA note 2: Process, after the owner runs 08 (run 3) and 09.
 
@@ -257,6 +322,16 @@ Fixes for QA note 1: Process (2026-12-10). Re-check due as QA note 2: Process, a
 | Not blocking: A1 source | 2025 split named now (09 T5); the 42 count as removed | audit §4; step 3.11 |
 | Not blocking: map never cleared | `DELETE FROM analysis.station_name_map` before the insert | script 08 |
 | Not blocking: external data | both framings stated | `data_source.md` §3 |
+
+Fixes for QA note 2: Process (2026-12-10). QA does not need to check again.
+
+| QA item | Fix | Where |
+|---|---|---|
+| 1 S1 does not prove one dock | All 7 same-corner merges tagged [A]; step 3.12 claim corrected; 09 S1 comment corrected | script 08 rows, 09 S1 comment; audit §3B, §8; step 3.14 |
+| 2 Widest merge; threshold set after seeing | 72 m (LaSalle lowercase); rule 8 disclosure | script 08 header; audit §3B; step 3.14 |
+| 3 "*" generalisation | "Some '*' labels (Wilton, Fort Dearborn) are separate charging docks" | audit §7 |
+| 4 Stale count | 39 decisions | audit §3B |
+| Conditions for per-corner Where | PROCESS-01, Analyse dock split, A7 pairing | change register #9 |
 
 ## Material issues
 

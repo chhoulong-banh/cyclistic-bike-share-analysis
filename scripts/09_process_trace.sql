@@ -85,7 +85,8 @@ WHERE trip_year = 2025 AND member_casual = 'casual';
 
 -- ---- S1. Judgement merges: station IDs used by each name, 2025 (one dock with two labels, or two docks?) ----
 -- Same ID(s) for both names in the same months -> one dock with two labels; different IDs -> two docks.
--- IDs were re-coded in 2025, so compare within the months both names were used.
+-- IDs were re-coded in 2025. NOTE (QA note 2): this query groups IDs across all of 2025, not by month, so it
+-- cannot prove "same ID in the same months"; read it as a pattern only. All 7 merges are judgement [A].
 WITH pairs AS (
     SELECT n.raw_name, n.name_key, m.canonical_name
     FROM analysis.station_names n
