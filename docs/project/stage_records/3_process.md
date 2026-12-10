@@ -174,8 +174,60 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 - **Map run 5 (owner):** script 08 reasons changed, so the decision table in the database is refreshed to match. Expected M2–M4 unchanged (operational 2, rename 11, same position 6, spelling 14, numbered dock 6; 703 trips; 1,987 names). 09 not re-run: no figure changes.
 - QA: "I don't need to check again" once these are recorded.
 
+## Step 3.15 — map run 5 (owner, 2026-12-10; output `exports/08_station_name_map_run5.txt`)
+- Reasons refreshed in the database. M1–M4 identical to run 4 [E, file compared line by line]: operational 2, rename 11, same position 6, spelling 14, numbered dock 6; 703 trips; 2,027 → 1,987 names.
+
 ## Packages and replies
-*(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
+*(Lily is informed at the end of the stage. PROCESS-01 asks for one acknowledgement, because change register #9 changes what "station" means in brief A4, which plan §6 treats as material.)*
+
+### PROCESS-01 — analyst team → Lily (prepared 2026-12-10)
+```
+PROCESS-01: data cleaning complete (one acknowledgement needed)
+
+Lily, the data is clean and ready for analysis. In short:
+
+What we kept
+- 10,982,861 bike trips from January 2024 to December 2025.
+- Removed: e-scooters (outside the campaign's scope), trips recorded
+  twice, trips under 1 minute or over 24 hours (clock errors and
+  false starts), and staff trips to and from depots.
+- Cleaning removed about 5.7% of casual trips but only 2.7% of member
+  trips, mainly e-scooters and the very short or very long trips. So
+  every casual result describes valid bike trips, and the "Who" answer
+  will show how much the removed trips could move it.
+
+Station names, which matter for "Where"
+- The operator renames stations and splits them into numbered docks
+  without notice. We gave each place one standard name, so a renamed
+  station is counted as one place across both years. The biggest case:
+  Streeter Dr & Grand Ave was renamed Navy Pier in July 2025. Without
+  this fix, Navy Pier would have had no 2024 trips under its name, so
+  it could not have passed the two-year check.
+- Before placing material, your team should check names and signage on
+  the ground: a station's name in the data may not be its current name.
+
+One thing needs your OK
+- "Where" will rank street corners, not single docks. At 7 corners the
+  data shows two docks or two labels in use at the same time, and we
+  count each corner as one location:
+  Navy Pier · Wilton Ave & Diversey Pkwy · Halsted St & Fulton St ·
+  LaSalle St & Washington St · Wood St & Milwaukee Ave ·
+  Leavitt St & North Ave · Fort Dearborn Dr & 31st St.
+- Why: your team places material at a corner, and you can cover about
+  10 locations. Counting two docks at one corner separately could spend
+  two of those slots on one place, or split a busy corner so it drops
+  off the list.
+- What you'll see: if a recommended location is one of these corners,
+  we'll show how its trips split between the docks and whether it would
+  still make the list without merging. In the test design, a merged
+  corner stays one location in the same group.
+
+Next: analysis. Before measuring anything about days and times, we'll
+send you the definitions to agree (as you asked in ASK-04).
+
+Please reply "OK, corners" or tell us if you'd rather rank single
+docks. Nothing else needs a reply.
+```
 
 ## QA note
 *(First QA round of this stage also covers the Prepare addendum and the restored brief, as noted in their records.)*
