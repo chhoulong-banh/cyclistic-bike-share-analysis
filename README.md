@@ -12,7 +12,7 @@
 |---|---|
 | 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
-| 3 Process | 🟡 In progress (2026-12-09): reuse and verify (A); read-only check with the owner |
+| 3 Process | 🟡 In progress (2026-12-09): cleaning verified; station names standardised; cleaning audit drafted, QA next |
 | 4 Analyse | ⬜ Not started |
 | 5 Share | ⬜ Not started |
 | 6 Act | ⬜ Not started |
@@ -38,6 +38,7 @@
 | [`docs/project/change_register.md`](docs/project/change_register.md) | Anything not in the plan: nice-to-haves, hand-offs, changes | All |
 | [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
+| [`docs/3_process/cleaning_audit.md`](docs/3_process/cleaning_audit.md) | Cleaning audit: the case's Process deliverable | Process |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
 | [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Earlier notes, partly superseded; kept until Stage 3 replaces the sections scripts still cite | Prepare · Process |
@@ -49,6 +50,7 @@
 | [`scripts/06_station_name_evidence.sql`](scripts/06_station_name_evidence.sql) | Process: evidence (location, months) for each station-name merge | Process |
 | [`scripts/07_station_rename_evidence.sql`](scripts/07_station_rename_evidence.sql) | Process: stations renamed at the same dock, and 2024 spelling variants | Process |
 | [`scripts/08_station_name_map.sql`](scripts/08_station_name_map.sql) | Process: station-name mapping and the `analysis.trips` view (writes only to schema `analysis`) | Process |
+| [`scripts/09_process_trace.sql`](scripts/09_process_trace.sql) | Process: random rows traced to raw, removed trips by rider type, judgement-merge tests (read-only) | Process |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |

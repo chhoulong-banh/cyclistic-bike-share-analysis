@@ -1,0 +1,62 @@
+﻿File: scripts/09_process_trace.sql  ->  database: demo_db  (read-only)
+
+ride_id          | src_file                  | raw_rider | clean_rider | raw_bike      | raw_start               | clean_start                | raw_end                 | ride_length_min | day_of_week | weekday | raw_start_station             | start_station_std             | raw_end_station                | end_station_std               
+-----------------+---------------------------+-----------+-------------+---------------+-------------------------+----------------------------+-------------------------+-----------------+-------------+---------+-------------------------------+-------------------------------+--------------------------------+-------------------------------
+6F97D184E987B9E2 | 202507-divvy-tripdata.csv | member    | member      | classic_bike  | 2025-07-10 14:34:42.000 | 2025-07-10 14:34:42        | 2025-07-10 14:59:50.659 | 25.14           | 5           | Thu     | Franklin St & Lake St         | Franklin St & Lake St         | California Ave & Milwaukee Ave | California Ave & Milwaukee Ave
+EB30F74F2BA39294 | 202405-divvy-tripdata.csv | casual    | casual      | electric_bike | 2024-05-10 19:37:36     | 2024-05-10 19:37:36        | 2024-05-10 19:45:13     | 7.62            | 6           | Fri     | State St & Van Buren St       | State St & Van Buren St       | NULL                           | NULL                          
+F2BF7FCF59F9AE92 | 202508-divvy-tripdata.csv | casual    | casual      | electric_bike | 2025-08-30 10:51:46.634 | 2025-08-30 10:51:46.634000 | 2025-08-30 10:59:33.994 | 7.79            | 7           | Sat     | State St & 19th St            | State St & 19th St            | Michigan Ave & Madison St      | Michigan Ave & Madison St     
+88D6CB17E22F9479 | 202405-divvy-tripdata.csv | casual    | casual      | electric_bike | 2024-05-01 11:18:17     | 2024-05-01 11:18:17        | 2024-05-01 11:32:22     | 14.08           | 4           | Wed     | N Carpenter St & W Lake St    | N Carpenter St & W Lake St    | NULL                           | NULL                          
+8CF1DC84C68E1E7C | 202505-divvy-tripdata.csv | member    | member      | classic_bike  | 2025-05-27 18:22:51.179 | 2025-05-27 18:22:51.179000 | 2025-05-27 18:45:34.699 | 22.73           | 3           | Tue     | Lakeview Ave & Fullerton Pkwy | Lakeview Ave & Fullerton Pkwy | Streeter Dr & Grand Ave        | Navy Pier                     
+(5 rows)
+
+ride_id          | raw_start_station       | start_station_std | started_at                
+-----------------+-------------------------+-------------------+---------------------------
+4B7F1989074C9C3E | Streeter Dr & Grand Ave | Navy Pier         | 2025-07-02 14:47:04.410000
+(1 row)
+
+trip_year | member_casual | trips_removed
+----------+---------------+--------------
+2,024     | casual        | 27           
+2,024     | member        | 12           
+2,025     | casual        | 2            
+2,025     | member        | 1            
+(4 rows)
+
+name_key | standard_names | names
+---------+----------------+------
+(0 rows)
+
+removed_c2_c3_c8 | removed_by_view | kept     
+-----------------+-----------------+----------
+83,704           | 2               | 1,915,754
+(1 row)
+
+canonical_name             | raw_name                    | first_month | last_month | starts_2025 | station_ids              
+---------------------------+-----------------------------+-------------+------------+-------------+--------------------------
+Fort Dearborn Dr & 31st St | Fort Dearborn Dr & 31st St* | 2025-01-01  | 2025-12-01 | 4,079       | chargingstx06, CHI02026  
+Fort Dearborn Dr & 31st St | Fort Dearborn Dr & 31st St  | 2025-01-01  | 2025-12-01 | 1,607       | CHI00222, TA1307000048   
+Halsted St & Fulton St     | Halsted St & Fulton St      | 2025-01-01  | 2025-12-01 | 13,770      | 23003, CHI01880, CHI02118
+Halsted St & Fulton St     | Fulton Market               | 2025-09-01  | 2025-12-01 | 3,731       | CHI01880                 
+LaSalle St & Washington St | LaSalle St & Washington St  | 2025-01-01  | 2025-12-01 | 6,737       | 13006, CHI01666, CHI02101
+LaSalle St & Washington St | LaSalle St & Calhoun Pl     | 2025-08-01  | 2025-12-01 | 1,920       | CHI01666                 
+LaSalle St & Washington St | Lasalle St & Washington St  | 2025-08-01  | 2025-08-01 | 11          | CHI02101                 
+Leavitt St & North Ave     | Leavitt St & North Ave      | 2025-01-01  | 2025-12-01 | 5,257       | CHI00428, TA1308000005   
+Leavitt St & North Ave     | Leavitt St/North Ave        | 2025-01-01  | 2025-09-01 | 1,888       | CHI00649, PI00003        
+Navy Pier                  | Navy Pier                   | 2025-07-01  | 2025-12-01 | 34,535      | CHI01747                 
+Navy Pier                  | Streeter Dr & Grand Ave     | 2025-01-01  | 2025-07-01 | 29,575      | 13022, CHI01747          
+Navy Pier                  | Streeter Dr/Grand Ave       | 2025-01-01  | 2025-07-01 | 3,487       | CHI00588, PI00002        
+Navy Pier                  | NAVY PIER                   | 2025-07-01  | 2025-07-01 | 171         | CHI01747                 
+Wilton Ave & Diversey Pkwy | Wilton Ave & Diversey Pkwy  | 2025-01-01  | 2025-12-01 | 10,745      | CHI00226, TA1306000014   
+Wilton Ave & Diversey Pkwy | Wilton Ave & Diversey Pkwy* | 2025-01-01  | 2025-12-01 | 5,005       | chargingstx2, CHI02052   
+Wood St & Milwaukee Ave    | Wood St & Milwaukee Ave     | 2025-01-01  | 2025-12-01 | 8,375       | 13221, CHI00329, CHI02119
+Wood St & Milwaukee Ave    | Wood St & Beach Ave         | 2025-09-01  | 2025-12-01 | 2,977       | CHI00329                 
+Wood St & Milwaukee Ave    | Wood St & Milwaukee Ave*    | 2025-02-01  | 2025-02-01 | 106         | 13221                    
+(18 rows)
+
+station               | trip_ends | median_lat | median_lng | first_month | last_month | status                                                
+----------------------+-----------+------------+------------+-------------+------------+-------------------------------------------------------
+Hastings LWS          | 796       | 41.86352   | -87.67975  | 2025-06-01  | 2025-10-01 | C3 length outside 1 min - 24 h, kept                  
+Hastings St Depot LWS | 93        | 41.86352   | -87.67975  | 2025-10-01  | 2025-12-01 | C3 length outside 1 min - 24 h, C8 operational station
+NEW HASTINGS          | 45        | 41.86361   | -87.67976  | 2024-03-01  | 2025-03-01 | C3 length outside 1 min - 24 h, kept                  
+(3 rows)
+

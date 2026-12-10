@@ -125,13 +125,121 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 **Changes:** plan rule 12 now requires listing alternative explanations before any evidence or check script and covering them in one run where possible (all years, positions as well as names, unusual characters); text cleaning checks the actual characters, not the printed text; each owner run is stated against the stage's planned time.
 **Course 4 "fix the source":** the renames come from the publisher and can't be fixed at source; the cleaning audit will say that station names change without notice, so the campaign team checks names on the ground (a feedback note, within scope).
 
+## Step 3.10 — cleaning audit drafted (2026-12-10)
+`docs/3_process/cleaning_audit.md`, organised by the case's five Process questions.
+**Rule 12 mapping (shown to the owner with the output):**
+| Course / case item | Section |
+|---|---|
+| What tools, and why? (case); spreadsheets vs SQL (course 4) | §1 |
+| Data integrity ensured? (case); data constraints (course 4) | §2 |
+| Cleaning steps (case); dirty data types: duplicate, incomplete, inconsistent (course 4) | §3 A–B |
+| Transform the data: `ride_length`, `day_of_week` (case steps 6–7) | §3 C |
+| Effect by rider type (plan done-definition) | §4 |
+| How verified clean? (case); verification checklist (course 4) | §5 |
+| Documented? (case); changelog fields (course 4) | §6 |
+| Fix the source; feedback (course 4) | §7 |
+| Review the goal; fit for purpose (course 4, plan) | §8 |
+| Data life cycle: manage (course 1) | §2, §6 (raw never changed; versions) |
+**Rule 14:** 10,983,564 − 42 = 10,983,522 recomputed; percentages in §4 from the rule log figures. **Alternative explanations (rule 12)** were listed for the station work in steps 3.4–3.6.
+
+## Step 3.11 — fixes for QA note 1: Process (Data Analyst, 2026-12-10)
+- **Alternative explanations listed first (rule 12):** a concurrent name pair may be one dock with two labels, or two docks at one corner → tested by station IDs per name in the same months (09 S1). A depot-like name may be a customer station → tested by position (09 S2). A random trace can miss a mapping error → one renamed-station trip traced on purpose (09 T2).
+- **Side effects (rule 13, repository-wide search):** script 08's map table is now cleared and refilled on every run (schema `analysis` only); its kind counts change (spelling 17 → 14, same position 3 → 6) and nothing else reads `kind`. Script 09 is read-only. The cleaning audit and the Prepare addendum change wording only; no figure changes until 09 runs.
+- **Distance threshold [A]:** one rule for every merge: names merge only when their median classic-bike start positions are within 75 m (the widest judgement merge, Fort Dearborn, is 53 m; a Chicago block is about 100 m, so 75 m stays at one corner). 07's 30 m was a search radius for finding candidates, not a merge rule; the older 200 m rule is retired.
+- **A1 inputs fixed now, before Analyse sees any share:** R = 2025 casual trips removed by data-quality rules (C2, C3, C8) **plus** the casual trips among the 42 removed by the view (they are operational, like C8); C1 e-scooters are a scope exclusion and are not counted. Source: 09 T5.
+- **Runs for the owner:** re-run 08 (run 3, read-write, schema `analysis`), then run 09 (read-only).
+
 ## Packages and replies
 *(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
 
 ## QA note
 *(First QA round of this stage also covers the Prepare addendum and the restored brief, as noted in their records.)*
 
+### QA note 1: Process (2026-12-10, word for word)
+
+**QA note 1: Process**
+
+I read the plan sections, the stage record, the cleaning audit, scripts 05–08 and all their exports, plus the case study's Process section and courses 4, 3 and 1 from your folders. I edited no files.
+
+**Checked**
+- **Reconciliation, total and per rider type, for the clean table.** It's exact:
+  - 11,413,562 − (144,337 + 211 + 285,316 + 134) = 10,983,564;
+  - casual 4,151,155 − 236,754 = 3,914,401; member 7,262,407 − 193,244 = 7,069,163;
+  - the year totals in 05 Q4 also add up to 10,983,564.
+- **§4 percentages.** All recomputed and correct: e-scooters 2.05% and 0.81%, length rule 3.65% and 1.84%, net −5.70% and −2.66%. The ratio is 2.14, so "about twice the member rate" holds.
+- **Other figures traced:**
+  - the 26,845 spelling-variant total, re-summed from the 18 groups in 05 Q7;
+  - 38 decisions split 17 / 11 / 6 / 3 / 1, 42 trips removed by the view, and 2,027 → 1,988 names (08 run 2, M1–M4);
+  - 11 names with extra spaces affecting 46,507 trips;
+  - the distances and months behind each merge, from 06 E2 and 07 R1.
+- **Case Process roadmap.** All five guiding questions and all four key tasks are covered, including the two columns the case adds, `ride_length` and `day_of_week` (1 = Sunday).
+- **Course 4.** All 12 verification checklist items and "review the goal" are covered. The changelog has the course's fields (what, date, who made it, who approved it, version, reason) in date order.
+- **Plan rule 6.** Script 08 writes only to schema `analysis` and only reads `clean.trips`. The runner commits once at the end and rolls back on any error, so the run is one transaction.
+
+**Failed**
+1. **Plan step 3.5 isn't met yet: the 5 random rows haven't been traced, and the reconciliation stops before the analysis view.**
+   - *Random rows:* the cleaning audit points to a check from 2026-12-01. That check predates the station-name mapping, its output isn't saved in `exports/`, and only two example rows survive as a comment in the SQL file. I can't query the database, so this step needs a run by you.
+   - *The analysis view:* the 42 trips it removes aren't split by rider type ("not split" in §4). But §2 says the data reconciles "in total and per rider type", so §2 and §4 contradict each other, and step 3.5 requires the split.
+   - *Fix:* the Data Analyst adds one read-only script. It should cover:
+     - 5 random rows of `analysis.trips` shown next to their `raw.trips` row (rider type, bike type, start and end times, ride length, day of week, raw station names and standard names);
+     - one hand-picked trip at a renamed station, to show the name mapping working;
+     - the 42 removed trips split by rider type;
+     - the course 4 check that a fixed misspelling is gone: no name key that still has more than one standard name. Expected: 0.
+2. **The judgement merges are understated: there are 7, not 3 (§3B, §8, script 08).** Four more names are used concurrently at the same corner but are classed as plain spelling variants, with no [A]:
+
+   | Name pair | Distance | Usage in 2025 (classic-bike starts are the base for each count) |
+   |---|---|---|
+   | Wilton Ave & Diversey Pkwy, with and without "*" | 0 m | both all year: 10,745 and 5,005 starts |
+   | Fort Dearborn Dr & 31st St, with and without "*" | 53 m | both all year: 4,079 and 1,607 starts |
+   | Leavitt St & North Ave vs Leavitt St/North Ave | 16 m | overlapping January–September |
+   | Streeter Dr & Grand Ave vs Streeter Dr/Grand Ave | 32 m | overlapping January–July, 3,487 starts |
+
+   - *Inconsistent cut-offs:* Fort Dearborn is also further apart than the 30 m the analysts set for renames in 07, while 06 cited the older 200 m rule. The project uses two distance thresholds without saying which applies where.
+   - *Why it matters:* Streeter Dr/Navy Pier is the busiest station and Wilton is a large one, so these merges can move Where rankings. The audit tells the reader that only 3 small merges involve judgement.
+   - *Fix:* reclassify these as "same corner, concurrent [A]", state one distance threshold with its reason, and give §8 the right count.
+3. **The three "same position, concurrent" merges: defensible, but the cheap test hasn't been run.**
+   - *For merging:*
+     - both names have exactly the same recorded coordinates;
+     - a campaign is placed at a corner, not a single dock;
+     - the volumes are small (983, 979 and 884 classic-bike starts across the two years), so they're unlikely to change the top 20 [A].
+   - *Against:* steady use of both names over 4–5 months fits two docks at one corner just as well as one dock with two labels.
+   - *The test:* within the same months, do both names carry the same `start_station_id`? Station IDs were re-coded in 2025, but comparing them within the same months is still valid. The same ID would mean one dock with two labels; different IDs would mean two docks. Plan rule 12 asks for alternative explanations to be covered; this one costs a single query.
+   - *Fix:* add this query to the script in item 1, then keep the [A] or drop it depending on the result.
+4. **The NEW HASTINGS exclusion is acceptable, but §7 overstates it.** The only evidence is the name (compare "Hastings St Depot LWS", which C8 already excludes) and a count of 42 trips. There's no position, bike-type or month check. Because 42 trips is under 0.001%, excluding it as [A] is fine. But §7 calls it "the depot name 'NEW HASTINGS'", stated as fact.
+   - *Fix:* write "a depot-like name [A]" in §7.
+   - *Optional:* add one position check against the depot to the script in item 1.
+5. **The Prepare addendum misuses three course terms and makes one false claim.**
+   - *"One wide table":* course 3 uses "wide data" for one subject per row, and §2 of the same record calls this data long [A]. Fix: say "one flat, denormalised table".
+   - *Foreign key:* course 3 defines a foreign key as a field that is a primary key in another table, so the other table must hold every value. `ref.station_map` lists only a few stations, so it isn't one. `analysis.station_names` does hold every stored name and is the correct example. The same misuse appears in script 08's header.
+   - *GDPR:* "not applicable: the data is from the United States [E]". The data's country of origin isn't the test; GDPR applies to people in the EU. This is also a legal judgement, so it should be [A]. The sound basis is that there's no rider identifier or personal field. Note that trip start and end points with times can in principle identify a person, which is why the licence bans correlating the data with customers. If a law is named at all, Australia's Privacy Act is more relevant to you than GDPR.
+   - *Life cycle "Plan … rules fixed before any query [E]":* this is false. The data was downloaded on 29 November, checked and cleaned on 30 November, and validated on 1 December, all before the brief of 9 December; earlier exploration happened too (the Ask disclosure). Fix: "the brief fixed the rules before this project's analysis queries; capture and cleaning came earlier (disclosure)".
+   - *Figures:* none changed; the addendum only adds text.
+
+**Not blocking**
+- §8 says Who "uses day, hour and length only", but the round-trip check A2 compares standard station names. Merging numbered docks turns some trips into round trips. The effect is tiny, but the verdict should mention it.
+- A1 needs the casual trips removed and kept in **2025 only**. The rule log isn't split by year, and §4 says "A1 uses this" without saying where the 2025 split will come from, or whether the 42 count as removed. Name that now, so Analyse doesn't decide it after seeing the share.
+- Script 08's map table is upserted, never cleared, so a decision deleted from the script would stay in the database. Either clear the table first, inside schema `analysis`, or drop the "re-run safe" claim for removals.
+- "External data" in §3 should carry the same two framings as the "Reliable" row: external in reality, internal inside the story.
+
+**Verdict: FIX FIRST.**
+- Item 1 blocks the stage exit: step 3.5 can't pass until the trace-back and the per-rider-type split are run and saved.
+- Item 2 changes what the audit tells the reader about Where.
+- Items 3–5 are wording fixes plus one extra query, which can go in the same read-only script as item 1, so it's one run for you.
+
 ## Routine fixes
+Fixes for QA note 1: Process (2026-12-10). Re-check due as QA note 2: Process, after the owner runs 08 (run 3) and 09.
+
+| QA item | Fix | Where |
+|---|---|---|
+| 1 Step 3.5 trace and split | New read-only script: T1 5 random rows vs raw, T2 renamed-station trip, T3 the 42 removed trips by year and rider type, T4 name keys with more than one standard name (expected 0) | `scripts/09_process_trace.sql`; audit §4, §5 after the run |
+| 2 Judgement merges 7, not 3 | Wilton, Fort Dearborn, Leavitt reclassified `same position, concurrent` [A]; Streeter "/" label noted as concurrent [A] in the Navy Pier row; one 75 m merge threshold stated (kind label kept as `same position` because the table's CHECK list already has it; QA's "same corner" means the same) | script 08 header and map rows; audit §3B, §8 |
+| 3 Concurrent-name test | Station IDs per name in the same months, 2025 (09 S1); [A] kept or dropped after the run | `scripts/09_process_trace.sql`; audit §3B |
+| 4 NEW HASTINGS wording | "a depot-like name [A]"; optional position check added (09 S2) | audit §7; script 09 |
+| 5 Prepare addendum terms | "flat, denormalised table"; FK example `analysis.station_names`; GDPR basis [A] with identifiability and Privacy Act note; life-cycle Plan wording corrected | `docs/2_prepare/data_source.md` addendum; script 08 header |
+| Not blocking: Who verdict | §8 notes that A2 round trips use standard names | audit §8 |
+| Not blocking: A1 source | 2025 split named now (09 T5); the 42 count as removed | audit §4; step 3.11 |
+| Not blocking: map never cleared | `DELETE FROM analysis.station_name_map` before the insert | script 08 |
+| Not blocking: external data | both framings stated | `data_source.md` §3 |
 
 ## Material issues
 

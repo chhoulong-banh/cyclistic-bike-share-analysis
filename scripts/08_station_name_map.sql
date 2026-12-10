@@ -12,9 +12,13 @@
                (plan §7 rule 6). One transaction: if anything fails, nothing is kept.
  Requires:     05, 06, 07 run (evidence: exports/06_station_name_evidence.txt, 07_station_rename_evidence.txt)
  Run order:    after 07; before any analysis script
- Re-run safe:  yes (IF NOT EXISTS / OR REPLACE / ON CONFLICT DO UPDATE)
+ Re-run safe:  yes (the map is cleared and refilled on every run, so a decision removed here leaves the database)
  Course link:  course 4: TRIM, inconsistent strings, changelog (each row: what, why, evidence, date,
-               who decided); course 3: foreign key (trips join to the map on a station key)
+               who decided); course 3: foreign key (trip station names reference analysis.station_names.raw_name,
+               which holds every stored name)
+ Merge distance [A]: two names are one place only if their docks are within 75 m (all accepted merges are
+               0-72 m; a street corner's docks lie within about 75 m, the next corner is further). 07's 30 m was a
+               search radius for renames, not a merge threshold; the older 200 m rule is not used.
  Result recorded in: docs/3_process/cleaning_audit.md, on <run date>
 */
 
@@ -44,13 +48,14 @@ CREATE TABLE IF NOT EXISTS analysis.station_name_map (
     decided_on      DATE NOT NULL
 );
 
+DELETE FROM analysis.station_name_map;  -- cleared and refilled on every run (schema analysis only)
 INSERT INTO analysis.station_name_map
     (name_key, canonical_name, action, kind, reason, evidence, decided_by, decided_on)
 VALUES
     -- Spelling variants: same dock (0–72 m), case, '/' or '*' only -> most-used spelling, '*' dropped
     ('SOUTHPORT AVE & WAVELAND AVE',   'Southport Ave & Waveland Ave',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('SHEFFIELD AVE & FULLERTON AVE',  'Sheffield Ave & Fullerton Ave',  'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
-    ('WILTON AVE & DIVERSEY PKWY',     'Wilton Ave & Diversey Pkwy',     'map', 'spelling', 'Same position; both labels used all year (possibly two docks at one corner)', '06 E2: 0 m; 07 R2', 'Senior Data Analyst', '2026-12-10'),
+    ('WILTON AVE & DIVERSEY PKWY',     'Wilton Ave & Diversey Pkwy',     'map', 'same position, concurrent', '[A] Same position; both labels used all year (possibly two docks at one corner); one place for a campaign', '06 E2: 0 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
     ('LOOMIS ST & LEXINGTON ST',       'Loomis St & Lexington St',       'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('FRANKLIN ST & CHICAGO AVE',      'Franklin St & Chicago Ave',      'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('SHEFFIELD AVE & KINGSBURY ST',   'Sheffield Ave & Kingsbury St',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
@@ -61,12 +66,12 @@ VALUES
     ('WOOD ST & MILWAUKEE AVE',        'Wood St & Milwaukee Ave',        'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('ROCKWELL ST & ARCHER AVE\T',     'Rockwell St & Archer Ave',       'map', 'spelling', 'Stored name ends in the literal characters "\\t"; same dock (renamed Oct 2024)', '07 R1: 0 m; 08 first run M4 (1,989 vs 1,988 expected)', 'Senior Data Analyst', '2026-12-10'),
     ('MILWAUKEE AVE & WABANSIA AVE',   'Milwaukee Ave & Wabansia Ave',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
-    ('LEAVITT ST & NORTH AVE',         'Leavitt St & North Ave',         'map', 'spelling', 'Same dock; "/" vs "&"', '06 E2: 16 m; 07 R2', 'Senior Data Analyst', '2026-12-10'),
+    ('LEAVITT ST & NORTH AVE',         'Leavitt St & North Ave',         'map', 'same position, concurrent', '[A] "/" vs "&"; both labels used Jan–Sep 2025; one place for a campaign', '06 E2: 16 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
     ('LASALLE ST & WASHINGTON ST',     'LaSalle St & Washington St',     'map', 'spelling', 'Same dock; letter case', '06 E2: 72 m, Aug 2025 only', 'Senior Data Analyst', '2026-12-10'),
     ('WENTWORTH AVE & CERMAK RD',      'Wentworth Ave & Cermak Rd',      'map', 'spelling', 'Same dock; "*" label replaced plain name in Feb 2025', '06 E2: 15 m; 07 R2', 'Senior Data Analyst', '2026-12-10'),
-    ('FORT DEARBORN DR & 31ST ST',     'Fort Dearborn Dr & 31st St',     'map', 'spelling', 'Same corner; both labels used all year (possibly two docks)', '06 E2: 53 m; 07 R2', 'Senior Data Analyst', '2026-12-10'),
+    ('FORT DEARBORN DR & 31ST ST',     'Fort Dearborn Dr & 31st St',     'map', 'same position, concurrent', '[A] Same corner (53 m); both labels used all year (possibly two docks); one place for a campaign', '06 E2: 53 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
     -- Renames: every name -> the name in use in December 2025
-    ('STREETER DR & GRAND AVE',        'Navy Pier',                      'map', 'rename', 'Renamed Navy Pier in July 2025; "/" spelling is the same dock', '06 E2 + 07 R1: 0 m; switch Jul 2025', 'Senior Data Analyst', '2026-12-10'),
+    ('STREETER DR & GRAND AVE',        'Navy Pier',                      'map', 'rename', 'Renamed Navy Pier in July 2025. [A] the "/" label (32 m) was used alongside it Jan–Jul 2025: one place for a campaign', '06 E2 + 07 R1: 0 m; switch Jul 2025', 'Senior Data Analyst', '2026-12-10'),
     ('NAVY PIER',                      'Navy Pier',                      'map', 'rename', 'Current name (letter-case variant included)', '06 E2 + 07 R1: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('BUCKINGHAM FOUNTAIN',            'Michigan Ave & 11th St',         'map', 'rename', 'Renamed in November 2025', '07 R1: 0 m; switch Nov 2025', 'Senior Data Analyst', '2026-12-10'),
     ('MUSEUM OF SCIENCE AND INDUSTRY', 'Griffin Museum of Science and Industry', 'map', 'rename', 'Renamed in May 2024', '07 R1: 0 m; switch May 2024', 'Senior Data Analyst', '2026-12-10'),
@@ -135,7 +140,7 @@ LEFT JOIN analysis.station_names n ON n.name_key = m.name_key
 GROUP BY m.name_key, m.kind
 ORDER BY stored_names_matching, m.name_key;
 
--- M2. Rows in the map by kind. Expected: numbered dock 6 · operational 1 · rename 11 · same position 3 · spelling 17
+-- M2. Rows in the map by kind. Expected: numbered dock 6 · operational 1 · rename 11 · same position 6 · spelling 14
 SELECT kind, action, COUNT(*) AS keys FROM analysis.station_name_map GROUP BY 1, 2 ORDER BY 1;
 
 -- M3. Trips removed by the view (operational names). Expected: at most 42 (06 E1: 42 trip ends)
