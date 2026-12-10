@@ -39,6 +39,7 @@
 | [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
 | [`docs/3_process/cleaning_audit.md`](docs/3_process/cleaning_audit.md) | Cleaning audit: the case's Process deliverable | Process |
+| [`docs/4_analyse/results.md`](docs/4_analyse/results.md) | Results: rules applied, casual vs member comparison, draft recommendations | Analyse |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |

@@ -108,6 +108,10 @@ Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask pr
 - T4 [E]: all 10 corners have 4 or 5 of the picked slots in their own top 10 (Canal St & Madison St 4, Theater on the Lake 4, all others 5) → **no exceptions to the common rota**. Own top slot is Fri 15–18 at 8 corners, Wed 15–18 at Canal St & Madison St, Mon 12–15 at Shedd Aquarium. Run 1's five values match (4, 5, 5, 5, 5).
 - Count: 4 owner runs, sitting 1 of 2 planned. All rule scripts done; next: `docs/4_analyse/results.md` (no database work).
 
+### Step 4.3 — results drafted (Senior Data Analyst, 2026-12-10; `docs/4_analyse/results.md`)
+**Rule 12 mapping:** case Analyze questions (table at the end of results); deliverable "summary of your analysis" = results summary and §1–§6; course 5 calculations and check-and-recheck (every figure cites its query; derived figures show parts); plan step 4.3 (rules applied as frozen, comparison with members, close calls, source lines); plan §3 note (draft recommendations at stage end, §8); plan §8 standards (trip labels, denominators, footer).
+**Rule 14 wording check, done before showing:** every [E] matched to its output line; corrected three while checking: "busiest block on every weekday" re-cited to 14 T2 (T6 has totals only); "downtown and Near North" and "visitor sites" tagged [A] (area labels are judgement). Superlatives checked: "quietest usable blocks" (14 T2 ranks 21–25 all 06–09); "most summer-heavy" (three groups compared, 12 N2 derived).
+
 ## Packages and replies
 
 ### ANALYSE-01 — analyst team → Lily (revised after QA notes 1–2: Analyse, 2026-12-10; QA PASS; sent 2026-12-10)
@@ -311,6 +315,124 @@ Verdict: PASS. ANALYSE-01 can go to Lily once the city-wide fallback is reworded
 |---|---|
 | City-wide fallback | Package: "all target-group trip starts city-wide" → "all target-group visits (trip starts and ends) city-wide" |
 | Zero/low-visit guard | For the days-and-times script (not the package): locations with 0 target-group visits in usable slots in the launch season are dropped and reported; each location's visit count shown beside its share |
+
+### QA note 3: Analyse (2026-12-10, word for word; relayed by the owner)
+
+**QA note 3: Analyse**
+
+I read the plan in full (unchanged since my last full read), the Analyse stage record, the brief's rules and A1–A5, the accepted ANALYSE-01 rule, `results.md`, scripts 10–14 and their exports. I edited no files.
+
+**Checked**
+- **Totals reconcile with Process.** The analysis view has 10,982,861 trips (10 D4), and 2025 casual trips total 1,915,675 (10 D1, 11 W1). The eight W5 breakdown rows add up to 1,915,675.
+- **Who, A1 and A2, applied as frozen.**
+  - The everyday-style share is 837,991 ÷ 1,915,675 = 43.74%, and 2024 is 42.73%. Both are above 30%, so the target group is everyday-style.
+  - *A1:* the band is max(4.19, 3) and the share is 13.74 points from 30, so it's not a close call.
+  - *A2:* 531,511 ÷ 1,310,000 = 40.57%, on the same side of 30%, so not a close call either.
+  - *Second-method check (W4):* the 76 trips just over 30 minutes are explained correctly. Stored lengths are rounded to 0.01 minute, so these trips are up to 0.3 seconds over, and they make up 0.009% of the group.
+- **When, A3, applied as frozen.**
+  - 2025: 167,988 ÷ 364,912 = 0.460, so summer. 2024 is 0.5003, on the other side, so it's a close call, and it's reported. I re-summed the monthly figures in 12 N2 to get these numbers.
+  - "Mostly May" is correct: May fell by 16,679 trips, more than the whole net drop in spring.
+  - Member and leisure-style ratios: 0.623 and 0.359.
+- **Where, A4–A5, applied as frozen.**
+  - Start-station coverage is 79.82%, above 60%, so stations are used, not areas.
+  - Script 13 uses RANK, counts a round trip once, and applies the tie rule. All 10 corners rank in the 2024 top 14.
+  - The P7 parts reconcile: 668,847 + 647,072 − 28,399 = 1,287,520.
+  - Change register #9: Navy Pier's main dock alone still ranks first in both years.
+- **Days and times, applied as accepted in ANALYSE-01.**
+  - Script 14 uses only the 25 usable slots, weights corners equally, skips corners with no visits, counts visits by start and end time, uses summer only, and checks against 2024.
+  - The summer visits per corner add up to 71,390. So do the totals by block and the totals by day. The 25 slot shares add up to 100.01%.
+  - The picked slots total 34.54%, against a cutoff of 40% (2 × 5/25). The average of the per-corner shares in T4 is also 34.54%.
+  - "15:00–18:00 is the busiest block on each weekday" is true for all five weekdays.
+- **Descriptives.** The medians, means, weekend shares (37.1% vs 23.3%; 2024: 38.0% vs 24.1%) and busiest days match 10 D1–D3.
+
+**Failed**
+1. **Days and times: the rule-3 outcome isn't applied as frozen (material).**
+   - *What the accepted rule says:* if the picked slots fall below the cutoff, "we'll say activity is too even for timing to matter much, and timing becomes your team's choice".
+   - *What `results.md` does instead:*
+     - it replaces that conclusion with "That is not evidence that timing cannot matter";
+     - the summary's "Answer" column still gives the slots as the answer;
+     - draft recommendation 3 says "staff … as a starting rota".
+   - *Why it matters:* this reinterprets a rule Lily accepted after its result is known, which is exactly what plan rule 8 and the Ask process exist to prevent.
+   - *Fix:* state the frozen outcome: timing is the campaign team's choice. The slots can then be offered as information ("busiest stable slots, if the team wants a starting point"). If the analysts now think the cutoff was wrong, that's a change for Lily to decide, not a rewording.
+2. **"Weekday 15:00–18:00" includes Tuesday, which wasn't picked.** The picked slots are Monday, Wednesday, Thursday and Friday 15:00–18:00, plus Friday 12:00–15:00. Tuesday 15–18 ranks 6th (5.84%). The summary and draft recommendation 3 both say "weekday 15:00–18:00", which a campaign team would read as all five days. Plan rule 14 requires every generalisation to match its output line.
+3. **Draft recommendation 2 leans on the close call more than the rule allows, and one claim is unsupported.**
+   - *Leaning on the close call:* "Spring is defensible on 2024's figures" invites overriding A3, which says 2025 decides. The close call is already reported. If Lily does choose spring, the days-and-times rule must be re-run for spring, because it uses the launch season, and the recommendation doesn't say so.
+   - *Unsupported claim:* "The test design does not depend on the season" isn't supported. A6's baseline period ends the day before launch, so a spring launch puts the baseline in winter, when casual activity is low. That affects the eligible riders and how much the test can detect.
+   - *Fix:* drop or correct that claim, and add the re-run condition.
+4. **§1 claims more than the data shows.** "Everyday-style casual trips look like the core of member riding, which is Lily's starting belief" stretches the evidence.
+   - The 63.34% (W6) shows that most member trips fit the same *trip pattern*.
+   - Lily's belief is that these riders are a *promising audience to convert*, which trip data can't show.
+   - Fix: "shares the main member trip pattern (63.34% of member trips); whether these riders convert is for the test".
+5. **"Only Navy Pier is a merged corner" is wider than P5 shows.** P5 covers only the 7 judgement merges in change register #9. Kingsbury St & Kinzie St, also on the list, includes the two numbered docks merged in December 2025. Fix: "Navy Pier is the only one of the 7 judgement-merged corners on the list".
+
+**Not blocking**
+- *Member comparison:* rule 4 of ANALYSE-01 promised "the same slots for trips labelled member". T5 gives members' own top 10 instead, across all member trips, which can include weekends, while the target group is weekday-only by definition. Either show members' shares in the 5 picked slots, or say the comparison isn't like for like.
+- *Possible coincidence in A2:* the denominator is exactly 1,310,000. That's possible, but a count ending in four zeros happens about once in 10,000. One hand trace (plan rule 14) would rule out a display problem.
+- *Coverage wording:* "mostly e-bikes" understates it. Classic bikes always have a start station (Prepare R8), so every trip missing a start station here is an e-bike.
+
+**Verdict: FIX FIRST.**
+- Item 1 is material: it changes what Lily is told about timing.
+- Items 2–5 are wording fixes, and no figure changes.
+
+Every figure traces and reconciles, and scripts 10–14 compute what they claim. Once the analyst team records these fixes in the stage record, ANALYSE-02 can go to Lily without another QA round. If item 1 instead leads to proposing a different cutoff, that proposal goes to Lily as a change before anything is presented as a timing recommendation.
+
+### Fixes made after QA note 3: Analyse (Senior Data Analyst, 2026-12-10)
+Backup: `private/backups/2026-12-10/results_before_qa3.md`. No figure changed; no cutoff proposed to change, so no further QA round (QA note 3, owner instruction).
+| QA item | Fix in `results.md` |
+|---|---|
+| 1 Rule-3 outcome not as frozen (material) | Summary, §4 and draft recommendation 3 now state the accepted outcome: activity too even for timing to matter much; **timing is the campaign team's choice**. The five slots are information only ("busiest stable slots, if the team wants a starting point"). "Not evidence that timing cannot matter" and "starting rota" removed. **Lesson (for the reflection):** I re-worded a frozen outcome after seeing the result, using Lily's nice-to-have as cover; her nice-to-have asked for a distinction in wording, not a different conclusion |
+| 2 "Weekday 15:00–18:00" includes Tuesday | Days named: Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00; Tuesday 15–18 noted as rank 6 |
+| 3 Recommendation 2 leans on the close call; unsupported claim | "Spring is defensible" and "test design does not depend on the season" removed; added: if Lily chooses spring, days and times are re-run for spring and the A6 baseline falls in winter |
+| 4 §1 overclaims | "Shares the main member trip pattern (63.34% of member trips); whether these riders convert is for the test" |
+| 5 "Only Navy Pier is a merged corner" | "Navy Pier is the only one of the 7 judgement-merged corners on the list"; Kingsbury's numbered-dock merge named |
+| Not blocking: member comparison | Stated as not like for like and that ANALYSE-01 rule 4's "same slots" comparison was not given; not re-run (information only, cannot change the outcome; rule 15) |
+| Not blocking: A2 denominator 1,310,000 | Not re-run (rule 15): A2 would fall below 30% only if the denominator exceeded 1,771,000 (531,511 ÷ 0.30), 35% above the printed figure; recorded as unverified [U] in §1 |
+| Not blocking: coverage wording | "All e-bike trips (classic bikes always record a start station, Prepare R8)" in §3 and limit 4 |
+
+### ANALYSE-02 — analyst team → Lily (prepared 2026-12-10; after QA note 3 fixes)
+Cover note below, followed by `results.md` as of the same date (without status line and footer).
+```
+ANALYSE-02: findings and draft recommendations for your review
+
+Lily, the analysis is done. Every rule was applied exactly as you
+accepted it at Ask and in ANALYSE-01; no threshold was changed after
+seeing a result. Our QA Analyst traced every figure to saved outputs
+and checked each rule; their fixes are made. The full results follow
+in this message.
+
+In one minute
+- Who: everyday-style trips (short weekday daytime trips) are 43.74%
+  of 2025 casual trips (2024: 42.73%). Above 30%, not a close call.
+  They are your first audience, as you expected. They share the main
+  member trip pattern; whether these riders convert is for the test.
+- When: summer (June-August). Close call: 2025 says summer (0.460),
+  2024 would have said spring (0.5003). The rule lets 2025 decide.
+- Where: 10 corners, stable across both years, led by Navy Pier.
+  7 of the 10 are lakefront or visitor sites; only 2 are among
+  members' busiest corners.
+- Days and times: activity is too even for timing to matter much
+  (the five busiest stable slots hold 34.54% of visits; the cutoff was
+  40%). So, as the rule says, timing is your team's choice. If they
+  want a starting point: Monday, Wednesday, Thursday and Friday
+  15:00-18:00, and Friday 12:00-15:00.
+
+Two decisions for you
+A. Visitor sites. The trip pattern you chose also picks up short
+   weekday trips at visitor sites, so the shortlist may reach many
+   visitors. The rule's answer stands. Your option, for the test
+   design in the final stage: include commuter-type corners (for
+   example Kingsbury St & Kinzie St, Canal St & Madison St) in the
+   pool for the random draw, so the test can show whether conversion
+   differs between the two kinds of site. Include them, or keep the
+   pool to the busiest stable corners?
+B. Launch season. Do you accept summer? If you choose spring instead,
+   we re-run days and times for spring, and the test's baseline would
+   fall in winter, when fewer riders are eligible.
+
+Please reply in your standard format, labelled "ANALYSE-02 reply",
+with answers to A and B.
+=== RESULTS ===
+```
 
 ## Routine fixes
 
