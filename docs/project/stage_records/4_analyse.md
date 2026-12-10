@@ -637,7 +637,7 @@ No further QA round (QA note 4; owner instruction).
 6. **Repeat slip, same evening:** the analyst again tried to commit when the owner said "we can go", not "commit"; the permission classifier blocked it again. Rule 4 means an explicit "commit".
 
 ## Owner notes
-Asked 2026-12-10; awaiting the owner (recorded as "none" if skipped).
+None (owner, 2026-12-10). Goal check item 5 (owner's own skill) stays open: corrective moves to booking the 5-minute run-through before Share closes.
 
 ## Stage close-out checklist (plan §4)
 - [x] Course and case deliverables for this stage mapped and met (§3.0): mapping table and results' final table
