@@ -112,6 +112,24 @@ Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask pr
 **Rule 12 mapping:** case Analyze questions (table at the end of results); deliverable "summary of your analysis" = results summary and §1–§6; course 5 calculations and check-and-recheck (every figure cites its query; derived figures show parts); plan step 4.3 (rules applied as frozen, comparison with members, close calls, source lines); plan §3 note (draft recommendations at stage end, §8); plan §8 standards (trip labels, denominators, footer).
 **Rule 14 wording check, done before showing:** every [E] matched to its output line; corrected three while checking: "busiest block on every weekday" re-cited to 14 T2 (T6 has totals only); "downtown and Near North" and "visitor sites" tagged [A] (area labels are judgement). Superlatives checked: "quietest usable blocks" (14 T2 ranks 21–25 all 06–09); "most summer-heavy" (three groups compared, 12 N2 derived).
 
+### Step 4.4a — progress review against the plan (Senior Data Analyst, 2026-12-10, owner asked)
+Checked against plan §3 Stage 4, §4 close-out, §7 rules, §9 results done-definition, the carried items and the handoff note.
+| Item | Status | Action |
+|---|---|---|
+| Steps 4.1–4.4 (scripts, runs, results, QA) | Done; QA note 3 fixes made, no further round (QA, owner) | — |
+| Step 4.5 Lily review (ANALYSE-02) | Pending | Owner relays |
+| #4 days and times | Done (ANALYSE-01 accepted; applied in 14) | — |
+| #9 condition 2 | Done (13 P5) | Change register #9 updated |
+| **Commitment to Lily not yet carried:** re-run days and times on the actual campaign stations after the Stage 6 draw (ANALYSE-01) | Only in the package | **Carried to Act** (below) |
+| **Commitment not fully kept:** ANALYSE-01 rule 4 promised members' shares in the same slots; 14 T5 gives members' own top slots | Disclosed in results §4 | Offer to Lily only if she asks; information only |
+| README status | Was stale ("scripts next") | Updated to "in review" |
+| Handoff note (project doc) | Stale (says step 1) | Update after Lily's reply, with the close |
+| Close-out checklist | Open: Lily's reply, outcome, `prompts/4_analyse.md`, reflection, owner notes, commit checklist | At close |
+| QA checklist (owner decision) | `prompts/qa_checklist.md` uncommitted, not acted on | At close, as one step, with rule 15 cost and rule 13 side effects |
+| Plan §13 pace | 4 runs, 1 sitting of 2 planned | On plan |
+| Private files | `private/` excluded from git (`.git/info/exclude`) | Checked |
+**Carried to Act (added here):** days-and-times rule re-run on the drawn campaign stations (ANALYSE-01; with #3 pairing). (Spring re-run withdrawn: Lily accepted summer, ANALYSE-02 B.)
+
 ## Packages and replies
 
 ### ANALYSE-01 — analyst team → Lily (revised after QA notes 1–2: Analyse, 2026-12-10; QA PASS; sent 2026-12-10)
@@ -175,7 +193,8 @@ The rule (works for whichever group the Who rule picks)
 3. If the recommended slots hold less than twice the share an even
    spread would give them (5 slots: 40% for everyday-style, 24% for
    leisure-style), we'll say activity is too even for timing to
-   matter much, and timing becomes your team's choice. Business reason:
+   matter much, and timing becomes your team's choice.
+   [Record note, outside the sent text: wording narrowed by Lily, ANALYSE-02 reply must-fix 1; decision unchanged.] Business reason:
    below that, choosing times wouldn't concentrate staff effort enough
    to be worth planning around.
 4. Shown alongside, not used to decide: the same slots for trips
@@ -208,6 +227,85 @@ ANALYSE-01 reply
 * Campaign-team line: Plan for one shared weekly schedule of up to five three-hour slots, supported by stable target-trip activity and recalculated for the actual campaign locations.
 ```
 Recorded: days-and-times definitions and rule **accepted by simulated Lily (GPT), 2026-12-10**, round 1; frozen like the brief's rules (change register #4 closed). 5 slots = provisional planning commitment [A]; staffing and budget [U]. Nice-to-haves: both are wording within the accepted rule, taken as routine: if rule 3 is missed, results say "does not meet the planning cutoff", not "timing doesn't matter"; location exceptions (rule 4 flags) shown beside the common rota in results.
+
+### ANALYSE-02 reply — Lily (GPT), 2026-12-10 (relayed by the owner; round 1)
+```
+ANALYSE-02 reply
+
+* Verdict: REVISE — The findings support a usable first campaign. I accept the target choice and summer recommendation, but two timing claims overstate or misdescribe the evidence.
+* A — Visitor sites: Include corners busy for members, such as Kingsbury & Kinzie and Canal & Madison, in the candidate pool alongside lakefront locations. Keep the random assignment. Comparing settings is a test question; neither station type establishes who the riders are or guarantees enough conversions for a conclusive comparison.
+* B — Launch season: Accept summer, with the cross-year close call disclosed. No spring override.
+* Must-fix (ranked):
+   1. Evidence / usefulness — Timing interpretation: Missing our 40% planning cutoff does not establish that timing matters little. Five slots hold more activity than an even spread would predict. The accepted decision remains “campaign team chooses”; the claim that timing has little importance goes beyond the result.
+   2. Evidence — Timing denominator: The 34.54% is the average of the ten corners’ slot shares, giving each corner equal weight. It is not necessarily 34.54% of all 71,390 visits. That distinction matters when the team estimates activity during staffed hours.
+* Nice-to-have: Before final delivery, resolve the unverified round-trip denominator or retain it explicitly as an unverified sensitivity result. The missing same-slot member comparison is a disclosed completeness gap, not a reason to change the campaign decision.
+* Campaign-team line: Prepare a summer test for short weekday daytime casual trips across lakefront and member-busy settings; use the stable afternoon slots as a staffing starting point, with final hours subject to operational choice.
+```
+
+### Changes after the ANALYSE-02 reply (Senior Data Analyst, 2026-12-10)
+Backup: `private/backups/2026-12-10/results_before_analyse02_reply.md`.
+| Item | Change in `results.md` |
+|---|---|
+| Must-fix 1: timing interpretation | "Activity is too even for timing to matter much" removed (summary, §4, recommendation 3). Now: below the planning cutoff → the campaign team chooses (decision unchanged); the five slots hold more than an even spread (34.54% vs 20%) but not the planning cutoff; a starting point for staffing. **Note:** that phrase was the accepted rule's own wording in ANALYSE-01; Lily, who owns the business reading (plan §5.2), has now narrowed it. The decision (team chooses) and the cutoff are unchanged, so this is not a rule change |
+| Must-fix 2: denominator | 34.54% labelled as the average of ten corners' shares (equal weights, as accepted); added the all-visits figure **35.12%** = 25,073 ÷ 71,390, derived from 14 T2 with parts shown (6,587 + 4,820 + 4,837 + 4,264 + 4,565), for estimating activity in staffed hours. Recommendation 3 uses 35.12% |
+| A: visitor sites | Recommendation 3: member-busy corners included in the candidate pool with the lakefront corners; random assignment kept; Lily's caveats stated. **Carried to Act** with change register #3 |
+| B: season | Recommendation 2: summer accepted; close call disclosed; no spring override. The carried item "re-run days and times for spring" is withdrawn |
+| Nice-to-have: A2 denominator | Kept explicitly as an unverified sensitivity result [U] (§1); no run (rule 15) |
+| Nice-to-have: member same-slot comparison | Already disclosed as a completeness gap (§4); no change |
+**Rule 14 check:** 35.12% recomputed from T2's five visit counts; "five slots hold more than an even spread" = 34.54% > 20% (an even spread gives 5 of 25 slots 5/25 = 20%), from T3 and the rule; no remaining "matter much" wording (searched).
+Round 1 of 2 used.
+
+### ANALYSE-03 — analyst team → Lily (sent 2026-12-10; round 2; final after QA note 4 fixes)
+```
+ANALYSE-03: results revised after your ANALYSE-02 reply (round 2)
+
+Lily, we've made both must-fixes and recorded your decisions. No rule,
+threshold or other figure changed.
+
+Must-fix 1, timing interpretation. We no longer say timing matters
+little. Now: the five busiest stable slots hold more activity than an
+even spread would (34.54% against 20%), but not the 40% planning
+cutoff, so, as accepted, your campaign team chooses the timing. The
+slots are a starting point for staffing.
+
+Must-fix 2, denominator. 34.54% is now labelled as the average of the
+ten corners' shares (each corner weighted equally, as agreed in
+ANALYSE-01). Counted over all visits, the five slots hold 25,073 of
+71,390 visits = 35.12%; that is the figure for estimating activity in
+staffed hours.
+
+Your decisions, recorded
+A. Member-busy corners (such as Kingsbury & Kinzie, Canal & Madison)
+   join the lakefront corners in the candidate pool; random assignment
+   kept; your caveats stated. Built into the test design in the final
+   stage.
+B. Summer, close call disclosed, no spring override.
+
+Nice-to-haves: the round-trip figure stays, labelled as an unverified
+sensitivity result; the same-slot member comparison stays disclosed as
+a completeness gap.
+
+Changed text, word for word:
+| **Days and times** | Up to 5 slots, 2025 top 5 also in 2024 top 10; if they hold < 2 × an even spread, timing is the team's choice | 5 slots: 34.54% average corner share (cutoff 40%) | ranks 1–5 | **Below the planning cutoff → the campaign team chooses the timing.** Busiest stable slots, as a starting point: Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00 |
+- Together the five slots hold **34.54%** as an **average of the ten corners' shares** (each corner weighted equally, as accepted in ANALYSE-01) [E, 14 T3]. Counted over all visits instead, they hold 25,073 of 71,390 visits = **35.12%** (derived from 14 T2: 6,587 + 4,820 + 4,837 + 4,264 + 4,565), the figure to use when estimating activity during staffed hours. The planning cutoff is 40% (twice an even spread over 25 usable slots; an even spread would give five slots 20%) → **the schedule does not meet the planning cutoff, so, as accepted, the campaign team chooses the timing.** This does not show that timing matters little: the five slots hold more activity than an even spread would (34.54% vs 20%); they did not reach the cutoff set for planning around them. They are the busiest stable slots, a starting point for staffing. Tuesday 15–18 is not among them (rank 6, 5.84%) [E, 14 T2].
+2. **When:** **launch in summer (June–August)**, as the rule decides on 2025; accepted by Lily, with the cross-year close call disclosed (2024's figures would have said spring) and no spring override (ANALYSE-02 B).
+3. **Where and when on site:** use the **10 corners** as the descriptive shortlist and the A7 random draw for the test; **include member-busy corners** (such as Kingsbury St & Kinzie St and Canal St & Madison St) in the candidate pool alongside the lakefront corners, with random assignment kept (Lily, ANALYSE-02 A). Comparing the two settings is a test question; neither setting shows who the riders are, and the test may not have enough conversions to compare them conclusively [A]. **Timing on site is the campaign team's choice:** the busiest stable slots (Monday, Wednesday, Thursday and Friday 15:00–18:00, and Friday 12:00–15:00) hold 34.54% as an average of the corners' shares, below the 40% cutoff; they hold 35.12% of all summer 2025 target-group visits at the 10 corners. They are a starting point for staffing; final hours are an operational choice.
+
+Please reply in your standard format, labelled "ANALYSE-03 reply".
+```
+
+### ANALYSE-03 reply — Lily (GPT), 2026-12-10 (relayed by the owner; round 2)
+```
+ANALYSE-03 reply
+
+* Verdict: ACCEPT — Both must-fixes are resolved. The timing conclusion follows the planning rule without overstating its meaning, and the equal-weight corner average is clearly distinguished from the share of all visits. Decisions A and B are recorded correctly.
+* Must-fix: None.
+* Nice-to-have: Retain the disclosed sensitivity uncertainty and member-comparison gap in the final evidence record.
+* Campaign-team line: Prepare a summer conversion test across lakefront and member-busy corners, using the stable afternoon slots as a staffing starting point; final hours remain an operational choice.
+
+Findings accepted by simulated Lily (GPT), 2026-12-10.
+```
+Recorded: **findings accepted by simulated Lily (GPT), 2026-12-10**, round 2 of 2. Nice-to-have: both items stay in `results.md` (§1 A2 [U]; §4 member gap) and are carried into the Share report's limits.
 
 ## QA note
 ### QA note 1: Analyse (2026-12-10, word for word)
@@ -434,11 +532,47 @@ with answers to A and B.
 === RESULTS ===
 ```
 
+### QA note 4: Analyse (2026-12-10, word for word; relayed by the owner)
+
+**QA note 4: Analyse**
+
+I read the ANALYSE-02 reply, the changes table, the ANALYSE-03 package, and `results.md` against its backup from before the reply. I edited no files.
+
+**Resolved**
+- **Must-fix 1, the timing interpretation.** "Activity is too even for timing to matter much" is gone from the summary, §4 and recommendation 3. The decision is unchanged: below the cutoff, the campaign team chooses. The slots are offered as a starting point. "34.54% vs 20%" is correct: an even spread gives 5 of 25 slots 20%.
+  - *On my QA note 3:* I asked for the accepted rule's own wording; Lily has now narrowed it. That's her call under plan §5.2 (the business reading of a result is hers), and the decision and cutoff are unchanged, so recording it as "not a rule change" is right.
+- **Must-fix 2, the denominator.** 34.54% is now labelled as the average of the ten corners' shares, with equal weights as agreed.
+- **The 35.12% traces to `14_days_times.txt` T2.** The five slots' 2025 visits are 6,587 + 4,820 + 4,837 + 4,264 + 4,565 = 25,073, and 25,073 ÷ 71,390 = 35.12%. Those lines are the same in both runs, and the parts are shown.
+- **No decision, rule or other figure changed.** The only differences from the backup are the status line, the summary row for days and times, §1 (the round-trip figure), §4, and draft recommendations 2 and 3. Who, When, Where, the 10 corners and the slots are all unchanged.
+  - *On the round-trip figure:* "1,771,000" checks out: 531,511 ÷ 0.30 = 1,771,703, which is 35% above 1,310,000.
+- **Lily's decisions A and B** are recorded as she gave them. Her caveats on comparing the two kinds of site are kept and tagged [A], and the earlier spring conditions were dropped consistently.
+
+**Not resolved or new**
+1. **Recommendation 3 compares the wrong figure with the cutoff. This is the same distinction as Lily's must-fix 2, and it's in the text she'll read.** It says the slots hold "35.12% of visits at the 10 corners" and "fell below the 40% planning cutoff". The cutoff applies to the **34.54% average corner share**, not to 35.12%. Both are below 40%, so no decision changes, but mixing the two denominators is exactly what she asked you to fix. Write: "34.54% as an average of the corners' shares, below the 40% cutoff; 35.12% of all summer 2025 target-group visits at the 10 corners".
+2. **Routine.** The status line of `results.md` still says "then Lily (ANALYSE-02)". It should say ANALYSE-03.
+
+**Not blocking**
+ANALYSE-01 rule 3 in the stage record still says "we'll say activity is too even for timing to matter much". Add one line beside it: "wording narrowed by Lily, ANALYSE-02 reply must-fix 1; decision unchanged". Otherwise a reader of the rule will find it contradicts the results.
+
+**Verdict: FIX FIRST.** Both fixes are one line each, with no figure change. They matter more than usual because ANALYSE-03 is round 2 of 2: a repeat of the denominator problem Lily flagged would leave her with an open must-fix and nothing left to resolve it but plan §5.3. Once the fixes are made, the team can record them and send without another QA round.
+
+### Fixes made after QA note 4: Analyse (Senior Data Analyst, 2026-12-10)
+No further QA round (QA note 4; owner instruction).
+| QA item | Fix |
+|---|---|
+| 1 Recommendation 3 compared 35.12% with the cutoff | `results.md` recommendation 3 and the ANALYSE-03 package's changed text (identical): "34.54% as an average of the corners' shares, below the 40% cutoff; 35.12% of all summer 2025 target-group visits at the 10 corners" |
+| 2 Status line | `results.md`: "then Lily (ANALYSE-03)" |
+| Not blocking: ANALYSE-01 rule 3 | Record note added beside rule 3 in the ANALYSE-01 package (outside the sent text): wording narrowed by Lily, ANALYSE-02 reply must-fix 1; decision unchanged |
+**Lesson (for the reflection):** fixing Lily's denominator point in §4, I re-introduced the same mix-up in recommendation 3 within one edit; rule 14 was checked for the new number but not for the sentence comparing it with the cutoff.
+
 ## Routine fixes
 
 ## Material issues
 
 ## Outcome
+**Accepted by simulated Lily (GPT), 2026-12-10**, round 2 of 2 (ANALYSE-02 REVISE, ANALYSE-03 ACCEPT); ANALYSE-01 (days-and-times rule) accepted in round 1. QA notes 1–4. 4 owner runs (scripts 10–14), 1 sitting of 2 planned. Results: Who everyday-style (43.74%); When summer (close call); Where 10 corners, candidate pool to include member-busy corners (Lily, A); days and times below the planning cutoff, team chooses, busiest stable slots as a starting point.
+**Carried forward:** to Share: limits incl. A2 [U] and the member same-slot gap; to Act: #3 pairing with Lily's pool decision and #9 condition 3, days-and-times re-run on drawn stations, #1 tracking and approvals, #8 archive/destroy.
+*(Stage not yet marked passed: close-out checklist open.)*
 
 ## Analyst reflection
 
