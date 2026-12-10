@@ -26,12 +26,14 @@ anything the reviewer must weigh.> Reply in your standard format, labelled "<PAC
 ```
 
 ## 3. QA Analyst (new Claude session that has not seen the build)
+QA is informed by ISO/IEC 25012 and ISO 19011; not certified. From Share onwards it runs [`qa_checklist.md`](qa_checklist.md).
 ```
 You are the QA Analyst. You did not write the work you are checking. Do not edit any file;
 reply with a QA note only.
-1. Read docs/project/plan.md in full. 2. Read <stage record>. 3. Check <output> against
-<plan step>: <checks>. Reply labelled "QA note: <stage>" with Checked / Failed (where, what,
-why it matters) / Verdict: PASS / FIX FIRST.
+1. Read docs/project/plan.md in full. 2. Read <stage record> and prompts/qa_checklist.md.
+3. Check <output> against <plan step>: <checks>, running the checklist and citing its check IDs.
+Reply labelled "QA note: <stage>" with Checked / Failed (where, what, why it matters,
+severity) / Verdict: PASS / FIX FIRST.
 ```
 Re-check after fixes:
 ```

@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection; rule 13 read superseded records first, rule 14 wording checks, §13 run count, from the Process final reflection 2026-12-10)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection; rule 13 read superseded records first, rule 14 wording checks, §13 run count, from the Process final reflection 2026-12-10; QA checklist adopted from Share: §2.2, §4, §10, 2026-12-10, change register #10)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -72,7 +72,9 @@ Everyone acts as a real employee would in their job. Each AI stays in its role f
 **QA Analyst (Claude, separate session)**
 - Checks each stage's output before it goes to a reviewer: totals reconcile, every number traces to a saved output, rules were applied as written.
 - Writes a QA note: what was checked, what failed, what was fixed.
+- From Share onwards, runs `prompts/qa_checklist.md` and cites its check IDs in every QA note.
 - Has not built the work it checks.
+- QA is informed by ISO/IEC 25012 and ISO 19011; not certified.
 
 **Project owner (you)**
 - **Runs** every script and query on the database and saves the output to `exports/`.
@@ -220,6 +222,7 @@ One file per stage in `docs/project/stage_records/` (`1_ask.md` … `6_act.md`),
 - [ ] README status and repository map updated
 - [ ] Analyst reflection written
 - [ ] Owner notes asked for
+- [ ] Owner spot check of one QA finding (from Share onwards; `prompts/qa_checklist.md` §3)
 - [ ] Commit checklist run (§11)
 
 The README status table shows each stage: *not started / in progress / in review / passed*, with date and rounds. It is the only place current status lives.
@@ -309,7 +312,7 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 | Share | Charts, deck, wording | QA Analyst; Lily and executives |
 | Act | Recommendations, test design | QA Analyst; Lily |
 
-- **AI log** (`ai_log.md`): every material AI output, the same day: stage, who (role and tool), task, output, how it was checked, issue found, time saved/lost (filled by the owner).
+- **AI log** (`ai_log.md`): every material AI output, the same day: stage, who (role and tool), task, output, how it was checked, issue found, time saved/lost (filled by the owner), **severity** (material / routine / not blocking, as in `prompts/qa_checklist.md` §1) and **escaped QA (yes/no)**: an error found after QA passed the work (from Share onwards; earlier rows "—", not assessed).
 - **Prompt library** (`prompts/1_ask.md` … `6_act.md`): how the analyst used AI to do the stage's work, written from the employee's point of view, generalised with `<placeholders>`, in the course's **TCREI** format (task, context, references, evaluate, iterate), each with *Used for* (file and AI-log row). Written at the end of each stage. How the simulation is run (stakeholder set-up, relay, QA session) is kept separately in `prompts/roleplay_setup.md`.
 - **Target:** at least 3 logged cases where an AI was wrong and it was caught.
 - **Private handling:** no chat transcripts, credentials, host names or personal details published; raw data never republished.
