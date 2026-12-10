@@ -18,7 +18,7 @@
                (111,000 m per degree, longitude scaled by cos(latitude)) — accurate enough at this scale.
  Note:         the 2026-11-30 run used a plain cast; this version also skips non-numeric
                coordinates (none exist in this data, so the result is the same).
- Result recorded in: docs/2_prepare/data_notes.md §5b and ref.station_map, on 2026-11-30
+ Result recorded in: docs/2_prepare/data_notes.md §5b and ref.station_map, on 2026-11-30 (that file was removed 2026-12-10; now docs/3_process/cleaning_audit.md §9)
                (2 temporary names had no permanent match; Kildare Ave was 448 m away → no merges)
 */
 

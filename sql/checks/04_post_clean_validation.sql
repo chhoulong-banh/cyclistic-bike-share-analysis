@@ -15,7 +15,7 @@
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
  Expected:     part 1 — every count 0, years = 2024, 2025
                part 2 — clean start = raw start; day_of_week matches weekday (1 = Sun … 7 = Sat)
- Result recorded in: docs/2_prepare/data_notes.md §10, on 2026-12-01
+ Result recorded in: docs/2_prepare/data_notes.md §10, on 2026-12-01 (that file was removed 2026-12-10; now docs/3_process/cleaning_audit.md §5, §9)
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.

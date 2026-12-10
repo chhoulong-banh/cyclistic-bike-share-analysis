@@ -193,7 +193,7 @@ Reconciliation ✅  raw 11,413,562 = removed + kept
 Coordinates present but not numeric (set to NULL): 0
 Stations to review: none
 ```
-Your numbers should match exactly if you use the same 24 source files (see `docs/2_prepare/data_notes.md` §9).
+Your numbers should match exactly if you use the same 24 source files (see `docs/3_process/cleaning_audit.md` §4).
 - Re-running is safe: the clean tables are rebuilt; `raw.trips` is never changed.
 - If the build fails, nothing changes (previous clean tables stay as they were).
 - Use `clean.trips` for analysis. Excluded rows stay in `clean.trips_all` with their reason.

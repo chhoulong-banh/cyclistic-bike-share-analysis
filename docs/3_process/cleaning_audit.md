@@ -111,3 +111,24 @@ The station-name problems start at the publisher: stations are renamed, split in
 
 ---
 *Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+
+## 9. Items carried from the earlier notes (`data_notes.md`, removed 2026-12-10)
+The earlier notes (written 2026-11-30 to 2026-12-06, before this project's brief) were checked line by line. Every open item or decision is placed here or in another current record; nothing was dropped. The old file stays in git history.
+
+| Earlier item | Where it lives now | Status |
+|---|---|---|
+| Definitions: ride length in minutes; day 1 = Sunday; seasons; trip times Chicago local time, never converted | §3C here | Current |
+| Audit times stored as absolute moments, shown in the owner's zone (`DB_TIMEZONE`, Australia/Melbourne, same offset as Sydney) | §3C here (audit times) | Current |
+| Commute windows (weekdays 07:00–09:00 and 16:00–18:00) | Replaced by the brief's everyday-style trip (weekday, 06:00–19:59, 30 min or less) | Superseded by the brief; not used |
+| US public holidays counted as weekdays | Brief, everyday-style definition [A]: about 10 days a year, too few to change the share | Current, stated in the brief |
+| Cleaning build: `scripts/03_clean.py` on 2026-11-30, 820 s; evidence `clean.rule_log` | §4 here; changelog row 1 | Current |
+| Earlier station decisions in `ref.station_map`: depots excluded by C8 (Hastings St Depot LWS, Hubbard St Depot, Base - 2132 W Hubbard, w. Chicago Warehouse, West - Chi - Cassette Repair); "Public Rack - Mobile Ave & Archer Ave" kept ("Mobile" is the street) | §3A C8 here | Current |
+| Temporary docks kept separate: Franklin St & Adams St (Temp), Wood St & Taylor St (Temp), Kildare Ave … TEMPORARY (448 m from the permanent dock) | Franklin (Temp) now merged (§3B); Wood St & Taylor St (Temp) still has no permanent name in the data, so stays separate; Kildare stays separate (448 m, beyond the 75 m merge rule) | Current |
+| Load reconciliation: 24 of 24 files loaded, rows match per file, 11,413,562 in total | `data_source.md` §1 and §5, from `scripts/04_prepare_check.sql` (Q1–Q8, all matched 2026-12-09) | Current |
+| Raw checks R1–R10 | `docs/2_prepare/raw_checks_results.md`; summarised in `data_source.md` §5, §7 | Current |
+| Validation 2026-12-01 (rule checks all 0; 5 rows traced; cross-checks R1, R3 = C2 = 211, R5 = C1 = 144,337) | §5 here: re-run as 05 Q1–Q3 and 09 T1 on the final data | Superseded by 05 and 09 |
+| Spelling variants, stray spaces, Navy Pier absent from 2024 | Fixed by the station-name map (§3B); the Navy Pier rename joins both years | Resolved |
+| Possible depot names "Hastings LWS", "NEW HASTINGS" (661 + 42 trips) | Excluded in the map after the 09 S2 position check (§3B) | Resolved (missed in the first draft of this audit; see the stage record) |
+| E-bike trips without a start station (31.7% in 2025) | §8 here (Where limit) and `data_source.md` §7 | Current limit |
+| Source gaps G1 licensor name, G2 rider types not mapped to "casual", G3 publisher's removal of staff and short trips not borne out | `data_source.md` §4 (G1) and §7 (G2 rider-type label, G3 staff trips) | Current limits |
+| Lines about a sample file and a final report from earlier versions | Not in this project | Dropped: stale |

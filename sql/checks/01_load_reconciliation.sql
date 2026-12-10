@@ -14,7 +14,7 @@
                     (if the window is on another database, the guard below STOPS it)
  Read-only:    yes — SELECT queries + a guard that only reads the database name; changes nothing
  Expected:     total 11,413,562 (= R1); 24 files; every file's latest status = ok
- Result recorded in: docs/2_prepare/data_notes.md §8, on 2026-11-30
+ Result recorded in: docs/2_prepare/data_notes.md §8, on 2026-11-30 (that file was removed 2026-12-10; now docs/2_prepare/data_source.md §1, §5)
 */
 
 -- Database guard: stop here unless this database holds the project tables this file needs.

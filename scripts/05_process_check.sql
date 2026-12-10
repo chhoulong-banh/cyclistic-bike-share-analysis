@@ -11,7 +11,8 @@
  Requires:     scripts/03_clean.py already run (clean tables built 2026-11-30)
  Run order:    after 04_prepare_check.sql; before any analysis script
  Re-run safe:  yes
- Expected:     data_notes.md §9 (rule log), §10 (post-clean validation), §11 (name profiling);
+ Expected:     the earlier notes' §9 (rule log), §10 (post-clean validation), §11 (name profiling); those notes
+               (data_notes.md) were removed 2026-12-10, their content is in docs/3_process/cleaning_audit.md §4, §5, §9;
                counts by year from the earlier read-only check (git e5c9487, exports/04_g0_readonly_check.txt)
  Course link:  case Process roadmap (integrity, verify clean, document); course 4 data constraints
                (range, mandatory, unique, set membership, cross-field), dirty data types
@@ -65,7 +66,7 @@ SELECT trip_year, member_casual, COUNT(*) AS trips
 FROM clean.trips GROUP BY 1, 2 ORDER BY 1, 2;
 
 -- ---- Q5. Station names with extra spaces (course 4: TRIM) ----
--- Expected: about 13 names (data_notes §11; earlier count, definition may differ slightly)
+-- Expected: about 13 names (earlier notes §11, now cleaning_audit.md §9; earlier count, definition may differ slightly)
 SELECT COUNT(DISTINCT name)  AS names_with_extra_spaces,
        SUM(trips)            AS trips_affected
 FROM (
@@ -78,7 +79,7 @@ FROM (
 
 -- ---- Q6. Same station, different spellings (course 4: inconsistent strings), 2025 ----
 -- Groups names by a simple key (trimmed, upper case, '*' removed, '/' read as '&', single spaces).
--- Expected: about 20 groups; about 26,440 trips under the less-used spelling (data_notes §11)
+-- Expected: about 20 groups; about 26,440 trips under the less-used spelling (earlier notes §11, now cleaning_audit.md §9)
 WITH names AS (
     SELECT start_station_name AS name FROM clean.trips WHERE trip_year = 2025 AND has_start_station
     UNION ALL

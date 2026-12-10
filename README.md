@@ -41,7 +41,6 @@
 | [`docs/3_process/cleaning_audit.md`](docs/3_process/cleaning_audit.md) | Cleaning audit: the case's Process deliverable | Process |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
-| [`docs/2_prepare/data_notes.md`](docs/2_prepare/data_notes.md) | Earlier notes, partly superseded; kept until Stage 3 replaces the sections scripts still cite | Prepare · Process |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
 | `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
 | `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |

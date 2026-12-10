@@ -59,7 +59,7 @@ WITH typed AS (
         r.rideable_type,
         r.member_casual,
         -- C4: timestamps. R4 showed every value parses, so a direct cast is safe.
-        --     Chicago local time, WITHOUT time zone on purpose (data_notes §5): never converted.
+        --     Chicago local time, WITHOUT time zone on purpose (docs/3_process/cleaning_audit.md §3C): never converted.
         r.started_at::timestamp                         AS started_at,
         r.ended_at::timestamp                           AS ended_at,
         -- C6: names are the station key; IDs kept for reference only.
@@ -88,7 +88,7 @@ WITH typed AS (
 )
 SELECT
     t.*,
-    -- ride_length in minutes (data_notes §5 definition)
+    -- ride_length in minutes (cleaning_audit.md §3C definition)
     round((extract(epoch FROM t.ended_at - t.started_at) / 60.0)::numeric, 2) AS ride_length_min,
     -- C5: calendar fields from started_at, not from the source file
     date_trunc('month', t.started_at)::date          AS trip_month,
@@ -96,7 +96,7 @@ SELECT
     extract(dow  FROM t.started_at)::int + 1         AS day_of_week,   -- 1 = Sunday … 7 = Saturday
     extract(hour FROM t.started_at)::int             AS start_hour,
     (extract(dow FROM t.started_at) IN (0, 6))       AS is_weekend,
-    CASE                                                               -- data_notes §5 seasons
+    CASE                                                               -- cleaning_audit.md §3C seasons
         WHEN extract(month FROM t.started_at) IN (12, 1, 2) THEN 'Winter'
         WHEN extract(month FROM t.started_at) IN (3, 4, 5)  THEN 'Spring'
         WHEN extract(month FROM t.started_at) IN (6, 7, 8)  THEN 'Summer'
