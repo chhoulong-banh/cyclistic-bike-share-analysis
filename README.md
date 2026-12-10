@@ -50,6 +50,8 @@
 | [`scripts/07_station_rename_evidence.sql`](scripts/07_station_rename_evidence.sql) | Process: stations renamed at the same dock, and 2024 spelling variants | Process |
 | [`scripts/08_station_name_map.sql`](scripts/08_station_name_map.sql) | Process: station-name mapping and the `analysis.trips` view (writes only to schema `analysis`) | Process |
 | [`scripts/09_process_trace.sql`](scripts/09_process_trace.sql) | Process: random rows traced to raw, removed trips by rider type, judgement-merge tests (read-only) | Process |
+| [`scripts/10_descriptive.sql`](scripts/10_descriptive.sql) | Analyse: descriptive comparison of casual and member trips (case's descriptives) | Analyse |
+| [`scripts/11_who.sql`](scripts/11_who.sql) | Analyse: the Who rule with close-call checks A1 and A2 (read-only) | Analyse |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |

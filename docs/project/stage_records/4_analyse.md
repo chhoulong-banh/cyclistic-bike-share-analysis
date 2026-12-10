@@ -36,7 +36,7 @@
 ## Owner runs and sittings (plan §13; planned: 2 sessions)
 | Date | Sitting | Runs so far | Note |
 |---|---|---|---|
-| 2026-12-10 | 1 | 0 | Stage opened; ANALYSE-01 accepted; no run yet |
+| 2026-12-10 | 1 | 1 | Stage opened; ANALYSE-01 accepted; run 1 (scripts 10, 11) |
 
 ## Steps
 ### Step 4.0 — required reading and stage record opened (Senior Data Analyst, 2026-12-10)
@@ -64,6 +64,19 @@ Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask pr
 **Rule 12 mapping:** course 2 (SMART: specific cells, measurable share, action = staffing slots, time-bound = launch season, 2025/2024); course 5 (aggregate and calculate: counts by day and block; "check and recheck": the 42 cells must sum to the total, no cell outside 06:00–23:59); course 1 (data strategy, rule 15: one extra script, no extra owner sitting; the campaign team's cost is staff hours, sized by the cap); case Analyze (trends and relationships: target group beside members in the same cells).
 **Alternative explanations considered (rule 12)** for "busy cell = good promotion slot": (a) busy because of members, not the target group → the rule uses target-group visits only and shows members beside them; (b) busy in one year only → 2024 stability check; (c) busy in a season other than the launch season → counted in the launch season only; (d) a cell busy across all locations but quiet at each → counted at the Where locations, with each location's own top cell shown; (e) promotion reaches people at the station, not trips → "visits" counts both pick-ups and drop-offs. Not covered and stated as limits: weather, events, riders who see signage but don't ride.
 **Rule 8 disclosure:** this rule is set before any day-and-hour query in this project, but earlier versions of the project (2026-12-02 to 12-07) produced analysis outputs that may include day and hour patterns; this analyst team has not opened them. Thresholds are analyst proposals [A].
+
+### Step 4.1b — scripts 10 and 11 written (Data Analyst, 2026-12-10; committed after 9eef4e4)
+- `scripts/10_descriptive.sql`: case's descriptive comparison (mean, median, min, max ride length; trips by day; busiest day), by year and rider label. Context only; no rule uses it.
+- `scripts/11_who.sql`: Who rule exactly as frozen (W1 share by year; W2 rule and A1 band 4.19 from fixed inputs; W3 A2 round-trip check; W4 flag rechecked from timestamps; W5 parts for a hand trace; W6 members, information only).
+- **Alternatives (rule 12)** listed in each header. **Edge found while writing (rule 14):** `ride_length_min` is rounded to 0.01 min, so a trip up to 30 min 0.3 s counts as "30 minutes or less"; W4 reports how many. Rule unchanged.
+- **Owner run 1** (both scripts, one sitting). Count after it: 1 run, sitting 1 of 2 planned.
+
+### Step 4.2a — owner run 1 (owner, 2026-12-10; outputs `exports/10_descriptive.txt`, `exports/11_who.txt`)
+- **Reconciliation** [E]: 10 D1 trips 1,998,618 / 3,585,084 / 1,915,675 / 3,483,484 (sum 10,982,861 = D4 = Process); 11 W1 denominators equal D1 casual; W5 sums to 1,915,675; 2025 casual day counts in 10 D2 sum to 1,915,675 (recomputed by hand).
+- **Who, applied as frozen** [E, 11 W1–W3]: 2025 everyday-style share **43.74%** (837,991 ÷ 1,915,675, traced by hand). ≥ 30% → **target group: everyday-style trips** (Lily's starting belief holds). A1: 13.74 points from 30, band 4.19 → not a close call. A2: 40.57% (531,511 ÷ 1,310,000), same side of 30 → not a close call. 2024: 42.73%, same side → stable.
+- **Checks** [E, 11 W4]: weekend 0, outside hours 0; 76 trips flagged with timestamps just over 30 min (rounding edge, expected); 76 ÷ 837,991 < 0.01%, no effect on the rule.
+- Not yet written into results; next: When rule (needs the target group, now known).
+- Count: 1 owner run, sitting 1 of 2 planned.
 
 ## Packages and replies
 
