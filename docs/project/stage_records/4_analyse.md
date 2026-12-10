@@ -36,7 +36,7 @@
 ## Owner runs and sittings (plan §13; planned: 2 sessions)
 | Date | Sitting | Runs so far | Note |
 |---|---|---|---|
-| 2026-12-10 | 1 | 1 | Stage opened; ANALYSE-01 accepted; run 1 (scripts 10, 11) |
+| 2026-12-10 | 1 | 2 | Stage opened; ANALYSE-01 accepted; run 1 (scripts 10, 11); run 2 (12, 13) |
 
 ## Steps
 ### Step 4.0 — required reading and stage record opened (Senior Data Analyst, 2026-12-10)
@@ -77,6 +77,20 @@ Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask pr
 - **Checks** [E, 11 W4]: weekend 0, outside hours 0; 76 trips flagged with timestamps just over 30 min (rounding edge, expected); 76 ÷ 837,991 < 0.01%, no effect on the rule.
 - Not yet written into results; next: When rule (needs the target group, now known).
 - Count: 1 owner run, sitting 1 of 2 planned.
+
+### Step 4.1c — scripts 12 and 13 written (Data Analyst, 2026-12-10)
+- `scripts/12_when.sql`: When rule (A3) for everyday-style trips; months beside leisure-style casual and members; month sums checked against 11 W1.
+- `scripts/13_where.sql`: A5 coverage first (P1); Where rule A4 with ties, 2024 stability and the cap of 10 (P2); 2024 top 20 (P3); area fallback computed in the same run, used only if coverage < 60% (P4); change register #9 dock split and unmerged ranks for the 7 merged corners (P5); member top 10 (P6); counting check (P7).
+- **Alternatives (rule 12)** in each header. **Grain** stated on each query (rule 14). P5's unmerged ranking splits only the 7 judgement merges; renames and spellings stay merged (Navy Pier's rename from Streeter Dr & Grand Ave is one dock).
+- **Owner run 2** (both scripts). Count after it: 2 runs, sitting 1 of 2 planned.
+
+### Step 4.2b — owner run 2 (owner, 2026-12-10; outputs `exports/12_when.txt`, `exports/13_where.txt`)
+- **Checks** [E]: 12 N3 = 11 W1 (853,920; 837,991), and the 12 months in N2 sum to the same (by hand); season sums by hand (2025 Mar–May 167,988; Jun–Aug 364,912). 13 P1 denominator 837,991 = 11 W1. 13 P7: 668,847 + 647,072 − 28,399 = 1,287,520 = sum over corners.
+- **When** [E, 12 N1]: 2025 ratio **0.460** (167,988 ÷ 364,912) < 0.50 → **summer**. 2024 ratio 0.5003 (182,257 ÷ 364,274; printed 0.500) ≥ 0.50 → spring: **close call** (A3: 2024 on the other side); 2025 decides → summer. The 2024 margin is 0.0003; the 2025 shortfall is mainly May (77,966 in 2025 vs 94,645 in 2024 [E, N2]); why is unknown [U].
+- **Where** [E, 13 P1–P2]: coverage 79.82% start station (≥ 60%) → station path; area fallback (P4) not used. **10 corners recommended**, all 2025 top 10 within the 2024 top 20: Navy Pier, DuSable Lake Shore Dr & Monroe St, DuSable Lake Shore Dr & North Blvd, Michigan Ave & Oak St, Millennium Park, Shedd Aquarium, Kingsbury St & Kinzie St, Theater on the Lake, Canal St & Madison St (2024 rank 14), Dusable Harbor. No ties, no cuts, none "not testable".
+- **#9 condition 2** [E, 13 P5]: the only merged corner recommended is Navy Pier; unmerged, its main dock alone ranks 1 in both years → still recommended. The "/" dock: 1,599 trips in 2025 (rank 261). P5 dock totals exceed P2's corner total by trips between two docks of one corner (31,003 vs 30,889), as the script note says.
+- **Surprise (for results):** 7 of the 10 recommended corners are lakefront or visitor sites (Navy Pier, the two DuSable Lake Shore Dr corners, Millennium Park, Shedd Aquarium, Theater on the Lake, Dusable Harbor); only 2 (Kingsbury St & Kinzie St, Canal St & Madison St) are in the member 2025 top 10 [E, P6]. The everyday-style definition (weekday, daytime, ≤ 30 min) also captures short weekday trips at visitor sites [A]; this is a finding for Lily, not a rule change.
+- Count: 2 owner runs, sitting 1 of 2 planned. Next: days-and-times script (summer, these 10 corners, ANALYSE-01 rule).
 
 ## Packages and replies
 

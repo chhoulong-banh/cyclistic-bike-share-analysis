@@ -1,0 +1,96 @@
+﻿File: scripts/13_where.sql  ->  database: demo_db  (read-only)
+
+target_trips_2025 | pct_start_station | pct_start_coordinates
+------------------+-------------------+----------------------
+837,991           | 79.82             | 100.00               
+(1 row)
+
+corner                             | trips_2025 | rank_2025 | trips_2024 | rank_2024 | decision        
+-----------------------------------+------------+-----------+------------+-----------+-----------------
+Navy Pier                          | 30,889     | 1         | 31,039     | 1         | RECOMMENDED (1) 
+DuSable Lake Shore Dr & Monroe St  | 16,301     | 2         | 15,946     | 2         | RECOMMENDED (2) 
+DuSable Lake Shore Dr & North Blvd | 13,057     | 3         | 15,847     | 3         | RECOMMENDED (3) 
+Michigan Ave & Oak St              | 12,733     | 4         | 13,626     | 4         | RECOMMENDED (4) 
+Millennium Park                    | 11,310     | 5         | 12,798     | 6         | RECOMMENDED (5) 
+Shedd Aquarium                     | 11,044     | 6         | 13,504     | 5         | RECOMMENDED (6) 
+Kingsbury St & Kinzie St           | 10,704     | 7         | 11,194     | 7         | RECOMMENDED (7) 
+Theater on the Lake                | 10,358     | 8         | 9,911      | 8         | RECOMMENDED (8) 
+Canal St & Madison St              | 9,498      | 9         | 8,796      | 14        | RECOMMENDED (9) 
+Dusable Harbor                     | 8,776      | 10        | 9,521      | 9         | RECOMMENDED (10)
+(10 rows)
+
+corner                             | trips_2024 | rank_2024
+-----------------------------------+------------+----------
+Navy Pier                          | 31,039     | 1        
+DuSable Lake Shore Dr & Monroe St  | 15,946     | 2        
+DuSable Lake Shore Dr & North Blvd | 15,847     | 3        
+Michigan Ave & Oak St              | 13,626     | 4        
+Shedd Aquarium                     | 13,504     | 5        
+Millennium Park                    | 12,798     | 6        
+Kingsbury St & Kinzie St           | 11,194     | 7        
+Theater on the Lake                | 9,911      | 8        
+Dusable Harbor                     | 9,521      | 9        
+Clinton St & Washington Blvd       | 9,509      | 10       
+Clark St & Elm St                  | 9,428      | 11       
+Wells St & Elm St                  | 9,335      | 12       
+Wells St & Concord Ln              | 9,008      | 13       
+Canal St & Madison St              | 8,796      | 14       
+Clinton St & Madison St            | 8,698      | 15       
+Michigan Ave & Washington St       | 8,067      | 16       
+LaSalle St & Illinois St           | 8,031      | 17       
+Wells St & Hubbard St              | 7,911      | 18       
+Indiana Ave & Roosevelt Rd         | 7,854      | 19       
+Halsted St & Fulton St             | 7,752      | 20       
+(20 rows)
+
+lat2  | lng2   | trips_2025 | rank_2025 | trips_2024 | rank_2024
+------+--------+------------+-----------+------------+----------
+41.88 | -87.64 | 43,310     | 1         | 42,149     | 1        
+41.89 | -87.63 | 34,768     | 2         | 35,439     | 2        
+41.88 | -87.63 | 32,712     | 3         | 31,196     | 3        
+41.90 | -87.63 | 30,572     | 4         | 30,872     | 4        
+41.89 | -87.64 | 29,653     | 5         | 30,331     | 5        
+41.88 | -87.62 | 28,209     | 6         | 30,070     | 6        
+41.89 | -87.62 | 25,689     | 7         | 26,832     | 7        
+41.89 | -87.61 | 23,954     | 8         | 23,702     | 9        
+41.91 | -87.63 | 22,929     | 9         | 23,987     | 8        
+41.87 | -87.62 | 19,866     | 10        | 21,515     | 10       
+(10 rows)
+
+corner                     | dock                        | trips_2025 | unmerged_rank_2025 | trips_2024 | unmerged_rank_2024 | still_recommended_unmerged
+---------------------------+-----------------------------+------------+--------------------+------------+--------------------+---------------------------
+Fort Dearborn Dr & 31st St | Fort Dearborn Dr & 31st St* | 1,098      | 341                | 923        | 355                | 0                         
+Fort Dearborn Dr & 31st St | Fort Dearborn Dr & 31st St  | 469        | 471                | 656        | 406                | 0                         
+Halsted St & Fulton St     | Halsted St & Fulton St      | 5,053      | 50                 | 7,752      | 20                 | 0                         
+Halsted St & Fulton St     | Fulton Market               | 1,317      | 303                | NULL       | NULL               | 0                         
+LaSalle St & Washington St | LaSalle St & Washington St  | 1,923      | 225                | 2,402      | 208                | 0                         
+LaSalle St & Washington St | LaSalle St & Calhoun Pl     | 471        | 470                | NULL       | NULL               | 0                         
+Leavitt St & North Ave     | Leavitt St & North Ave      | 1,407      | 287                | 1,340      | 312                | 0                         
+Leavitt St & North Ave     | Leavitt St/North Ave        | 425        | 486                | 555        | 426                | 0                         
+Navy Pier                  | Navy Pier                   | 29,404     | 1                  | 28,147     | 1                  | 1                         
+Navy Pier                  | Streeter Dr/Grand Ave       | 1,599      | 261                | 3,179      | 155                | 0                         
+Wilton Ave & Diversey Pkwy | Wilton Ave & Diversey Pkwy  | 3,107      | 136                | 3,072      | 161                | 0                         
+Wilton Ave & Diversey Pkwy | Wilton Ave & Diversey Pkwy* | 1,316      | 304                | 1,497      | 289                | 0                         
+Wood St & Milwaukee Ave    | Wood St & Milwaukee Ave     | 2,274      | 194                | 3,532      | 136                | 0                         
+Wood St & Milwaukee Ave    | Wood St & Beach Ave         | 833        | 380                | NULL       | NULL               | 0                         
+(14 rows)
+
+corner                       | member_trips_2025 | member_rank_2025
+-----------------------------+-------------------+-----------------
+Kingsbury St & Kinzie St     | 63,522            | 1               
+Clinton St & Washington Blvd | 49,906            | 2               
+Clinton St & Madison St      | 44,190            | 3               
+Canal St & Madison St        | 43,690            | 4               
+Clark St & Elm St            | 41,339            | 5               
+State St & Chicago Ave       | 37,938            | 6               
+Wells St & Elm St            | 36,870            | 7               
+Wells St & Concord Ln        | 36,314            | 8               
+Clinton St & Jackson Blvd    | 35,865            | 9               
+Wells St & Huron St          | 34,209            | 10              
+(10 rows)
+
+sum_over_corners | starts_with_station | ends_with_station | same_corner_round_trips
+-----------------+---------------------+-------------------+------------------------
+1,287,520        | 668,847             | 647,072           | 28,399                 
+(1 row)
+
