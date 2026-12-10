@@ -1,6 +1,6 @@
 # Cyclistic Bike-Share — Project Plan
 
-**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
+**Status: Approved by the owner, 2026-12-09; amended 2026-12-09 (course inputs, stage close-out checklist; working rules 12–14 and analyst reflection, from the Prepare reflection; course 1 for all stages, five whys, data strategy; rule 12 alternative explanations, from the Process reflection; rule 13 read superseded records first, rule 14 wording checks, §13 run count, from the Process final reflection 2026-12-10)** · written by the analyst team (Claude) · changes only with the owner's yes and a `plan:` commit (§12).
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
@@ -263,8 +263,8 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 10. **Change register** (`docs/project/change_register.md`): anything not in this plan is logged before anyone acts on it.
 11. **Pace:** no more than one stage's work in one owner sitting. If it happens, stop and summarise.
 12. **Map before making:** before a script or document is shown to the owner, the analyst team lists the course and case items that apply to it (§3.0) and how the output covers each, and shows that list with the output. Not after being asked. **Before any evidence or check script**, it also lists the other possible explanations for what is being checked (course 1: "what did we not consider before?"), and covers them in one run where it can: all years in scope, positions as well as names, unusual characters as well as visible text.
-13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts, found by **searching the whole repository** for references, not only the obvious file.
-14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table.
+13. **Side effects before changes:** before any delete, move, rename or clean-up, the announcement (rule 2) states what else it affects: folders, links, the README map, other scripts, found by **searching the whole repository** for references, not only the obvious file. When a record replaces or supersedes another, the old one is read in full for open items **before** the new one is written, not at retirement.
+14. **Check the checker:** any script that compares results with expected values is itself checked before its verdict is trusted: one value is traced by hand to the right source table. **Wording too:** before a record is shown, every [E] tag and every superlative or generalisation ("widest", "all", "only", "same months", "none") is checked against the exact output line it cites; every query's comment states its grain (per year, month, name), and no claim is finer than that grain.
 15. **Data strategy for recommendations:** any recommendation that adds work states its cost as tools, time and effort for whoever does it (course 1, data strategy), before the owner or Lily decides.
 
 ---
@@ -341,7 +341,7 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 ## 13. Tracking and staying on track
 | Signal | Response |
 |---|---|
-| A stage takes 1 session longer than planned | Stop; ½-page status; owner picks: cut scope, extend once, or stop |
+| A stage takes 1 session longer than planned | Stop; ½-page status; owner picks: cut scope, extend once, or stop. At every owner run the analyst states the running count of runs and sittings against the plan, so the signal is raised when reached |
 | Round 2 ends with must-fix items open | §5.3 |
 | Work proposed that is not in a done-definition | Change register; not done |
 | Work answers a question not in the brief | Stop; check against the brief |
