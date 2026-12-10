@@ -13,7 +13,7 @@
 | 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
 | 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
-| 4 Analyse | 🔄 Findings accepted by simulated Lily (GPT) 2026-12-10, round 2 of 2; stage close-out in progress |
+| 4 Analyse | ✅ Passed 2026-12-10 (findings accepted by simulated Lily, GPT, round 2 of 2; QA notes 1–4; 4 owner runs, 1 sitting) |
 | 5 Share | ⬜ Not started |
 | 6 Act | ⬜ Not started |
 
@@ -62,6 +62,7 @@
 | [`prompts/2_prepare.md`](prompts/2_prepare.md) | How the analyst used AI in the Prepare stage (TCREI format) | Prepare |
 | [`prompts/3_process.md`](prompts/3_process.md) | How the analyst used AI in the Process stage (TCREI format) | Process |
 | [`prompts/qa_checklist.md`](prompts/qa_checklist.md) | QA checklist: check IDs, severity, QA of the QA (from Share onwards) | Share · Act |
+| [`prompts/4_analyse.md`](prompts/4_analyse.md) | How the analyst used AI in the Analyse stage (TCREI format) | Analyse |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
 | [`ai_log.md`](ai_log.md) | AI usage log | All |
 | `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |

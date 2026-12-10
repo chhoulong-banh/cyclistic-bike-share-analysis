@@ -1,4 +1,4 @@
-**Status: In progress.** Opened 2026-12-10. Plan: `docs/project/plan.md` §3 Stage 4.
+**Status: Passed 2026-12-10** (findings accepted by simulated Lily, GPT). Opened 2026-12-10. Plan: `docs/project/plan.md` §3 Stage 4.
 
 # Stage record — 4 Analyse
 
@@ -566,26 +566,70 @@ No further QA round (QA note 4; owner instruction).
 **Lesson (for the reflection):** fixing Lily's denominator point in §4, I re-introduced the same mix-up in recommendation 3 within one edit; rule 14 was checked for the new number but not for the sentence comparing it with the cutoff.
 
 ## Routine fixes
+- Script 14 T4 cut at 50 rows by the runner; rewritten as one row per corner, re-run (step 4.2d).
+- README status, change register #9 note and the handoff note brought up to date (step 4.4a).
+- QA wording items: QA note 3 items 2–5, QA note 4 items 1–2 and the not-blocking notes (fixes tables).
 
 ## Material issues
+- QA note 3 item 1: days-and-times outcome re-worded after the result; restored to the accepted outcome; no cutoff change proposed.
+- ANALYSE-02 must-fixes 1–2 (Lily): timing interpretation narrowed by Lily (decision unchanged); denominator labelled, 35.12% added; accepted in ANALYSE-03.
+- Visitor-site shortlist: put to Lily as decision A; candidate pool includes member-busy corners (change register #3).
 
 ## Outcome
 **Accepted by simulated Lily (GPT), 2026-12-10**, round 2 of 2 (ANALYSE-02 REVISE, ANALYSE-03 ACCEPT); ANALYSE-01 (days-and-times rule) accepted in round 1. QA notes 1–4. 4 owner runs (scripts 10–14), 1 sitting of 2 planned. Results: Who everyday-style (43.74%); When summer (close call); Where 10 corners, candidate pool to include member-busy corners (Lily, A); days and times below the planning cutoff, team chooses, busiest stable slots as a starting point.
 **Carried forward:** to Share: limits incl. A2 [U] and the member same-slot gap; to Act: #3 pairing with Lily's pool decision and #9 condition 3, days-and-times re-run on drawn stations, #1 tracking and approvals, #8 archive/destroy.
-*(Stage not yet marked passed: close-out checklist open.)*
+**Passed 2026-12-10.**
 
 ## Analyst reflection
+*(Final, 2026-12-10; for the owner to agree.)*
+
+**Went well**
+- **Every figure held.** QA notes 3–4 recomputed every figure in the results from the exports; no number was wrong [E, QA notes 3–4].
+- **Rules before results, kept.** The days-and-times rule went to QA and Lily before any day or time query (change register #4); the A1 band (4.19) was fixed from Process inputs before the share was seen.
+- **Second-method checks found real edges:** the 0.01-minute rounding (76 trips) and the 50-row display limit that cut 5 corners; both were caught by the analyst, not by a reviewer.
+- **A surprise turned into a decision, not a rule change:** the visitor-site shortlist went to Lily as option A; she chose to add member-busy corners to the test pool.
+- **On pace:** 4 owner runs in 1 sitting, against 2 sessions planned (plan §13).
+- **Records kept current:** a mid-stage progress review (step 4.4a) found an untracked commitment to Lily and stale status lines before close.
+
+**Went wrong**
+1. **A frozen outcome re-worded after seeing the result.** The days-and-times rule said "timing becomes your team's choice"; the first results draft turned the slots into a "starting rota" (QA note 3, item 1, material).
+2. **Two denominators mixed, twice.** The corner-average share was presented as a share of all visits (Lily, ANALYSE-02 must-fix 2); fixing it in §4, the same mix-up went into recommendation 3 (QA note 4, item 1).
+3. **Claims wider than their line:** "weekday 15:00–18:00" over an unpicked Tuesday; "only Navy Pier is a merged corner"; "Lily's starting belief" read into a trip pattern; "the test design does not depend on the season" (QA note 3, items 2–5).
+4. **A draft rule that partly restated its own group's definition,** with no denominator and a default by silence (QA note 1).
+5. **A promise to Lily dropped:** ANALYSE-01 rule 4 promised members' shares in the same slots; script 14 gave members' own top slots instead (disclosed, not re-run).
+
+**Five whys (items 1–3 share one cause)**
+1. Why did reviewers find the results saying more than the rules and outputs? → The results were written to be useful to Lily, and usefulness pulled the wording past what the rule's outcome said.
+2. Why wasn't that caught before QA? → The rule 14 check compares each [E] tag and superlative with its output line; it does not compare a **stated outcome** with the **rule's outcome**, or a **figure compared with a threshold** with the **figure the threshold was defined on**.
+3. Why only tags and superlatives? → Rule 14 was written from Process, where errors were wrong tags and generalisations; in Process no rule had an outcome to state.
+4. Why did item 2 repeat within one edit? → The fix checked the new number (35.12%) but not the sentences that compared it with the cutoff.
+5. Why does this matter most in Analyse? → Here the claims are decisions: a re-worded outcome changes what Lily's team does, exactly what plan rule 8 exists to prevent.
+
+**Root cause:** the pre-show check covers whether a figure or word matches its source, not whether an **outcome or comparison** matches the **rule that defines it**.
+
+**Changes (proposed; need the owner's yes and a `plan:` commit)**
+- **Rule 14 extended:** before results are shown, (a) each decision's stated outcome is checked word for word against the frozen rule's outcome; (b) every comparison with a threshold uses the figure the threshold was defined on; (c) after any edit that adds a figure, every sentence comparing figures is re-read. (The adopted QA checklist's D7 and D9 cover the same at QA; this puts it before QA.)
+- **Promises in packages tracked:** each "we will" in a package to Lily gets a line in the stage record's carried items when it is sent.
+
+**Course material**
+- *Course 5:* the four phases of analysis (organise: one view; format: checked in Process; get input: ANALYSE-01, QA; transform: rules and comparisons); "check and recheck" and validation types in every script (expected values, second-method checks, sums); calculations with GROUP BY, CASE, RANK; no temporary tables needed.
+- *Course 7:* pandas grouping not needed; all aggregation in SQL (stated in the mapping).
+- *Intermediate SQL guide:* CASE, COUNT ... FILTER, RANK, UNION vs UNION ALL (round trips once vs twice).
+- *Course 1:* five whys (above); data strategy (rule 15: two re-runs declined with reasons; QA checklist cost stated); data life cycle (analyse phase).
+- *Case Analyze roadmap:* all five guiding questions and four key tasks answered (results, final table); deliverable "summary of your analysis" = `results.md`.
+- *Not yet applied, scheduled:* none for this stage.
 
 ## Owner notes
+Asked 2026-12-10; awaiting the owner (recorded as "none" if skipped).
 
 ## Stage close-out checklist (plan §4)
-- [ ] Course and case deliverables for this stage mapped and met (§3.0)
-- [ ] QA note passed
-- [ ] Review reply saved word for word
-- [ ] Outcome written
-- [ ] Prompt library for the stage written (`prompts/4_analyse.md`, TCREI format)
-- [ ] AI log up to date
-- [ ] README status and repository map updated
-- [ ] Analyst reflection written
-- [ ] Owner notes asked for
-- [ ] Commit checklist run (§11)
+- [x] Course and case deliverables for this stage mapped and met (§3.0): mapping table and results' final table
+- [x] QA note passed: QA notes 1–4 (FIX FIRST → PASS / fixes recorded; no further round per QA and owner)
+- [x] Review reply saved word for word: ANALYSE-01, -02, -03 replies
+- [x] Outcome written
+- [x] Prompt library for the stage written (`prompts/4_analyse.md`, TCREI format)
+- [x] AI log up to date (rows 56–66)
+- [x] README status and repository map updated
+- [x] Analyst reflection written
+- [x] Owner notes asked for
+- [x] Commit checklist run (§11): at the close commit
