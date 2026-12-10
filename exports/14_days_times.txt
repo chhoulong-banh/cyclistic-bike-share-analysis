@@ -1,0 +1,146 @@
+﻿File: scripts/14_days_times.sql  ->  database: demo_db  (read-only)
+
+corner                             | trip_year | visits | outside_usable | overnight
+-----------------------------------+-----------+--------+----------------+----------
+Navy Pier                          | 2,024     | 16,607 | 0              | 0        
+DuSable Lake Shore Dr & North Blvd | 2,024     | 9,736  | 0              | 0        
+DuSable Lake Shore Dr & Monroe St  | 2,024     | 7,938  | 0              | 0        
+Michigan Ave & Oak St              | 2,024     | 7,828  | 0              | 0        
+Shedd Aquarium                     | 2,024     | 6,172  | 0              | 0        
+Millennium Park                    | 2,024     | 6,048  | 0              | 0        
+Theater on the Lake                | 2,024     | 5,854  | 0              | 0        
+Dusable Harbor                     | 2,024     | 5,250  | 0              | 0        
+Kingsbury St & Kinzie St           | 2,024     | 4,477  | 0              | 0        
+Canal St & Madison St              | 2,024     | 3,334  | 0              | 0        
+Navy Pier                          | 2,025     | 17,684 | 0              | 0        
+DuSable Lake Shore Dr & Monroe St  | 2,025     | 8,425  | 0              | 0        
+DuSable Lake Shore Dr & North Blvd | 2,025     | 7,703  | 0              | 0        
+Michigan Ave & Oak St              | 2,025     | 7,469  | 0              | 0        
+Theater on the Lake                | 2,025     | 6,470  | 0              | 0        
+Millennium Park                    | 2,025     | 5,680  | 0              | 0        
+Shedd Aquarium                     | 2,025     | 5,341  | 0              | 0        
+Dusable Harbor                     | 2,025     | 4,577  | 0              | 0        
+Kingsbury St & Kinzie St           | 2,025     | 4,320  | 0              | 0        
+Canal St & Madison St              | 2,025     | 3,721  | 0              | 0        
+(20 rows)
+
+day_of_week | day_name | block | pct_2025 | rank_2025 | visits_2025 | pct_2024 | rank_2024 | corners_used
+------------+----------+-------+----------+-----------+-------------+----------+-----------+-------------
+6           | Fri      | 15-18 | 9.02     | 1         | 6587        | 8.77     | 1         | 10          
+5           | Thu      | 15-18 | 6.83     | 2         | 4820        | 6.72     | 4         | 10          
+6           | Fri      | 12-15 | 6.35     | 3         | 4837        | 7.04     | 3         | 10          
+4           | Wed      | 15-18 | 6.18     | 4         | 4264        | 7.22     | 2         | 10          
+2           | Mon      | 15-18 | 6.16     | 5         | 4565        | 6.25     | 5         | 10          
+3           | Tue      | 15-18 | 5.84     | 6         | 4095        | 5.96     | 6         | 10          
+6           | Fri      | 18-21 | 5.18     | 7         | 3908        | 4.41     | 11        | 10          
+5           | Thu      | 12-15 | 5.16     | 8         | 3776        | 4.43     | 10        | 10          
+2           | Mon      | 12-15 | 4.77     | 9         | 3554        | 4.55     | 8         | 10          
+4           | Wed      | 18-21 | 4.74     | 10        | 3432        | 5.44     | 7         | 10          
+5           | Thu      | 18-21 | 4.13     | 11        | 2973        | 4.16     | 12        | 10          
+3           | Tue      | 18-21 | 3.93     | 12        | 2903        | 3.59     | 15        | 10          
+3           | Tue      | 12-15 | 3.83     | 13        | 2921        | 3.87     | 14        | 10          
+2           | Mon      | 18-21 | 3.79     | 14        | 2836        | 3.96     | 13        | 10          
+4           | Wed      | 12-15 | 3.51     | 15        | 2587        | 4.51     | 9         | 10          
+6           | Fri      | 09-12 | 3.16     | 16        | 2328        | 3.29     | 16        | 10          
+5           | Thu      | 09-12 | 2.69     | 17        | 1868        | 2.26     | 17        | 10          
+3           | Tue      | 09-12 | 2.39     | 18        | 1627        | 2.03     | 20        | 10          
+2           | Mon      | 09-12 | 2.39     | 19        | 1695        | 2.25     | 18        | 10          
+4           | Wed      | 09-12 | 2.32     | 20        | 1580        | 2.18     | 19        | 10          
+3           | Tue      | 06-09 | 1.64     | 21        | 835         | 1.46     | 23        | 10          
+5           | Thu      | 06-09 | 1.63     | 22        | 854         | 1.49     | 22        | 10          
+4           | Wed      | 06-09 | 1.62     | 23        | 883         | 1.62     | 21        | 10          
+6           | Fri      | 06-09 | 1.52     | 24        | 982         | 1.31     | 24        | 10          
+2           | Mon      | 06-09 | 1.23     | 25        | 680         | 1.23     | 25        | 10          
+(25 rows)
+
+pos | day_of_week | block | pct_2025 | rank_2025 | rank_2024 | picked_total_pct | cutoff_pct | concentration                    
+----+-------------+-------+----------+-----------+-----------+------------------+------------+----------------------------------
+1   | 6           | 15-18 | 9.02     | 1         | 1         | 34.54            | 40.00      | does not meet the planning cutoff
+2   | 5           | 15-18 | 6.83     | 2         | 4         | 34.54            | 40.00      | does not meet the planning cutoff
+3   | 6           | 12-15 | 6.35     | 3         | 3         | 34.54            | 40.00      | does not meet the planning cutoff
+4   | 4           | 15-18 | 6.18     | 4         | 2         | 34.54            | 40.00      | does not meet the planning cutoff
+5   | 2           | 15-18 | 6.16     | 5         | 5         | 34.54            | 40.00      | does not meet the planning cutoff
+(5 rows)
+
+corner                             | day_of_week | block | visits | pct_of_corner | corner_rank
+-----------------------------------+-------------+-------+--------+---------------+------------
+Canal St & Madison St              | 4           | 15-18 | 345    | 9.27          | 1          
+Canal St & Madison St              | 3           | 15-18 | 322    | 8.65          | 2          
+Canal St & Madison St              | 5           | 15-18 | 308    | 8.28          | 3          
+Canal St & Madison St              | 2           | 15-18 | 254    | 6.83          | 4          
+Canal St & Madison St              | 3           | 06-09 | 243    | 6.53          | 5          
+Canal St & Madison St              | 6           | 15-18 | 238    | 6.40          | 6          
+Canal St & Madison St              | 5           | 06-09 | 211    | 5.67          | 7          
+Canal St & Madison St              | 4           | 06-09 | 194    | 5.21          | 8          
+Canal St & Madison St              | 2           | 06-09 | 130    | 3.49          | 9          
+Canal St & Madison St              | 5           | 18-21 | 123    | 3.31          | 10         
+Dusable Harbor                     | 6           | 15-18 | 511    | 11.16         | 1          
+Dusable Harbor                     | 4           | 15-18 | 324    | 7.08          | 2          
+Dusable Harbor                     | 5           | 15-18 | 308    | 6.73          | 3          
+Dusable Harbor                     | 4           | 18-21 | 297    | 6.49          | 4          
+Dusable Harbor                     | 6           | 12-15 | 292    | 6.38          | 5          
+Dusable Harbor                     | 6           | 18-21 | 284    | 6.20          | 6          
+Dusable Harbor                     | 5           | 12-15 | 258    | 5.64          | 7          
+Dusable Harbor                     | 2           | 15-18 | 246    | 5.37          | 8          
+Dusable Harbor                     | 2           | 12-15 | 237    | 5.18          | 9          
+Dusable Harbor                     | 3           | 15-18 | 231    | 5.05          | 10         
+DuSable Lake Shore Dr & Monroe St  | 6           | 15-18 | 919    | 10.91         | 1          
+DuSable Lake Shore Dr & Monroe St  | 6           | 12-15 | 629    | 7.47          | 2          
+DuSable Lake Shore Dr & Monroe St  | 5           | 15-18 | 561    | 6.66          | 3          
+DuSable Lake Shore Dr & Monroe St  | 2           | 15-18 | 541    | 6.42          | 4          
+DuSable Lake Shore Dr & Monroe St  | 6           | 18-21 | 539    | 6.40          | 5          
+DuSable Lake Shore Dr & Monroe St  | 5           | 12-15 | 505    | 5.99          | 6          
+DuSable Lake Shore Dr & Monroe St  | 4           | 15-18 | 499    | 5.92          | 7          
+DuSable Lake Shore Dr & Monroe St  | 2           | 12-15 | 475    | 5.64          | 8          
+DuSable Lake Shore Dr & Monroe St  | 3           | 15-18 | 382    | 4.53          | 9          
+DuSable Lake Shore Dr & Monroe St  | 4           | 18-21 | 356    | 4.23          | 10         
+DuSable Lake Shore Dr & North Blvd | 6           | 15-18 | 783    | 10.16         | 1          
+DuSable Lake Shore Dr & North Blvd | 3           | 18-21 | 524    | 6.80          | 2          
+DuSable Lake Shore Dr & North Blvd | 5           | 15-18 | 521    | 6.76          | 3          
+DuSable Lake Shore Dr & North Blvd | 3           | 15-18 | 501    | 6.50          | 4          
+DuSable Lake Shore Dr & North Blvd | 6           | 18-21 | 499    | 6.48          | 5          
+DuSable Lake Shore Dr & North Blvd | 2           | 15-18 | 495    | 6.43          | 6          
+DuSable Lake Shore Dr & North Blvd | 6           | 12-15 | 463    | 6.01          | 7          
+DuSable Lake Shore Dr & North Blvd | 4           | 15-18 | 460    | 5.97          | 8          
+DuSable Lake Shore Dr & North Blvd | 2           | 18-21 | 455    | 5.91          | 9          
+DuSable Lake Shore Dr & North Blvd | 4           | 18-21 | 438    | 5.69          | 10         
+Kingsbury St & Kinzie St           | 6           | 15-18 | 300    | 6.94          | 1          
+Kingsbury St & Kinzie St           | 5           | 15-18 | 297    | 6.88          | 2          
+Kingsbury St & Kinzie St           | 4           | 15-18 | 278    | 6.44          | 3          
+Kingsbury St & Kinzie St           | 3           | 15-18 | 263    | 6.09          | 4          
+Kingsbury St & Kinzie St           | 2           | 15-18 | 249    | 5.76          | 5          
+Kingsbury St & Kinzie St           | 3           | 06-09 | 221    | 5.12          | 6          
+Kingsbury St & Kinzie St           | 4           | 06-09 | 213    | 4.93          | 7          
+Kingsbury St & Kinzie St           | 5           | 06-09 | 213    | 4.93          | 7          
+Kingsbury St & Kinzie St           | 6           | 12-15 | 205    | 4.75          | 9          
+Kingsbury St & Kinzie St           | 5           | 18-21 | 173    | 4.00          | 10         
+(100 rows, showing first 50)
+
+day_of_week | block | member_pct_2025 | member_rank
+------------+-------+-----------------+------------
+1           | 12-15 | 4.12            | 1          
+3           | 15-18 | 4.06            | 2          
+4           | 15-18 | 4.03            | 3          
+4           | 18-21 | 3.95            | 4          
+7           | 15-18 | 3.95            | 5          
+1           | 15-18 | 3.94            | 6          
+5           | 15-18 | 3.92            | 7          
+7           | 12-15 | 3.90            | 8          
+2           | 15-18 | 3.68            | 9          
+3           | 18-21 | 3.67            | 10         
+(10 rows)
+
+by    | value | visits
+------+-------+-------
+block | 06    | 4,234 
+block | 09    | 9,098 
+block | 12    | 17,675
+block | 15    | 24,331
+block | 18    | 16,052
+day   | 2     | 13,330
+day   | 3     | 12,381
+day   | 4     | 12,746
+day   | 5     | 14,291
+day   | 6     | 18,642
+(10 rows)
+

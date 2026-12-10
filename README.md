@@ -54,6 +54,7 @@
 | [`scripts/11_who.sql`](scripts/11_who.sql) | Analyse: the Who rule with close-call checks A1 and A2 (read-only) | Analyse |
 | [`scripts/12_when.sql`](scripts/12_when.sql) | Analyse: the When rule for the target group (read-only) | Analyse |
 | [`scripts/13_where.sql`](scripts/13_where.sql) | Analyse: the Where rule, coverage fallback and merged-corner dock split (read-only) | Analyse |
+| [`scripts/14_days_times.sql`](scripts/14_days_times.sql) | Analyse: days and times for on-site promotion, rule from ANALYSE-01 (read-only) | Analyse |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |

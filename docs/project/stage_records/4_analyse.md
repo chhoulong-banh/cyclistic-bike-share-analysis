@@ -36,7 +36,7 @@
 ## Owner runs and sittings (plan §13; planned: 2 sessions)
 | Date | Sitting | Runs so far | Note |
 |---|---|---|---|
-| 2026-12-10 | 1 | 2 | Stage opened; ANALYSE-01 accepted; run 1 (scripts 10, 11); run 2 (12, 13) |
+| 2026-12-10 | 1 | 4 | Stage opened; ANALYSE-01 accepted; run 1 (scripts 10, 11); run 2 (12, 13); run 3 (14); run 4 (14 re-run) |
 
 ## Steps
 ### Step 4.0 — required reading and stage record opened (Senior Data Analyst, 2026-12-10)
@@ -91,6 +91,22 @@ Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask pr
 - **#9 condition 2** [E, 13 P5]: the only merged corner recommended is Navy Pier; unmerged, its main dock alone ranks 1 in both years → still recommended. The "/" dock: 1,599 trips in 2025 (rank 261). P5 dock totals exceed P2's corner total by trips between two docks of one corner (31,003 vs 30,889), as the script note says.
 - **Surprise (for results):** 7 of the 10 recommended corners are lakefront or visitor sites (Navy Pier, the two DuSable Lake Shore Dr corners, Millennium Park, Shedd Aquarium, Theater on the Lake, Dusable Harbor); only 2 (Kingsbury St & Kinzie St, Canal St & Madison St) are in the member 2025 top 10 [E, P6]. The everyday-style definition (weekday, daytime, ≤ 30 min) also captures short weekday trips at visitor sites [A]; this is a finding for Lily, not a rule change.
 - Count: 2 owner runs, sitting 1 of 2 planned. Next: days-and-times script (summer, these 10 corners, ANALYSE-01 rule).
+
+### Step 4.1d — script 14 written: days and times (Data Analyst, 2026-12-10)
+- `scripts/14_days_times.sql` applies the ANALYSE-01 rule as accepted: summer (12), the 10 corners (13 P2), everyday-style usable slots (25). T1 visits per corner and outside-usable/overnight checks (expected 0); T2 pooled shares and ranks, both years; T3 the pick in SQL and the concentration test with Lily's wording; T4 each corner's own top 10 (exceptions); T5 members at the same corners; T6 visits by day and by block, summing to T1.
+- QA note 2 guard: zero-visit corners are skipped in the average and would show in T1. **Check the checker (rule 14):** the pick is applied in SQL (T3) and readable by hand from T2; the two must agree.
+- **Owner run 3.** Count after it: 3 runs, sitting 1 of 2 planned.
+
+### Step 4.2c — owner run 3 (owner, 2026-12-10; output `exports/14_days_times.txt`)
+- **Checks** [E]: T1 outside-usable 0 and overnight 0 for every corner (definition holds); no zero-visit corner (corners_used 10 in every slot). 2025 visits: T1 sum 71,390 = T2 slot sum = T6 by day = T6 by block (all by hand). T3 pick = the pick read by hand from T2 (rule 14).
+- **Pick** [E, T3]: Fri 15–18 (9.02%), Thu 15–18 (6.83%), Fri 12–15 (6.35%), Wed 15–18 (6.18%), Mon 15–18 (6.16%); 2024 ranks 1, 4, 3, 2, 5 (all ≤ 10). Together **34.54%** of visits (average over corners), cutoff 40% (2 × 5/25) → **does not meet the planning cutoff** (Lily's wording: not evidence that timing cannot matter). Next slots: Tue 15–18 rank 6 (5.84%); 15–18 is the busiest block every weekday.
+- Members at the same corners [E, T5]: weekend and weekday afternoons; their top slot is Sunday 12–15 (4.12%).
+- **Defect (routine):** T4 printed 100 rows and the runner shows 50, so 5 corners' exception checks were cut. From the 5 shown, picked slots in each corner's own top 10: Canal St & Madison St 4, Dusable Harbor 5, DuSable LSD & Monroe 5, DuSable LSD & North Blvd 5, Kingsbury 5 (by hand). T4 rewritten as one row per corner; **owner run 4** re-runs script 14 to `exports/14_days_times_run2.txt` (run 1 kept). Expected: other results identical to run 1.
+
+### Step 4.2d — owner run 4 (owner, 2026-12-10; output `exports/14_days_times_run2.txt`)
+- Compared with run 1 line by line: only T4 differs (as intended); every other result identical [E].
+- T4 [E]: all 10 corners have 4 or 5 of the picked slots in their own top 10 (Canal St & Madison St 4, Theater on the Lake 4, all others 5) → **no exceptions to the common rota**. Own top slot is Fri 15–18 at 8 corners, Wed 15–18 at Canal St & Madison St, Mon 12–15 at Shedd Aquarium. Run 1's five values match (4, 5, 5, 5, 5).
+- Count: 4 owner runs, sitting 1 of 2 planned. All rule scripts done; next: `docs/4_analyse/results.md` (no database work).
 
 ## Packages and replies
 
