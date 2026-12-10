@@ -1,0 +1,292 @@
+**Status: In progress.** Opened 2026-12-10. Plan: `docs/project/plan.md` §3 Stage 4.
+
+# Stage record — 4 Analyse
+
+## Required reading (plan §3.0, done 2026-12-10, before any Analyse work)
+- **Case study, Analyze section and roadmap**: five guiding questions (how to organise the data for analysis; is it properly formatted; what surprises; what trends or relationships; how the insights answer the business questions), four key tasks (aggregate the data so it is useful and accessible; organise and format it; perform calculations; identify trends and relationships), deliverable: *a summary of your analysis*. The SQL route: explore (rows, distinct values, min, max, mean), JOIN where relevant, summary statistics, save interesting trends to a table. The spreadsheet route's suggested descriptives: mean and max `ride_length`, mode of `day_of_week`, average `ride_length` and trip counts by rider type and by day of week; look at seasons.
+- **Course 5**, *Analyze Data to Answer Questions* (contents; the analysis process, when you get stuck, all about the analyze stage, when to use which tool, calculations, GROUP BY / ORDER BY, check and recheck, validation types, temporary tables; spreadsheet and BigQuery how-to walkthroughs skimmed only): the four phases of analysis (**organise**, **format and adjust**, **get input from others**, **transform**: find relationships and calculate); sort and filter; data type conversion; data validation and conditional formatting; aggregation, JOINs, aliases, subqueries; calculations (aggregates with GROUP BY, conditional calculations, pivot tables); **the data-validation process: check and recheck**, and six validation types (type, range, constraint, consistency, structure, code); **temporary tables**.
+- **Course 7**, *Introduction to Data Analysis Using Python* (contents and module 4 sections): pandas dataframes, Boolean masking, grouping and aggregation, merging; clean code and comments that scaffold the code.
+- **Your Intermediate Guide to SQL**: query structure (SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT); INNER vs LEFT JOIN; aggregators and COUNT(DISTINCT); CASE, IF, COALESCE; temporary tables; creating and deleting tables.
+- **Course 1** (all stages): data life cycle (Analyse = analyse phase); data strategy (tools, time, effort; rule 15); five whys; gap analysis.
+
+## Course and case mapping (plan §4 item 8; rule 12)
+| Course or case item | How this stage meets it | Where |
+|---|---|---|
+| Case: organise data for analysis | One view, `analysis.trips` (10,982,861 trips, standard station names); no new copies of the data | Cleaning audit §4; scripts from `scripts/10_` |
+| Case: properly formatted? | Already checked in Process (types, Chicago local time, `ride_length_min`, `day_of_week`); not repeated | Cleaning audit §5 |
+| Case: aggregate; perform calculations | Each frozen rule computed by GROUP BY / CASE in numbered, read-only scripts; shares state their denominators | Scripts 10+; `results.md` |
+| Case: trends and relationships | Casual vs member comparison for every rule's measure (day, hour, length, season, station); 2025 beside 2024 | `results.md` |
+| Case: surprises | A "surprises" line in `results.md`, each tagged [E] with its output line | `results.md` |
+| Case: how insights answer the business questions | Each rule written as "if X → Y" and applied exactly as frozen; draft Who/When/Where recommendations at stage end (plan §3, note) | `results.md`; ANALYSE-0n |
+| Case: deliverable, a summary of the analysis | `docs/4_analyse/results.md` | Step 4.3 |
+| Case and starter script: descriptives (mean, median, max, min ride length; mode of day; by rider type and by day of week) | Included as one descriptive script so the case's standard comparison is covered, not only the rules | Script 10 (proposed) |
+| Course 5: get input from others | Days and times definitions to Lily before any query (change register #4); QA in a separate session | ANALYSE-01; QA note |
+| Course 5: check and recheck; validation types | Each script carries Expected checks: totals reconcile with Process (10,982,861; 2025 casual 1,915,675); range checks on shares (0–100%); one value traced by hand (rule 14) | Scripts; QA note |
+| Course 5 / SQL guide: temporary tables | Used only if a script needs an intermediate result; never permanent objects outside schema `analysis` (rule 6) | Scripts |
+| SQL guide: CASE, COUNT(DISTINCT), HAVING, ORDER BY | Everyday-style flag by CASE; ties ranked with RANK (brief A4) | Scripts |
+| Course 7: pandas grouping, Boolean masking | Not needed: all aggregation is in SQL on the database; Python used only if Share needs chart data. Stated, not silently skipped | — |
+| Course 1: data strategy (rule 15) | Owner runs counted at each run against 2 planned sessions (plan §13) | Each step below |
+
+## Carried into this stage
+- **#4** Days and times for on-site promotion: definitions and decision rule to Lily and accepted **before** any query that measures them.
+- **#9** For any recommended merged corner: dock split and whether it is still recommended unmerged (Wilton Ave & Diversey Pkwy first).
+- **A1 inputs fixed** (cleaning audit §4): 2025 casual removed 83,785; kept 1,915,675 → band B = 100 × 83,785 ÷ 1,999,460 = 4.19 points, computed from fixed inputs before the share [derived; parts shown].
+- Disclosure (brief §5): every rule was set by someone who had seen earlier figures on what it tests.
+
+## Owner runs and sittings (plan §13; planned: 2 sessions)
+| Date | Sitting | Runs so far | Note |
+|---|---|---|---|
+| 2026-12-10 | 1 | 0 | Stage opened; ANALYSE-01 accepted; no run yet |
+
+## Steps
+### Step 4.0 — required reading and stage record opened (Senior Data Analyst, 2026-12-10)
+This file. Next: ANALYSE-01, days and times definitions and decision rule for Lily (#4), before any query.
+
+### Step 4.0b — further reading (Senior Data Analyst, 2026-12-10; owner asked "anything else you need to read")
+Read: `1_ask.md` (ASK-01, ASK-02 reply, ASK-04 and reply, ASK-05 reply); `prompts/reviewer_lily.md`, `prompts/roleplay_setup.md`; the private handling policy (project doc); `scripts/09_process_trace.sql` header, `sql/03_clean.sql` derived columns, the `analysis.trips` view in script 08; cleaning audit §1–§3, §5–§7; `data_source.md` §7; `prompts/3_process.md`; Process record steps 3.10–3.15 and QA notes 1–2 in full; case Share and Act roadmaps; the case's Python starter script; course 5 sections listed above. **Not opened on purpose:** `Case Study 1 - Cyclistic bike/Claude outputs/` (an earlier version of this project, 2026-12-02 to 12-07: analysis scripts, report, deck). Its results would show day and hour patterns before the days-and-times rule is set (plan rule 8), and plan rule 1 says not to work from earlier versions. File names only were listed. `WorkingDocuments/` is empty.
+
+What this changes for the next steps:
+| Finding | Source | Effect |
+|---|---|---|
+| Lily's exact ask: "recommended days and times of day for on-site promotion, supported by the selected group's activity"; channels are station signage and on-site promotion only; no individual contact | ASK-04 reply C; ASK-02 reply 5 | ANALYSE-01 defines days and time bands for **staffed or timed on-site promotion** at Where locations, from the target group's trips; nothing about reaching individuals |
+| The target group is not known until the Who rule is applied | Brief §3 | The days-and-times rule must be written for **either** group (everyday-style or leisure-style), fixed before Who is computed |
+| Earlier versions of this project saw results; whether they included day-and-hour patterns of the target group is unknown [U] | `Claude outputs/` file names; brief §5 disclosure | ANALYSE-01 discloses this plainly (plan rule 8), as the brief did for Who/When/Where |
+| In Ask, every rule had a QA check (step 1.5) before Lily saw it | `1_ask.md` | **Question for the owner:** QA check of ANALYSE-01 before it goes to Lily? Plan §3 Stage 4 does not say; the Ask precedent says yes |
+| Lily reviews usefulness first, then evidence; ACCEPT/REVISE/REJECT; one block per package | `reviewer_lily.md`, `roleplay_setup.md` §2 | ANALYSE-01 follows that format; asks for one decision, with a default |
+| Columns available: `day_of_week` (1 = Sunday), `start_hour` (0–23), `is_weekend`, `trip_year`, `trip_month`, `season`, `ride_length_min`, `has_start_station`, `start_station_std` / `end_station_std`; times are Chicago local `timestamp`; no holiday flag | `sql/03_clean.sql` lines 89–107; script 08 view | Scripts use these columns as stored; no recomputed weekday or hour; holidays stay weekdays (brief §2) |
+| Script standard in use: header fields, `-- database: DB_NAME` on line 1, guard that the view exists, Expected on each query, grain stated (rule 14), read-only runner | `scripts/09_process_trace.sql`; `scripts/run_sql.py` | Scripts 10+ follow it |
+| Lessons from Process QA: state each query's grain; tag [A] what a query cannot prove; fix inputs before results | QA notes 1–2; `prompts/3_process.md` | Applied in ANALYSE-01 and the scripts |
+| Course 5 "check and recheck": common-sense checks (e.g. a weekday-only figure has no weekend rows); guard against division by zero | Course 5, module 4 | Each script adds such a check |
+| Packages and commits: no host names, credentials or transcripts; secret scan before commit | Private handling policy | Applied |
+
+### Step 4.1a — ANALYSE-01 drafted: days and times definitions and decision rule (Senior Data Analyst, 2026-12-10)
+Owner decision (2026-12-10): QA checks ANALYSE-01 before it goes to Lily (Ask precedent, step 1.5).
+**Rule 12 mapping:** course 2 (SMART: specific cells, measurable share, action = staffing slots, time-bound = launch season, 2025/2024); course 5 (aggregate and calculate: counts by day and block; "check and recheck": the 42 cells must sum to the total, no cell outside 06:00–23:59); course 1 (data strategy, rule 15: one extra script, no extra owner sitting; the campaign team's cost is staff hours, sized by the cap); case Analyze (trends and relationships: target group beside members in the same cells).
+**Alternative explanations considered (rule 12)** for "busy cell = good promotion slot": (a) busy because of members, not the target group → the rule uses target-group visits only and shows members beside them; (b) busy in one year only → 2024 stability check; (c) busy in a season other than the launch season → counted in the launch season only; (d) a cell busy across all locations but quiet at each → counted at the Where locations, with each location's own top cell shown; (e) promotion reaches people at the station, not trips → "visits" counts both pick-ups and drop-offs. Not covered and stated as limits: weather, events, riders who see signage but don't ride.
+**Rule 8 disclosure:** this rule is set before any day-and-hour query in this project, but earlier versions of the project (2026-12-02 to 12-07) produced analysis outputs that may include day and hour patterns; this analyst team has not opened them. Thresholds are analyst proposals [A].
+
+## Packages and replies
+
+### ANALYSE-01 — analyst team → Lily (revised after QA notes 1–2: Analyse, 2026-12-10; QA PASS; sent 2026-12-10)
+*First draft (step 4.1a) not sent; backup `private/backups/2026-12-10/4_analyse_before_qa1_fixes.md`. Changes listed in "Fixes made after QA note 1".*
+```
+ANALYSE-01: days and times for on-site promotion - definitions to accept
+
+Lily, in ASK-04 you asked us to recommend days of the week and times of
+day for on-site promotion, supported by the target group's activity,
+and to agree the definitions before we measure anything. Here they are.
+In this project we have run no day or time query. Earlier work on this
+data did show us how often casual trips fall on weekday daytimes (as the
+brief says); as far as we know we have not seen figures by slot or by
+location. Our QA Analyst has checked this note.
+
+What we will count
+- Visits: a target-group trip starting at a location (at its start
+  time) or ending there (at its end time). A trip that starts and ends
+  at the same location counts as two visits, because riders are at the
+  station twice. (Where counts such a trip once; here we count when
+  people are present.)
+- Season: the launch season the When rule picks (spring = March-May,
+  summer = June-August). 2025 decides; 2024 checks stability.
+- Slots: each day of the week (public holidays count as weekdays)
+  split into 3-hour blocks from 06:00 to 24:00, Chicago time: 06-09,
+  09-12, 12-15, 15-18, 18-21, 21-24. 42 slots in all. Overnight
+  (00-06) is left out: we assume overnight staffing isn't realistic;
+  we'll report how many visits fall there.
+- Usable slots: only slots the target group can fill by its own
+  definition. Everyday-style trips are weekday trips starting 06:00-
+  19:59 and lasting 30 minutes or less, so they can only fill weekday
+  blocks from 06:00 to 21:00: 25 slots. Leisure-style trips can fall in
+  any of the 42. So for the everyday-style group the question is
+  *which weekday blocks*, not weekday or weekend; that part is already
+  settled by the definition.
+
+Which locations
+- One schedule for all campaign locations, so your team can plan one
+  staffing rota. Each location counts equally (we average the
+  locations' shares), so the busiest corner, such as Navy Pier, can't
+  set the timing for the rest.
+- Computed first on the Where shortlist. Under the test design you
+  chose, campaign stations may differ from the shortlist, so we re-run
+  the same rule on the actual campaign stations once they are drawn
+  (final recommendations stage).
+- If Where falls back to areas, the same areas. If Where can't be
+  answered from trip data, we use all target-group visits (trip
+  starts and ends) city-wide, labelled as city-wide.
+
+The rule (works for whichever group the Who rule picks)
+1. Share of a slot = for each location, its target-group visits in
+   that slot ÷ its target-group visits in all usable slots, in the
+   launch season; then averaged over the locations.
+2. Recommend at most 5 slots: those ranked 1-5 in 2025 that are also in
+   the 2024 top 10 for the same season. Fewer is possible; we'll say
+   which dropped out. Equal shares: order by 2024 rank, then earlier
+   day (Monday first), then earlier block; the list never goes past 5.
+   Why 5: about 15 staffed hours a week per location, a modest first
+   commitment. Why top 10 in 2024: as for Where, slots move a little
+   from year to year, and one-year spikes are dropped.
+3. If the recommended slots hold less than twice the share an even
+   spread would give them (5 slots: 40% for everyday-style, 24% for
+   leisure-style), we'll say activity is too even for timing to
+   matter much, and timing becomes your team's choice. Business reason:
+   below that, choosing times wouldn't concentrate staff effort enough
+   to be worth planning around.
+4. Shown alongside, not used to decide: the same slots for trips
+   labelled member; visits by day and by block on their own; each
+   location's busiest slot, flagging any location where most of the
+   schedule falls outside its own top 10.
+
+What this can't tell you
+- Visits are trips, not people, and not people a promoter would reach.
+- Trips that don't start or don't end at a station (mostly e-bikes)
+  aren't counted at that end, unless Where has fallen back to areas.
+- Weather and events aren't separated out.
+
+What we need from you
+Please reply ACCEPT, or change anything above. We run no day or time
+query until you accept. The one number we'd most like you to check:
+5 slots per location (about 15 staffed hours a week). If your team can
+staff more or fewer, tell us the number.
+
+Please reply in your standard format, labelled "ANALYSE-01 reply".
+```
+
+### ANALYSE-01 reply — Lily (GPT), 2026-12-10 (relayed by the owner)
+```
+ANALYSE-01 reply
+
+* Verdict: ACCEPT — I accept the definitions and rules. Use up to five slots per location, approximately 15 staffed hours weekly, as a provisional planning commitment. Actual staffing and budget still need confirmation.
+* Must-fix: None.
+* Nice-to-have: If the concentration threshold is missed, distinguish “this schedule does not meet our planning cutoff” from evidence that timing cannot matter. Keep location-level exceptions visible when applying the common rota.
+* Campaign-team line: Plan for one shared weekly schedule of up to five three-hour slots, supported by stable target-trip activity and recalculated for the actual campaign locations.
+```
+Recorded: days-and-times definitions and rule **accepted by simulated Lily (GPT), 2026-12-10**, round 1; frozen like the brief's rules (change register #4 closed). 5 slots = provisional planning commitment [A]; staffing and budget [U]. Nice-to-haves: both are wording within the accepted rule, taken as routine: if rule 3 is missed, results say "does not meet the planning cutoff", not "timing doesn't matter"; location exceptions (rule 4 flags) shown beside the common rota in results.
+
+## QA note
+### QA note 1: Analyse (2026-12-10, word for word)
+
+**QA note 1: Analyse**
+
+I read the plan in full, the Analyse stage record (steps 4.0, 4.0b and 4.1a, and the ANALYSE-01 package), the brief and change register #4 and #9. I edited no files.
+
+**Checked**
+- **Scope.** ANALYSE-01 answers what Lily asked for in ASK-04 C: days of the week and times of day for on-site promotion, from the target group's activity. It stays within brief §6: no individual contact, and station promotion only. Following change register #4, it is sent before any query that measures days and times.
+- **Locations.** The note uses corners, not single docks, matching register #9, and falls back to areas when Where does (A5).
+- **Season and years.** The season comes from the When rule, 2025 decides and 2024 checks stability, as in brief A3. Public holidays count as weekdays, as in brief §2.
+- **Threshold reasons.**
+  - 3-hour blocks: about one promotion shift.
+  - Starting at 06:00: overnight staffing assumed unrealistic.
+  - 5 slots: about 15 staffed hours a week per location.
+  - 2024 top 10: the same stability reasoning as Where.
+  - 25%: the arithmetic is right; spreading visits evenly over 42 slots gives 5 slots 11.9%. But this reason is weak; see item 2.
+- **Alternative explanations (plan rule 12).** The five alternatives listed are sensible, and the limits that remain (weather, events, people who see signage but don't ride) are stated to Lily.
+- **Counting visits.** Counting a round trip as two visits differs from A4, which counts it once. The note explains why, so the difference is deliberate and visible.
+
+**Failed**
+1. **The disclosure understates what the team has seen (plan rule 8).**
+   - *What's wrong:* the note says earlier versions "may have looked at day and hour patterns. We haven't opened them". But brief §5, which Lily accepted, says the team **has seen how often casual trips fall on weekday daytimes**, and the stage record repeats it ("every rule was set by someone who had seen earlier figures on what it tests"). The opening line, "We have not run any day or time query yet", is true only for this project.
+   - *Why it matters:* this is a day-and-time rule, and the one day-and-time figure the team has actually seen isn't mentioned. Lily would accept the rule believing it was set more blind than it was.
+   - *Fix:* say it the way brief §5 does: "We have seen how often casual trips fall on weekday daytimes, but not figures by slot or by location, as far as we know."
+2. **For the everyday-style group, the answer is largely fixed by the group's own definition, and rule 3 can't trigger.**
+   - *What's wrong:* everyday-style trips are weekday trips that start between 06:00 and 19:59. So their visits fall almost only in weekday slots from 06:00 to 21:00, about 15 of the 42 slots, and the 20 weekend slots are empty by definition. Ranking would then "recommend weekday daytime", which says nothing new.
+   - *Rule 3 is affected too:* if visits are spread evenly over about 15 possible slots, 5 slots already hold about 33%, so the 25% test can never trigger. The same structural gaps apply to the leisure-style group in the other direction.
+   - *Why it matters:* the note says the rule "works for whichever group", but for one group its result partly restates the Who definition. A rule that can't fail isn't a decision rule.
+   - *Fix:*
+     - rank only among the slots the target group can occupy;
+     - set the 25% comparison against an even spread over those slots;
+     - tell Lily plainly that, for the everyday-style group, the choice is *which* weekday blocks, not weekday or weekend.
+3. **It's unclear which locations, and whether there's one schedule or one per location.**
+   - *One schedule or one per location:* step 1 ranks slots pooled across all locations, which gives one schedule. But the decision question asks about "5 slots per location", and the record mentions "each location's own top cell". A pooled ranking is weighted towards the busiest corner, so a top corner such as Navy Pier could set the timing for every other corner. Lily can't tell which she is accepting.
+   - *Conflict with A7:* under Lily's design choice, campaign stations may come from outside the Where shortlist, and some shortlisted stations get no campaign. Slots computed on the shortlist may not fit the stations that actually run the campaign.
+   - *Missing case:* if Where is "not answerable from trip data" (A5), there are no locations, and the rule doesn't say what happens.
+   - *Fix:*
+     - state one schedule for all locations (pooled) or one per location, and give the reason;
+     - say the slots are re-run for the actual campaign stations once the Stage 6 pairing is drawn (change register #3);
+     - add the missing case: all target-group visits city-wide, labelled as such.
+4. **Shares have no stated denominator, and "silence means yes" conflicts with change register #4.**
+   - *Denominator:* "share of visits" doesn't say out of what. It could be the 06:00–24:00 visits only, or all visits including overnight, and pooled or per location. Rule 3's 25% depends on that choice, and plan §8 requires every percentage to name its denominator.
+   - *Default by silence:* "If we don't hear otherwise, we'll use 5" makes silence count as agreement. Register #4 requires the definitions to be **accepted** before any query.
+   - *Fix:* name the denominator in rule 1, and say that no query runs until Lily replies ACCEPT. The 5 can stay as the proposed default inside that reply.
+
+**Not blocking**
+- *Ties:* the note orders equal shares by 2024 rank, but gives no final tie-break (A4 uses name) and doesn't say whether a tie at 5th place can make the list longer than 5. State "at most 5", as A4 does.
+- *The 25% reason:* it is statistical ("twice an even spread"), not a business reason. After the item 2 fix, add one plain business line, such as "below this, choosing a time wouldn't concentrate the staff's effort enough to be worth it [A]".
+- *Missing stations:* the limits mention e-bike trips that don't *end* at a station. Trips that don't *start* at one are also uncounted, unless Where has fallen back to areas.
+
+**Verdict: FIX FIRST.**
+- Items 1 and 4 are wording.
+- Item 2 changes how the rule is built.
+- Item 3 needs one sentence each on pooled versus per location, on A7, and on the missing case.
+
+None of these needs a query, and the rule should go to Lily only after these fixes. Once they're made, I'm happy to check the revised package if you'd like; otherwise the analyst team can record the fixes and send it.
+
+### Fixes made after QA note 1: Analyse (Senior Data Analyst, 2026-12-10)
+| QA item | Fix in ANALYSE-01 |
+|---|---|
+| 1 Disclosure | Opening now says, as brief §5 does, that earlier work showed how often casual trips fall on weekday daytimes; no slot or location figures seen as far as we know |
+| 2 Rule restates the definition; rule 3 can't trigger | Ranking only among **usable slots** (everyday-style 25, leisure-style 42); rule 3 now compares with an even spread over usable slots (5 slots: 40% / 24%); Lily told that for everyday-style the choice is which weekday blocks. **Correction to QA's count (rule 14, check the checker):** everyday-style visits can fill Mon–Fri × blocks 06–09 … 18–21 (starts to 19:59, ends by 20:29) = 5 × 5 = **25** slots, not about 15; with 25, the old 25% test could trigger (even spread gives 5 slots 20%), but QA's point stands: it did not scale with the group, so the fix is kept |
+| 3 Locations | One pooled schedule, each location weighted equally (reason: one staffing rota; no corner dominates); re-run on actual campaign stations after the Stage 6 draw (change register #3); A5 "not answerable" case: city-wide target-group trip starts, labelled |
+| 4 Denominator; silence as yes | Rule 1 names the denominator (each location's visits in usable slots, launch season; averaged over locations); overnight visits reported, not in the denominator; "no query until you accept" replaces the silent default |
+| Not blocking: ties | "At most 5"; final tie-break earlier day (Monday first), then earlier block |
+| Not blocking: business reason for the threshold | Added: below it, choosing times wouldn't concentrate staff effort enough to plan around [A] |
+| Not blocking: missing start stations | Limit now covers trips that don't start or don't end at a station |
+
+
+### QA note 2: Analyse (2026-12-10, word for word)
+
+QA note 2: Analyse
+I read the revised ANALYSE-01 package and the fixes table. I edited no files.
+Your correction to my count is right. Everyday-style trips start on a weekday between 06:00 and 19:59 and last 30 minutes or less, so they end by 20:29. That puts their visits in five blocks a day (06–09 through 18–21) on five weekdays: 25 slots, not my "about 15". With 25 usable slots, an even spread gives 5 slots 20%, so the old 25% test could trigger, and my statement that it couldn't was wrong. The underlying point still holds, as you say: a fixed 25% didn't scale with the group, so the fix is the right one. I made this error by not checking my own number against the definition, the same thing plan rule 14 asks of the analyst team.
+Resolved
+
+1. Disclosure. The opening now matches brief §5: the team has seen how often casual trips fall on weekday daytimes, and, as far as it knows, no figures by slot or location. "In this project" correctly limits the no-query claim.
+2. The answer restating the definition.
+   * Ranking now uses only the usable slots: 25 for everyday-style, 42 for leisure-style. I checked the 42: leisure-style trips include weekday trips over 30 minutes and weekday trips outside 06:00–19:59, so every slot is reachable.
+   * The threshold scales with the group: twice an even spread is 2 × 5/25 = 40% and 2 × 5/42 ≈ 24%. Both numbers are correct.
+   * Lily is told plainly that for the everyday-style group the choice is which weekday blocks.
+3. Locations.
+   * There's one schedule with each location weighted equally, and the reason is given (one staffing rota, and no corner dominates).
+   * The rule is re-run on the actual campaign stations after the Stage 6 draw.
+   * The "not answerable from trip data" case now has a city-wide fallback.
+4. Denominator and silence. Rule 1 now names the denominator: each location's visits in its usable slots, in the launch season, averaged over locations. Overnight visits are reported but kept out of the denominator. "No query until you accept" replaces the default that took silence as agreement.
+
+* Not blocking items. All three are done:
+   * Ties: the list is capped at 5, with a final tie-break (earlier day, then earlier block).
+   * Threshold reason: a business reason is added and tagged [A].
+   * Limits: trips that don't start or don't end at a station are now covered.
+
+Not resolved or new
+None that blocks. Two small points the analyst team can fix while sending:
+
+* The city-wide fallback counts "trip starts", but the rule counts visits (starts and ends). If Where can't be answered, it's because station and coordinate coverage is too low. Visits by time don't need a station, so the fallback should count visits city-wide to stay consistent with rule 1.
+* Equal weighting needs a guard. A location with no target-group visits in its usable slots in the launch season would make its share divide by zero. One with very few visits would weigh as much as Navy Pier. Shortlisted corners are busy by definition, so this is unlikely, but state it in the script: drop locations with zero visits and report them, and give each location's visit count beside its share.
+
+Verdict: PASS. ANALYSE-01 can go to Lily once the city-wide fallback is reworded from "trip starts" to "visits". The guard belongs in the analysis script, not the package.
+
+### Fixes made after QA note 2: Analyse (2026-12-10)
+| Item | Fix |
+|---|---|
+| City-wide fallback | Package: "all target-group trip starts city-wide" → "all target-group visits (trip starts and ends) city-wide" |
+| Zero/low-visit guard | For the days-and-times script (not the package): locations with 0 target-group visits in usable slots in the launch season are dropped and reported; each location's visit count shown beside its share |
+
+## Routine fixes
+
+## Material issues
+
+## Outcome
+
+## Analyst reflection
+
+## Owner notes
+
+## Stage close-out checklist (plan §4)
+- [ ] Course and case deliverables for this stage mapped and met (§3.0)
+- [ ] QA note passed
+- [ ] Review reply saved word for word
+- [ ] Outcome written
+- [ ] Prompt library for the stage written (`prompts/4_analyse.md`, TCREI format)
+- [ ] AI log up to date
+- [ ] README status and repository map updated
+- [ ] Analyst reflection written
+- [ ] Owner notes asked for
+- [ ] Commit checklist run (§11)
