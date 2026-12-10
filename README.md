@@ -12,8 +12,8 @@
 |---|---|
 | 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
-| 3 Process | 🟡 In progress (2026-12-09): cleaning verified; station names standardised; cleaning audit drafted, QA next |
-| 4 Analyse | ⬜ Not started |
+| 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
+| 4 Analyse | ⬜ Next: days and times definitions to Lily before any query |
 | 5 Share | ⬜ Not started |
 | 6 Act | ⬜ Not started |
 

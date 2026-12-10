@@ -1,4 +1,4 @@
-**Status: Draft (2026-12-10)** · Stage 3 Process · Senior Data Analyst (Claude) · not yet checked by QA.
+**Status: Passed (2026-12-10)** · Stage 3 Process · Senior Data Analyst (Claude) · passed QA (notes 1–2: Process); fixes recorded in the stage record.
 
 # Cleaning audit
 

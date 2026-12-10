@@ -394,19 +394,59 @@ Fixes for QA note 2: Process (2026-12-10). QA does not need to check again.
 ## Material issues
 
 ## Outcome
+**Passed 2026-12-10.** The 2026-11-30 cleaning was reused and checked read-only (05: every rule effect reproduced). Station names standardised in schema `analysis` (39 dated decisions; 2,027 → 1,987 names; 703 depot trips removed by the view). Plan step 3.5 met (09: random rows traced to raw, every removal split by year and rider type). Cleaning audit passed QA (notes 1–2). Lily accepted that Where ranks corners, not single docks (PROCESS-01, change register #9). `data_notes.md` retired (change register #7). Analyses use **`analysis.trips`**: 10,982,861 trips.
+**Carried forward:** at the start of Analyse, days and times definitions to Lily before any query (#4); dock split for any recommended merged corner (#9); A1 inputs fixed (cleaning audit §4). At Act: pairing (#3, #9), tracking and approvals (#1), archive and destroy (#8).
+**Over plan:** two sittings and ten owner runs against one planned session (§13 signal reached, raised only in the final reflection).
 
 ## Analyst reflection
+*(Final, 2026-12-10; agreed by the owner.)*
+
+**Went well**
+- **Every figure held.** Two QA rounds recomputed the reconciliation, the §4 table, the year totals, the T1 ride lengths and weekdays and the A1 inputs: no figure was wrong [E, QA notes 1–2].
+- **Course 4 applied, not just named:** verification checklist item by item, data-integrity constraints as queries, changelog with the course's fields, random rows traced to raw, a fix-at-source note for the publisher, and "review the goal" as the Who/When/Where verdict.
+- **Decisions fixed before results:** A1's inputs (what counts as removed) were set before Analyse can see the share (plan rule 8).
+- **The right people for each decision:** method decisions by the analyst team; a definition change (corners, not docks) taken to Lily as a one-line acknowledgement; the owner only ran scripts.
+- **Rule 15 used both ways:** a re-run to earn an [E] tag was declined because it could not change the decision; a run that refreshed the database's reasons was asked for because the record would otherwise disagree with the data.
+- **The old notes were retired properly:** read line by line, 15 items placed, references updated in 8 files (first reported to the owner as 16: R1–R10 counted twice; corrected here).
+
+**Went wrong**
+1. **A claim the query could not support.** Step 3.12 tagged three merges "one dock [E]" from a query that grouped station IDs over the whole year, while its own comment said "same months". QA caught it.
+2. **An open item missed.** The two Hastings depot names were already an open item in the earlier notes; the first audit draft didn't carry it, and it was found again only by a new query.
+3. **Wording not checked against its own source.** "Widest merge Fort Dearborn, 53 m" when script 08's header said 72 m; "'*' labels sit on separate docks" generalised from two cases; one invented example ("Kingsbury St & Kinzie St ") caught by my own check; ai_log row numbers in the prompt library first cited wrongly.
+4. **A rule set after seeing the data,** not disclosed until QA asked (the 75 m merge distance; plan rule 8 requires the disclosure).
+5. **Owner effort over plan.** Ten owner runs (05, 06, 07, 08 runs 1–5, 09 runs 1–2) across two sittings against a plan of one session: the §13 signal "a stage takes 1 session longer than planned" was reached and not raised at the time. Each run was short, but the count was driven by findings arriving one QA round at a time.
+
+**Five whys (items 1–4 share one cause)**
+1. Why did QA find claims the evidence didn't support? → The claims were written from what the analyst expected the evidence to show.
+2. Why? → Results were read and the record written in one pass, without going back to the exact query line or source line behind each claim.
+3. Why wasn't that caught? → Rule 14 (check the checker) asks for one value traced by hand: it covers **numbers**, not **wording**.
+4. Why only numbers? → Earlier stages' errors were numeric (wrong table, wrong count), so the rule was written for them.
+5. Why does wording matter as much here? → In Process, the decisions are mostly words: an [E] or [A] tag, "widest", "all", "only", "same months". A wrong word changes what the reader trusts as much as a wrong number.
+
+**Root cause:** the project's verification covers numbers but not the wording of claims: evidence tags, superlatives and generalisations.
+
+**Changes** *(owner agreed; plan amended, commit 2b2de6e)*
+- **Rule 14 extended:** before a record is shown, every [E] tag and every superlative or generalisation ("widest", "all", "only", "same months", "none") is checked against the exact output line it cites; a query's comment states its grain (per year, per month, per name), and a claim may not be finer than that grain.
+- **Rule 13 extended:** when a record replaces or supersedes another, read the old one in full for open items **before** writing the new one, not at retirement.
+- **§13 tracking:** the analyst states the running count of owner runs and sittings against the plan at each owner run, and raises the over-run signal when it is reached.
+
+**Course material**
+- *Course 1:* five whys (above); data strategy (rule 15); data life cycle (Process = manage/clean; archive and destroy at Act, change register #8).
+- *Course 3:* primary key and foreign key corrected (`analysis.station_names`); flat, denormalised table; personal-data basis stated as no identifier, not country.
+- *Course 4:* as above under "went well". The course's "verify with a second method" was met by hand counts (1,988 names; 703 = sum of the split).
+- *Not yet applied, scheduled:* none for this stage.
 
 ## Owner notes
+Agreed with the final reflection and the plan changes ("agree and move on"); no further notes.
 
 ## Stage close-out checklist (plan §4)
-- [ ] Course and case deliverables mapped and met
-- [ ] QA note passed
-- [ ] Summary sent to Lily (`PROCESS-01`)
-- [ ] Outcome written
-- [ ] Prompt library written (`prompts/3_process.md`, TCREI format)
-- [ ] AI log up to date
-- [ ] README status and repository map updated
-- [ ] Analyst reflection written (five whys)
-- [ ] Owner notes asked for
-- [ ] Commit checklist run
+- [x] Course and case deliverables mapped and met (cleaning audit: case's five Process questions; course 4 checklist §5; step 3.10)
+- [x] QA note passed (QA note 2: Process: fixes recorded in step 3.14; QA stated no further check needed)
+- [x] Summary sent to Lily (`PROCESS-01`; reply "OK, corners")
+- [x] Outcome written
+- [x] Prompt library written (`prompts/3_process.md`, TCREI format)
+- [x] AI log up to date
+- [x] README status and repository map updated
+- [x] Analyst reflection written (mid-stage and final, five whys)
+- [x] Owner notes asked for (owner agreed with the reflection; no further notes)
+- [x] Commit checklist run
