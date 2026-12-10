@@ -229,6 +229,12 @@ Please reply "OK, corners" or tell us if you'd rather rank single
 docks. Nothing else needs a reply.
 ```
 
+### Reply — Lily (GPT), 2026-12-10
+```
+OK, corners
+```
+Recorded: Where ranks corners (standard names), not single docks. Change register #9 accepted by Lily; conditions 2 and 3 stand for Analyse and Stage 6.
+
 ## QA note
 *(First QA round of this stage also covers the Prepare addendum and the restored brief, as noted in their records.)*
 
