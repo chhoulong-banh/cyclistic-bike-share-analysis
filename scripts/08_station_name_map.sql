@@ -55,7 +55,7 @@ VALUES
     -- Spelling variants: same dock (0–72 m), case, '/' or '*' only -> most-used spelling, '*' dropped
     ('SOUTHPORT AVE & WAVELAND AVE',   'Southport Ave & Waveland Ave',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('SHEFFIELD AVE & FULLERTON AVE',  'Sheffield Ave & Fullerton Ave',  'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
-    ('WILTON AVE & DIVERSEY PKWY',     'Wilton Ave & Diversey Pkwy',     'map', 'same position, concurrent', '[A] Same position; both labels used all year (possibly two docks at one corner); one place for a campaign', '06 E2: 0 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
+    ('WILTON AVE & DIVERSEY PKWY',     'Wilton Ave & Diversey Pkwy',     'map', 'same position, concurrent', 'Separate docks at one corner (different station IDs in the same months, 09 S1); [A] merged because a campaign is placed at a corner; both labels used all year', '06 E2: 0 m; 07 R2; 09 S1: CHI00226 vs CHI02052', 'Senior Data Analyst', '2026-12-10'),
     ('LOOMIS ST & LEXINGTON ST',       'Loomis St & Lexington St',       'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('FRANKLIN ST & CHICAGO AVE',      'Franklin St & Chicago Ave',      'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('SHEFFIELD AVE & KINGSBURY ST',   'Sheffield Ave & Kingsbury St',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
@@ -66,12 +66,12 @@ VALUES
     ('WOOD ST & MILWAUKEE AVE',        'Wood St & Milwaukee Ave',        'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('ROCKWELL ST & ARCHER AVE\T',     'Rockwell St & Archer Ave',       'map', 'spelling', 'Stored name ends in the literal characters "\\t"; same dock (renamed Oct 2024)', '07 R1: 0 m; 08 first run M4 (1,989 vs 1,988 expected)', 'Senior Data Analyst', '2026-12-10'),
     ('MILWAUKEE AVE & WABANSIA AVE',   'Milwaukee Ave & Wabansia Ave',   'map', 'spelling', 'Same dock; "*" label Feb 2025 only', '06 E2: 0 m', 'Senior Data Analyst', '2026-12-10'),
-    ('LEAVITT ST & NORTH AVE',         'Leavitt St & North Ave',         'map', 'same position, concurrent', '[A] "/" vs "&"; both labels used Jan–Sep 2025; one place for a campaign', '06 E2: 16 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
+    ('LEAVITT ST & NORTH AVE',         'Leavitt St & North Ave',         'map', 'same position, concurrent', 'Separate docks at one corner (different station IDs in the same months, 09 S1); [A] merged because a campaign is placed at a corner; "/" label used Jan–Sep 2025', '06 E2: 16 m; 07 R2; 09 S1: CHI00428 vs CHI00649', 'Senior Data Analyst', '2026-12-10'),
     ('LASALLE ST & WASHINGTON ST',     'LaSalle St & Washington St',     'map', 'spelling', 'Same dock; letter case', '06 E2: 72 m, Aug 2025 only', 'Senior Data Analyst', '2026-12-10'),
     ('WENTWORTH AVE & CERMAK RD',      'Wentworth Ave & Cermak Rd',      'map', 'spelling', 'Same dock; "*" label replaced plain name in Feb 2025', '06 E2: 15 m; 07 R2', 'Senior Data Analyst', '2026-12-10'),
-    ('FORT DEARBORN DR & 31ST ST',     'Fort Dearborn Dr & 31st St',     'map', 'same position, concurrent', '[A] Same corner (53 m); both labels used all year (possibly two docks); one place for a campaign', '06 E2: 53 m; 07 R2; 09 S1 station IDs', 'Senior Data Analyst', '2026-12-10'),
+    ('FORT DEARBORN DR & 31ST ST',     'Fort Dearborn Dr & 31st St',     'map', 'same position, concurrent', 'Separate docks at one corner (different station IDs in the same months, 09 S1); [A] merged because a campaign is placed at a corner; both labels used all year', '06 E2: 53 m; 07 R2; 09 S1: CHI00222 vs CHI02026', 'Senior Data Analyst', '2026-12-10'),
     -- Renames: every name -> the name in use in December 2025
-    ('STREETER DR & GRAND AVE',        'Navy Pier',                      'map', 'rename', 'Renamed Navy Pier in July 2025. [A] the "/" label (32 m) was used alongside it Jan–Jul 2025: one place for a campaign', '06 E2 + 07 R1: 0 m; switch Jul 2025', 'Senior Data Analyst', '2026-12-10'),
+    ('STREETER DR & GRAND AVE',        'Navy Pier',                      'map', 'rename', 'Renamed Navy Pier in July 2025 (same ID CHI01747). The "/" label (32 m, Jan–Jul 2025) is a separate dock (CHI00588); [A] merged because a campaign is placed at a corner', '06 E2 + 07 R1: 0 m; switch Jul 2025; 09 S1', 'Senior Data Analyst', '2026-12-10'),
     ('NAVY PIER',                      'Navy Pier',                      'map', 'rename', 'Current name (letter-case variant included)', '06 E2 + 07 R1: 0 m', 'Senior Data Analyst', '2026-12-10'),
     ('BUCKINGHAM FOUNTAIN',            'Michigan Ave & 11th St',         'map', 'rename', 'Renamed in November 2025', '07 R1: 0 m; switch Nov 2025', 'Senior Data Analyst', '2026-12-10'),
     ('MUSEUM OF SCIENCE AND INDUSTRY', 'Griffin Museum of Science and Industry', 'map', 'rename', 'Renamed in May 2024', '07 R1: 0 m; switch May 2024', 'Senior Data Analyst', '2026-12-10'),
@@ -90,11 +90,12 @@ VALUES
     ('KINGSBURY ST & KINZIE ST 1',     'Kingsbury St & Kinzie St',       'map', 'numbered dock', 'Dock split into numbered docks, Dec 2025', '07 R1: 18 m', 'Senior Data Analyst', '2026-12-10'),
     ('KINGSBURY ST & KINZIE ST 2',     'Kingsbury St & Kinzie St',       'map', 'numbered dock', 'Dock split into numbered docks, Dec 2025', '07 R1: 10 m', 'Senior Data Analyst', '2026-12-10'),
     -- Same position, used at the same time [A]: merged as one campaign location; flagged
-    ('FULTON MARKET',                  'Halsted St & Fulton St',         'map', 'same position, concurrent', '[A] Same recorded position; both names in use Sep–Dec 2025; one corner for campaign purposes', '07 R1: 0 m; overlap', 'Senior Data Analyst', '2026-12-10'),
-    ('WOOD ST & BEACH AVE',            'Wood St & Milwaukee Ave',        'map', 'same position, concurrent', '[A] Same recorded position; both names in use Sep–Dec 2025; one corner for campaign purposes', '07 R1: 0 m; overlap', 'Senior Data Analyst', '2026-12-10'),
-    ('LASALLE ST & CALHOUN PL',        'LaSalle St & Washington St',     'map', 'same position, concurrent', '[A] Same recorded position; both names in use Aug–Dec 2025; one corner for campaign purposes', '07 R1: 0 m; overlap', 'Senior Data Analyst', '2026-12-10'),
+    ('FULTON MARKET',                  'Halsted St & Fulton St',         'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI01880 on both', 'Senior Data Analyst', '2026-12-10'),
+    ('WOOD ST & BEACH AVE',            'Wood St & Milwaukee Ave',        'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Sep–Dec 2025', '07 R1: 0 m; 09 S1: CHI00329 on both', 'Senior Data Analyst', '2026-12-10'),
+    ('LASALLE ST & CALHOUN PL',        'LaSalle St & Washington St',     'map', 'same position, concurrent', 'One dock, two labels: same station ID in the same months; both names in use Aug–Dec 2025', '07 R1: 0 m; 09 S1: CHI01666 on both', 'Senior Data Analyst', '2026-12-10'),
     -- Operational name missed by cleaning rule C8
-    ('NEW HASTINGS',                   NULL,                             'exclude', 'operational', '[A] Depot-like name (cf. "Hastings St Depot LWS", excluded in C8); not a customer station', '06 E1: 42 trip ends', 'Senior Data Analyst', '2026-12-10')
+    ('NEW HASTINGS',                   NULL,                             'exclude', 'operational', 'Depot: about 10 m from "Hastings St Depot LWS" (excluded in C8); not a customer station', '06 E1: 42 trip ends; 09 S2 position', 'Senior Data Analyst', '2026-12-10'),
+    ('HASTINGS LWS',                   NULL,                             'exclude', 'operational', 'Depot: same coordinates as "Hastings St Depot LWS" (excluded in C8), same LWS suffix; used Jun–Oct 2025, before the depot name appears', '09 S2: 796 trip ends, not caught by C8', 'Senior Data Analyst', '2026-12-10')
 ON CONFLICT (name_key) DO UPDATE SET
     canonical_name = EXCLUDED.canonical_name, action = EXCLUDED.action, kind = EXCLUDED.kind,
     reason = EXCLUDED.reason, evidence = EXCLUDED.evidence,
@@ -140,13 +141,13 @@ LEFT JOIN analysis.station_names n ON n.name_key = m.name_key
 GROUP BY m.name_key, m.kind
 ORDER BY stored_names_matching, m.name_key;
 
--- M2. Rows in the map by kind. Expected: numbered dock 6 · operational 1 · rename 11 · same position 6 · spelling 14
+-- M2. Rows in the map by kind. Expected: numbered dock 6 · operational 2 · rename 11 · same position 6 · spelling 14
 SELECT kind, action, COUNT(*) AS keys FROM analysis.station_name_map GROUP BY 1, 2 ORDER BY 1;
 
--- M3. Trips removed by the view (operational names). Expected: at most 42 (06 E1: 42 trip ends)
+-- M3. Trips removed by the view (operational names). Expected: 42 (NEW HASTINGS, run 3) plus the kept trips at Hastings LWS (09 S2: 796 trip ends, some already removed by C3), so between 43 and 838 (a trip with both ends there counts once)
 SELECT (SELECT COUNT(*) FROM clean.trips) - (SELECT COUNT(*) FROM analysis.trips) AS trips_removed_by_view;
 
--- M4. Distinct station names before and after standardising (both years). Expected: 2,027 before, 1,988 after
+-- M4. Distinct station names before and after standardising (both years). Expected: 2,027 before, 1,987 after (Hastings LWS removed)
 SELECT COUNT(DISTINCT raw_name) AS names_before,
        COUNT(DISTINCT std_name) AS names_after
 FROM analysis.station_names;

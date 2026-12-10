@@ -56,7 +56,7 @@ ORDER BY RANDOM()
 LIMIT 1;
 
 -- ---- T3. Trips removed by the analysis view, by year and rider type ----
--- Expected: total 42 (08 M3)
+-- Expected: total = 08 M3 (42 from run 3, plus Hastings LWS trips from run 4)
 SELECT t.trip_year, t.member_casual, COUNT(*) AS trips_removed
 FROM clean.trips t
 LEFT JOIN analysis.station_names s ON s.raw_name = t.start_station_name

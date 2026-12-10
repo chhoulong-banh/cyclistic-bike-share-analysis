@@ -149,6 +149,23 @@ R2 (2024 spelling variants): 5 groups, the same corners as in 2025 (Streeter, Wi
 - **A1 inputs fixed now, before Analyse sees any share:** R = 2025 casual trips removed by data-quality rules (C2, C3, C8) **plus** the casual trips among the 42 removed by the view (they are operational, like C8); C1 e-scooters are a scope exclusion and are not counted. Source: 09 T5.
 - **Runs for the owner:** re-run 08 (run 3, read-write, schema `analysis`), then run 09 (read-only).
 
+## Step 3.12 — map run 3 and trace run (owner, 2026-12-10 00:27 and 00:43; outputs `exports/08_station_name_map_run3.txt`, `exports/09_process_trace.txt`; committed 1af87c0)
+- **08 run 3** [E]: M2 numbered dock 6 · operational 1 · rename 11 · same position 6 · spelling 14 (as expected); M3 42 trips; M4 2,027 → 1,988 names.
+- **T1** [E]: 5 random rows match raw on rider type, bike type and times; ride length and weekday correct (hand-checked: 14:34:42 → 14:59:50.659 = 25.14 min, 10 July 2025 = Thursday = 5); one row ends at "Streeter Dr & Grand Ave" → Navy Pier. **T2** [E]: a 2 July 2025 start at Streeter Dr & Grand Ave → Navy Pier.
+- **T3** [E]: the 42 split 2024 casual 27, member 12; 2025 casual 2, member 1. **T4** [E]: 0 rows.
+- **T5** [E]: 2025 casual removed by C2/C3/C8 83,704; by the view 2; kept 1,915,754 (= 05 Q4's 1,915,756 − 2).
+- **S1** [E]: Fulton Market, LaSalle & Calhoun and Wood & Beach share a station ID with the name they merge into → one dock, two labels ([A] dropped). Wilton, Fort Dearborn, Leavitt and the Streeter "/" label carry different IDs → two docks at one corner; kept merged [A] because a campaign is placed at a corner; stated as per-corner results.
+- **S2** [E]: NEW HASTINGS is about 10 m from "Hastings St Depot LWS" → depot confirmed. **New finding:** "Hastings LWS" has the depot's exact coordinates, 796 trip ends Jun–Oct 2025, and is still in `clean.trips` (C8 listed only the later depot name).
+- **Decision (Senior Data Analyst, method):** exclude "Hastings LWS" in the map (operational). Alternative considered (rule 12): a customer station sharing the depot's position: rejected, because the coordinates are identical to the depot and the "LWS" suffix matches; its months end as the depot name begins. Effect under 0.01% of trips. Side effects (rule 13): map row added in 08; M2–M4 expected values changed; audit §3B, §4, §6, §7, §8 updated; Lily told in PROCESS-01, no approval needed.
+- **Runs for the owner:** 08 run 4 (read-write, schema `analysis`), then 09 again.
+
+## Step 3.13 — map run 4 and trace run 2 (owner, 2026-12-10; outputs `exports/08_station_name_map_run4.txt`, `exports/09_process_trace_run2.txt`)
+- **08 run 4** [E]: M2 operational 2, other kinds unchanged; M3 **703** trips removed by the view; M4 2,027 → **1,987** names. All as expected (M3 within 43–838).
+- **09 run 2** [E]: T1 5 new random rows match raw; T2 a March 2024 Streeter Dr & Grand Ave start → Navy Pier; T3 2024 casual 27, member 12 · 2025 casual 81, member 583 (sum 703 = M3); T4 0 rows; T5 2025 casual removed 83,704 + 81, kept 1,915,675 (= 1,915,756 − 81); S1 and S2 unchanged.
+- **Hastings LWS removed 661 trips, 582 of them labelled member** in 2025: depot movements carry a member label [A], so excluding them slightly lowers 2025 member counts.
+- **Missed earlier record:** `data_notes.md` (Prepare, superseded) already listed "Hastings LWS" and "NEW HASTINGS" as possible operational names with 661 + 42 trips, left in pending a rebuild. The counts match this run exactly, which confirms the decision, but the cleaning audit did not carry that open item forward. Lesson for the final reflection: when replacing `data_notes.md` (change register #7), carry every open item into the audit, not only the sections other files cite.
+- Audit §3B, §4, §5 and §8 now carry the final figures. Ready for QA note 2: Process.
+
 ## Packages and replies
 *(Lily is informed only, at the end of the stage: `PROCESS-01`.)*
 
