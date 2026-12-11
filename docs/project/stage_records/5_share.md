@@ -205,6 +205,38 @@ SHARE-02 reply
 | Nice-to-have: disclosure | Talk track slide 2 now says the team had seen earlier figures, disclosed in the brief |
 **Round limit reached (2 of 2): plan §5.3, the owner chooses:** accept on the analyst team's recommendation, or one closing question to Lily (are the round-2 items resolved, yes/no, no new must-fix items).
 
+### EXEC-01 — package to the executives (sent 2026-12-12 ~00:40, relayed by the owner)
+Text-only package (relay carries no files): decision asked, Who, how the groups ride, When, Where, the test and three pre-launch needs, limits. No "we will" items.
+
+### EXEC-01 reply — executives (GPT), 2026-12-12 (relayed by the owner, word for word; round 1)
+* Verdict: REVISE — The proposed summer test is clear and worth pursuing. We support the direction, but need an accurate approval package.
+* Must-fix:
+   1. Credibility — Review attribution: “Independent review” misrepresents the separate AI QA session. Also distinguish Lily’s acceptance of the findings from the final artifact review, which remains unconfirmed in this record.
+   2. Evidence — Timing cutoff: The 40% cutoff applies to the combined five-slot schedule, averaged equally across corners—not to any single time block. Its failure leaves staffing hours to the campaign team.
+   3. Approval scope — Budget: Separate approval in principle from permission to launch or spend. Tracking, privacy approval and a priced staffing/signage plan must be secured before deployment; an unspecified budget cannot be approved.
+* Nice-to-have: Carry the baseline-adjusted conversion measure into the executive summary so “extra memberships” clearly means an estimated campaign effect.
+* Campaign-team line: Develop the summer test across lakefront and member-busy settings, with launch conditional on measurable outcomes, privacy clearance and an approved spending cap.
+* Question for Lily: What spending cap and number of campaign corners will you bring back for authorisation before launch?
+
+### Changes after the EXEC-01 reply (Senior Data Analyst, 2026-12-12)
+| Item | Severity | Change in EXEC-02 |
+|---|---|---|
+| 1 "Independent review" | material | Now: "checked by a separate AI session (QA), same model family as the analyst team". Lily accepted the findings (ANALYSE-03, SHARE replies); she could not view the deck and dashboard pages through the relay; the owner closed that item (plan §5.3) on QA's check |
+| 2 40% cutoff | material | Now: the five busiest stable slots together hold 34.54% of everyday-style casual trips, averaged equally across corners, below the 40% cutoff, so hours are left to the campaign team. (EXEC-01 wrongly said "any single time block") |
+| 3 Approval scope | material | Ask split: (A) approval in principle now; (B) launch and spend only after tracking, data-owner approval and a priced plan with a spending cap come back |
+| Nice-to-have | — | Measure stated: estimated campaign effect = campaign-corner conversion rate minus comparison-corner rate, adjusted for the pre-launch difference |
+| Question for Lily | — | For Lily to answer (GPT through the owner); carried item under rule 16 when answered |
+
+### EXEC-02 — revised package (sent 2026-12-12 ~00:45): review attribution corrected; 40% cutoff restated; ask split into Decision A (approval in principle) and Decision B (launch and spend, later); measure defined.
+
+### EXEC-02 reply — executives (GPT), 2026-12-12 (relayed by the owner, word for word; round 2)
+ACCEPT — Decision A only. Proceed with developing the summer test. Launch and spending remain unauthorised until Lily returns with the tracking, privacy approval and priced plan, including a spending cap and campaign-corner count.
+One terminology correction for the record: 34.54% is the average across corners of their target-group visit shares—starts and ends—not trip shares. This does not change our approval in principle.
+
+**Outcome:** executives ACCEPT Decision A (approval in principle). Share exit met (Lily and executives accept).
+**Terminology correction (routine, accepted):** 34.54% = average across corners of everyday-style casual *visit* shares (starts and ends), not trip shares. EXEC-02 said "trips"; the deck notes and results say "visits"/corner average. Use "visit shares" from now on.
+**Carried to Act (rule 16):** Decision B — Lily returns with (a) tracking, (b) data-owner/privacy approval, (c) priced staffing and signage plan with spending cap and campaign-corner count; launch and spending unauthorised until then. Executives' question to Lily (cap and corner count) answered within (c).
+
 ## QA note
 
 ### QA note 1: Share (2026-12-11, word for word; relayed by the owner)
