@@ -419,12 +419,49 @@ No new must-fix items.
 
 **Status:** items 2, 3 and the disclosure accepted by Lily. Item 1 not verifiable by Lily: the relay cannot carry files (PDF, link and images all failed). QA note 3 confirmed the images are legible and match the live dashboard and the deck. **Item 1 closed by owner decision (plan §5.3), 2026-12-12 00:35:** Lily could not view files through the relay; QA note 3 independently confirmed the images are legible and match the live dashboard and deck. Lily review of Share complete; next: executive review (step 5.6).
 
+### QA note 4: Share (2026-12-12, post-close wording fix, word for word; relayed by the owner)
+Scope: deck slide 7 (title, subtitle, steps, card, notes); report Decision status and Who "How to test it"; stage record Material issues vs ai_log 68-79; report page count (my own approximate render). No files edited. A4: separate session, same model family.
+
+FINDINGS
+1. D12 / plan §9, ROUTINE: body length not confirmed. Last check that the body fit 2 pages was at 836 words; now 991. My approximate render (A4, 11 pt, 2 cm margins, pandoc + LibreOffice) = 2 pages + 5 lines on page 3. Fix: render with your usual method, record the count; if over, trim ~30 words without touching the decision text (e.g. the Where row's last sentence repeats the Decision status).
+2. D8, ROUTINE: Material issues header says "ai_log rows 68-78"; issue #8 is row 79. Fix: "68-79".
+3. D3, ROUTINE: table omits two material errors recorded in row 68 (QA note 1: disclosure overstated, M1; data-age limit missing, M4). Fix: add a row.
+4. D8, NIT: #2 "3 times ... QA notes 1 and 3" - name the Analyse note: "QA note 3: Analyse; QA notes 1 and 3: Share".
+5. D10, NIT: slide 7 step 4 "conversion" -> "conversion rate".
+6. D10, NIT (optional): slide 7 step 3 "Run in summer (after Decision B)".
+
+CONFIRMED: slide 7 title, subtitle, Decision B card and notes match EXEC-02 (tracking; rider-data owner approval; priced plan with spending cap and corner count); estimate tagged [A] and correct (15 x 5 = 75); no overclaim. Report Decision status matches EXEC-02 and slide 7; Who "How to test it" matches A6. Material issues #1, #3-#8 match ai_log rows 68, 72-74, 76, 77, 79.
+
+VERDICT: PASS WITH NITS. Items 1-3: fix and record, no further QA round. Nits optional.
+
+### Fixes after QA note 4: Share (Senior Data Analyst, 2026-12-12)
+| Item | Severity | Fix |
+|---|---|---|
+| 1 Report length | routine | Rendered: pandoc → HTML (A4, 11 pt Arial, 2 cm margins, tables 9.5 pt, figures as in the file) → Chrome PDF. Before: **3 pages** (991 body words). After: **2 pages** (888 words; ~103 cut). Analyst error: my first renders printed a stray title block, so I cut more than the ~30 words needed. Cut: Where row's last sentence and shortened "pool adds member-busy" repeat; Who "How to test it" compressed (same measure); business task, data, cleaning and method bullets shortened; limits 1–4 tightened (no limit dropped; data-age limit kept); finding paragraph and AI reflection shortened. **Decision status text unchanged.** Before-version: `private/3_archive/old_versions/2026-12-12/report_before_decisionA.md` |
+| 2 Header rows | routine | "68–79" |
+| 3 Missing row | routine | Row #9 added (disclosure overstated, data-age limit missing) |
+| 4 Note naming | nit | Taken |
+| 5 "conversion rate" | nit | Taken; deck rebuilt, validated, slide 7 rendered |
+| 6 "(after Decision B)" | nit | Not taken; the card below already states it |
+
 ## Routine fixes
 - Owner feedback while building (2026-12-11): Part F unclear on colour and its reference-line/axis steps differ in the desktop app; Part H showed only one label and the 2024 tooltip was unexplained; Parts I and J too thin to follow. **Fix (routine):** Parts F, H, I, J rewritten click by click: single-colour step via the Color box; reference line via a `Threshold 30%` field on Detail (works in every version); axis step optional; "Allow labels to overlap other marks"; the 2024 tooltip explained and made optional; dashboard steps with where to drop each item and a troubleshooting table. Backup `private/backups/2026-12-10/dashboard_spec_before_owner_feedback.md`.
 - **Owner review of the build guide (2026-12-11, second round):** steps still didn't match the desktop app, labels crowded, and the design was hard for executives to read. The owner asked whether the design had been prototyped: **it had not** (the guide was written from memory of Tableau, unseen). **Fix:** `docs/5_share/dashboard_prototype.html`, built from the same five CSV files, rendered and checked on desktop and phone width; simplified: per page one headline, three number cards, two or three charts with short titles, one short timing line, one footnote. The Tableau guide will be rewritten to reproduce the approved prototype. Root cause for the reflection: a deliverable meant to be read was specified before anyone looked at it.
 - **Prototype approved by the owner (2026-12-11):** `docs/5_share/dashboard_prototype.html` (headline, three number tiles, legend strip with title above items, charts, footnote; page 2 adds the timing line). Six iterations with the owner established Tableau's real constraints (fixed 1000 × 800 tiles; a legend placed as a side column takes the full height). Guide rewritten to build it: one Vertical container per page with rows (headline, number tiles, legend strip, charts, footnote); Part E step 7 clarified; Part F threshold via Analytics → Constant Line (the owner's finding); Part H second label removed. Steps whose wording may differ by version are marked ⚠. Backup `private/backups/2026-12-10/dashboard_spec_before_prototype_guide.md`. Number-tile figures all from results (§5, addendum, §1–§3).
 
 ## Material issues
+Summary; details in the fix tables above and ai_log rows 68–79.
+| # | Issue | Caught by | Resolution |
+|---|---|---|---|
+| 1 | Claims about people and purpose (visitors as fact, "commuter-type", "members commute") | QA note 1; Lily SHARE-01 | Hypotheses wording; "member-busy" label |
+| 2 | Timing outcome reworded (Tuesday back, Fri midday and cutoff dropped), 3 times | QA note 3: Analyse; QA notes 1 and 3: Share | Slide 2 wording used everywhere |
+| 3 | No cost estimate | Lily SHARE-01 | Resource estimate added |
+| 4 | Tableau guide written without a prototype | Owner | Prototype approved, guide rewritten |
+| 5 | Talk track overpromised what the test shows | Lily SHARE-02 | Slide 8 line reworded |
+| 6 | Phone view called working after checking page 1 only | QA note 3 | Owner decision: stated limit, accepted by Lily |
+| 7 | "Independent review", 40% cutoff scope, approval mixed with spend | Executives EXEC-01 | EXEC-02; Decision A accepted |
+| 8 | Deck slide 7 and report still asked for full approval after EXEC-02 | Analyst, cross-stage review 2026-12-12 | Reworded to Decision A / Decision B; sent to QA |
+| 9 | Disclosure overstated (M1); data-age limit missing (M4) | QA note 1: Share | Disclosure reworded; data-age limit added |
 
 ## Outcome
 **Share passed, 2026-12-12.** Lily accepted the findings and the talk track; the phone view was accepted by Lily as a stated limit; the artifact-review item was closed by the owner (plan §5.3) on QA note 3's check. Executives (EXEC-02) accepted **Decision A**: approval in principle to develop the summer test across lakefront and member-busy corners. **Decision B** (launch and spend) is not authorised until Lily returns with tracking, data-owner approval and a priced plan with a spending cap and corner count: carried to Act.
