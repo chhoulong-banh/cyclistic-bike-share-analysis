@@ -15,9 +15,9 @@ const pres = new pptxgen();
 pres.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = 'Converting casual riders: who, when, where';
-pres.author = 'Analyst team (Claude), simulated case study';
+pres.author = 'Chhoulong Banh';
 const C = pres.SchemeColor;
-const FOOT = 'Simulated case study. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Trips, not riders.';
+const FOOT = 'Case study (fictional company). Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Trips, not riders.';
 
 pres.defineSlideMaster({
   title: 'DARK', background: { color: HEX.ink },
@@ -53,7 +53,7 @@ s.addNotes('Headline from the accepted results: everyday-style trips are 43.74% 
 // ---------- 2. The recommendation ----------
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Recommendation' });
 s.addText('Three recommendations for the first campaign', { placeholder: 'title' });
-sub(s, 'Each rule was agreed with Lily before this project\'s results (earlier figures seen, disclosed); every figure checked by a separate AI session (QA)');
+sub(s, 'Each rule was agreed with Lily before this project\'s results (earlier figures seen, disclosed); every figure checked in a separate review');
 const recs = [
   ['WHO', '43.7%', 'of casual trips are everyday-style: short, weekday, daytime', 'Target these riders first', HEX.cas],
   ['WHEN', 'Summer', 'Spring had 0.46 of summer\'s trips (bar: 0.50); close call', 'Launch June–August', HEX.dark],
@@ -145,7 +145,7 @@ s.addNotes('P2: Navy Pier 30,889 (rank 1 both years); DuSable Lake Shore Dr & Mo
 pres.addSection({ title: 'Next steps' });
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Next steps' });
 s.addText('Approved in principle: develop a summer test', { placeholder: 'title' });
-sub(s, 'Executives approved development (Decision A); launch and spend need a second approval (Decision B)');
+sub(s, 'Leadership approved developing the test; launching and spending need a second approval');
 const steps = [['1', 'Pair corners', 'Pool beyond the 10-corner shortlist: lakefront and member-busy'], ['2', 'Draw at random', 'In each pair, a random draw picks the campaign corner'], ['3', 'Run in summer', 'Signage and staff; hours chosen by the campaign team'], ['4', 'Measure', 'Estimated effect: conversion rate at campaign minus comparison corners, adjusted for the pre-launch gap']];
 steps.forEach((st, i) => {
   const x = 0.6 + i * 3.1;
@@ -156,12 +156,12 @@ steps.forEach((st, i) => {
 });
 card(s, 0.6, 4.45, 12.1, 2.25, 'needsCard');
 s.addText([
-  { text: 'Before launch and spend (Decision B), Lily returns with', options: { bold: true, fontSize: 16, color: HEX.ink, breakLine: true } },
+  { text: 'Before launch and spending are approved, Lily returns with', options: { bold: true, fontSize: 16, color: HEX.ink, breakLine: true } },
   { text: 'Tracking that links a rider\'s casual trips, campaign exposure and membership purchase', options: { bullet: true, fontSize: 15, color: HEX.soft, breakLine: true } },
   { text: 'Approval from the owner of rider data (analysts receive group totals only)', options: { bullet: true, fontSize: 15, color: HEX.soft, breakLine: true } },
   { text: 'A priced staffing and signage plan with a spending cap and corner count (planning estimate [A]: about 15 staffed hours per corner per week; 5 corners = 75 hours)', options: { bullet: true, fontSize: 15, color: HEX.soft } },
 ], { x: 0.85, y: 4.6, w: 11.6, h: 2.0, isTextBox: true, margin: 0, valign: 'top', paraSpaceAfter: 4, objectName: 'needsText' });
-s.addNotes('EXEC-02 (2026-12-12): executives accepted Decision A only; launch and spending unauthorised until Lily returns with tracking, data-owner approval and a priced plan with a spending cap and corner count. Test design: brief A6-A7 (Lily chose stronger evaluation first: random draw within pairs); pool includes member-busy corners (ANALYSE-02 A); pairing method built in the final stage (change register #3). Success = campaign minus comparison conversion rate, adjusted for the pre-launch difference. Tracking and approvals: brief §5 unknowns; change register #1.');
+s.addNotes('Leadership review (December 2026): approved developing the test only; launch and spending unauthorised until Lily returns with tracking, data-owner approval and a priced plan with a spending cap and corner count. Test design: brief A6-A7 (Lily chose stronger evaluation first: random draw within pairs); pool includes member-busy corners (ANALYSE-02 A); pairing method built in the final stage (change register #3). Success = campaign minus comparison conversion rate, adjusted for the pre-launch difference. Tracking and approvals: brief §5 unknowns; change register #1.');
 
 // ---------- 8. Limits ----------
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Next steps' });

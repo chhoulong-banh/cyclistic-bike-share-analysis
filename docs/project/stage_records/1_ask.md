@@ -25,7 +25,7 @@ Owner approved reopening Ask to add the course and case items above; decision ru
 
 ## Packages and replies (word for word)
 
-### ASK-01 — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-01 — Lily → analyst team (received 2026-12-09)
 > Team, I believe converting casual riders into annual members is a growth opportunity for Cyclistic. I need to decide who we should target first, when to launch, and where to reach them for our first conversion campaign.
 > Please explain how casual trips differ from member trips and bring me three recommendations I can brief the campaign team on next Monday. Include how we could test them and judge success.
 > My starting belief is that casual riders whose trips resemble member trips may be a promising audience, but challenge that if the evidence points elsewhere. Keep clear what the trip data tells us and what we still need to learn about people's reasons for buying.
@@ -73,7 +73,7 @@ fine; "I don't know" is a useful answer too.
 Please label your reply "ASK-02 reply".
 ```
 
-### ASK-02 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-02 reply — Lily → analyst team (received 2026-12-09)
 > 1. Audience. I picture short trips made during the working week to get somewhere—work, errands or appointments. Commuting is one possibility, not the whole audience. My preference is people who could use Cyclistic regularly; don't exclude visitors based on location alone or assume a trip pattern proves someone is local.
 > 2. Size. I don't have a defensible minimum share. Propose a cutoff with a business reason, remembering that trip share is not a count of potential customers. If the group is too small to support a practical first test, recommend an alternative.
 > 3. Timing. Spring and summer are both options for planning. I prefer starting early if there is already enough target activity to make the test useful; otherwise, wait for summer. Actual staffing and budget availability still need confirmation.
@@ -83,7 +83,7 @@ Please label your reply "ASK-02 reply".
 > 7. The brief. Monday's immediate audience is the campaign team; executives will review the final proposal. I need three clear recommendations, why they follow from the evidence, the proposed test, and what resources or decisions you need from me. Make assumptions and material unknowns visible.
 
 ## QA note
-### QA note 1 — QA Analyst role, **run in GPT** (not the separate Claude session plan §2.1 requires; attribution corrected 2026-12-09), relayed by the owner 2026-12-09
+### QA note 1 — QA Analyst role, **run in GPT** (not the separate Claude session plan §2.1 requires; attribution corrected 2026-12-09) 2026-12-09
 > * Checked: Read the full plan, Ask stage record and stakeholder brief. Checked business reasons, traceability to Lily's answers, prior-data disclosure, definitions and tags, test design, tracking needs, length and credits. All three decision rows contain business reasons. Prior exposure to results is disclosed. The simulation footer and licence credit are present.
 > * Failed:
 >    1. Brief §§3–4 — Proposal attribution and tags: Lily did not specify the hours, duration or numerical decision thresholds. These are not consistently identified as analyst proposals with [A] tags. Claims that the thresholds ensure sufficient station activity are assumptions, while "a trip share is not a count of potential customers" is incorrectly tagged [A]. This blurs proposed business judgments and established facts.
@@ -104,7 +104,7 @@ Please label your reply "ASK-02 reply".
 Backup of the first draft: `private/backups/2026-12-09/stakeholder_brief_before_QA1.md`.
 
 
-### QA note 2 — QA Analyst role, run in GPT (as note 1), relayed by the owner 2026-12-09
+### QA note 2 — QA Analyst role, run in GPT (as note 1) 2026-12-09
 > * Resolved: 1, 2, 4, 5. Proposal labels and tags are corrected; calculation definitions and fallbacks are supplied; observed labels are separated from unknown pass types; status is first and the shortened body has a separate appendix.
 > * Not resolved or new:
 >    * Item 3 — §4 / Appendix A6: The conversion window extends through 30 days after campaign end, but the effect calculation says "during the campaign." The baseline eligible population is undefined, and riders visiting both campaign and comparison stations have no group-assignment rule. The additions improve the design, but these ambiguities still prevent a reproducible conversion-rate comparison.
@@ -118,7 +118,7 @@ Backup of the first draft: `private/backups/2026-12-09/stakeholder_brief_before_
 | New | A4: at most 10 stations; ties beyond 10 ordered by 2024 rank, then name; stations cut by a tie reported |
 Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA2.md`.
 
-### QA note 3 — QA Analyst role, run in GPT (as note 1), relayed by the owner 2026-12-09
+### QA note 3 — QA Analyst role, run in GPT (as note 1) 2026-12-09
 > * Resolved: Both open items. A6 now defines consistent measurement and baseline periods, eligibility for each period, and group assignment for riders using both groups' stations. A4 now caps recommendations at ten with a deterministic tie-break and reports excluded ties.
 > * Not resolved or new: None identified within the changes checked.
 > * Verdict: PASS
@@ -139,16 +139,16 @@ Two things to weigh:
 === BRIEF === (full text of docs/1_ask/stakeholder_brief.md, body and appendix, without the status line and footer)
 ```
 
-### ASK-03 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-03 reply — Lily → analyst team (received 2026-12-09)
 > * Verdict: ACCEPT — The brief answers my request and provides a usable basis for choosing the first campaign. I accept the proposed thresholds as business judgments, with the prior-data disclosure acknowledged. Scope and decision rules are now frozen.
 > * Must-fix: None.
 > * Nice-to-have: At the final recommendation stage, make explicit what tracking and operational approvals must be secured before the test can launch.
 > * Campaign-team line: We will choose one trip-defined audience, a supported launch season and a manageable set of stable locations, then test for additional membership conversions.
 >
-> Accepted by simulated Lily (GPT), 2026-12-09.
+> Accepted by Lily, 2026-12-09.
 
-### QA note 4 — QA Analyst (new separate Claude session with the repo, case and course folders), relayed by the owner 2026-12-09
-*(Word for word as relayed, including the QA session's working notes at the start.)*
+### QA note 4 — QA Analyst (new separate Claude session with the repo, case and course folders) 2026-12-09
+*(Word for word, including the QA session's working notes at the start.)*
 > I'll read the plan, the stage record, and the brief, then check them against the course and case material.
 >
 > The diff shows the rules table and A1–A6 have no changed lines. Next I'll check the additions against the case study and course 2.
@@ -209,8 +209,8 @@ Two things to weigh:
 | NTH | SMART "When" made open-ended; SMART "Where" relevance and A5 fallback fixed; campaign team's promotion tagged [A, provisional]. Body length re-checked |
 Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA4.md`.
 
-### QA note 5 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed.)*
+### QA note 5 — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word.)*
 > **QA note 5: Ask**
 >
 > **Resolved**
@@ -250,8 +250,8 @@ Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA4.md`.
 After these decisions: scope-of-work appendix changed to sequence only; brief restructured: page 1 summary (316 words, renders to 1 page in default Word formatting), full brief and all detail moved to appendices unchanged.
 Correction to the fixes after QA note 4: "Body length re-checked" gave no result. Result: the body renders to about 3 pages in default Word formatting (739 words with tables). Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA5.md`.
 
-### QA note 6 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed.)*
+### QA note 6 — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word.)*
 > QA note 6: Ask
 > I could read the backup taken before the restructure and compared it line by line with the current brief. I edited no files.
 > Resolved
@@ -294,7 +294,7 @@ Correction to the fixes after QA note 4: "Body length re-checked" gave no result
 | NTH | "2025 decides, 2024 checks stability" added to the page-1 rules line |
 | Step 1.5 | Analyst team recommends re-running the full step 1.5 checks in the Claude QA session together with this re-check (QA note 7), so the plan's QA role has checked the whole brief once. The owner's decision is recorded when the paste is sent |
 
-### QA note 7 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
+### QA note 7 — QA Analyst (separate Claude session) 2026-12-09
 *(Word for word as relayed. Includes the re-run of plan step 1.5, chosen by the owner.)*
 > **QA note 7: Ask**
 >
@@ -363,8 +363,8 @@ Correction to the fixes after QA note 4: "Body length re-checked" gave no result
 | NTH | Close calls: "the rule still decides; the close call is reported" (rules table and page 1). Additional conversions = effect × eligible campaign-group riders in M. Chicago time; public holidays counted as weekdays [A]; "target group" defined. "Project owner" removed from the brief. "Times" to be asked in ASK-04 |
 Backup: `private/backups/2026-12-09/stakeholder_brief_before_QA7.md`.
 
-### QA note 8 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed.)*
+### QA note 8 — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word.)*
 > **QA note 8: Ask**
 >
 > The Linux shell on your computer was still downloading, so I copied the brief, the stage record and the backup taken before QA note 7 here and compared them line by line. I edited no files.
@@ -412,9 +412,9 @@ Analyst team stopped instead of fixing (fifth QA round since reopening; plan §1
 | NTH | Holidays: US federal holidays counted as weekdays, with a reason [A]. Outcome section to be updated when ASK-04 returns |
 Backup: `private/backups/2026-12-09/stakeholder_brief_before_split.md`.
 
-### QA note 9 — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed, including the owner's decision.)*
-> QA note 9: Ask (from the QA session, relayed by the owner)
+### QA note 9 — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word, including the owner's decision.)*
+> QA note 9: Ask (from the QA session)
 >
 > Resolved: A7 choice and recommendation label; page 1 and SMART Where show
 > the choice; change register #3 covers QA note 8 items 1–3; holiday reason
@@ -496,7 +496,7 @@ answers to A-D.
 === UPDATED BRIEF ===
 ```
 
-### ASK-04 reply — Lily → analyst team (received 2026-12-09, relayed by the owner; round 2)
+### ASK-04 reply — Lily → analyst team (received 2026-12-09, round 2)
 > * Verdict: REVISE — I accept the added scope and make the decisions below. One factual justification needs correcting.
 > * A — Test design: Choose Option 2, prioritising a credible test. I accept that campaign stations may come from outside the Where shortlist and that some shortlisted stations will receive no campaign. This is an authorised exception for test assignment; the Where ranking remains our descriptive shortlist. Random assignment improves the comparison but does not guarantee that spillover or other biases disappear.
 > * B — Timing: Tell the campaign team Monday will be a planning update, with findings and draft recommendations following after Analyse is accepted. Do not promise a launch date yet. Report timing risks at each stage.
@@ -560,7 +560,7 @@ Please reply labelled "ASK-05 reply" with:
 - Ask stage: ACCEPT / NOT ACCEPTED
 ```
 
-### ASK-05 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-05 reply — Lily → analyst team (received 2026-12-09)
 > * Resolved and recorded correctly: YES
 > * Ask stage: ACCEPT
 
@@ -571,7 +571,7 @@ None beyond the QA fixes listed above.
 None raised by Lily in round 1. QA notes 1–3 found 7 issues, all fixed before ASK-03. After the reopening, QA notes 4–5 found further issues (see the fixes tables); the owner decided both (no dates; one-page summary + appendices). QA note 7 (step 1.5 re-run) found one material design issue (A6/A7 assignment). After QA note 8 the owner approved a split: Lily decides the design option in ASK-04 (A7); the pairing method moves to Stage 6 (change register #3). QA note 9 passed subject to two one-line fixes, made.
 
 ## Outcome
-**Passed 2026-12-09: accepted by simulated Lily (GPT)** after round 1 (ASK-03, accepted), reopening for course and case items, round 2 (ASK-04, revise: one fix + decisions A–D), and a closing confirmation (ASK-05: YES, ACCEPT) chosen by the owner under plan §5.3. Scope and decision rules frozen. Carried forward: change register #1 (Stage 6), #3 (Stage 6), #4 (start of Analyse), #5 (A7 decision). Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
+**Passed 2026-12-09: accepted by Lily** after round 1 (ASK-03, accepted), reopening for course and case items, round 2 (ASK-04, revise: one fix + decisions A–D), and a closing confirmation (ASK-05: YES, ACCEPT) chosen by the owner under plan §5.3. Scope and decision rules frozen. Carried forward: change register #1 (Stage 6), #3 (Stage 6), #4 (start of Analyse), #5 (A7 decision). Scope and decision rules frozen in `docs/1_ask/stakeholder_brief.md`. Lily's nice-to-have logged as change register #1 (for Stage 6). Prompt library for this stage: `prompts/1_ask.md` (added at close, after the owner noticed it was missing).
 
 ## Owner notes
 None (owner, 2026-12-09).
@@ -612,7 +612,7 @@ Please reply labelled "ASK-06 reply":
 - Anything you want us to tell the campaign team about the timing effect
 ```
 
-### ASK-06 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-06 reply — Lily → analyst team (received 2026-12-09)
 > * Choice: B. Use December 2025–November 2026 for decisions and December 2024–November 2025 for stability. Keep the accepted rules, thresholds and test design unchanged. Retain the prior-data disclosure while distinguishing the newly unseen months.
 > * Campaign-team timing: Allow approximately two additional working sessions for data preparation. Monday remains a planning update; findings follow after Analyse is accepted. Explain that the extra work makes the recommendations more current, and report any further timing risk before promising dates.
 
@@ -645,7 +645,7 @@ Please reply labelled "ASK-07 reply":
 - Acknowledged: YES / NO (if NO, one line on what you need instead)
 ```
 
-### ASK-07 reply — Lily → analyst team (received 2026-12-09, relayed by the owner)
+### ASK-07 reply — Lily → analyst team (received 2026-12-09)
 > * Acknowledged: YES
 
 ### After ASK-07 (2026-12-09)

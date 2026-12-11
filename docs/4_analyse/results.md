@@ -1,4 +1,4 @@
-**Status: Accepted by simulated Lily (GPT), 2026-12-10** (ANALYSE-03, round 2) · Senior Data Analyst (Claude)
+**Status: Accepted by Lily, 2026-12-10** (ANALYSE-03, round 2) · Senior Data Analyst (Claude)
 
 # Results — how casual and member trips differ, and what it means for the first campaign
 
@@ -119,4 +119,4 @@ Each needs, before launch: tracking that links a rider's casual trips, campaign 
 **Checks:** H1 and H3 trips sum to 10 D1 for each label and year; H2 weekday totals (1,203,161 casual; 2,669,341 member) equal the Monday–Friday sums in 10 D2; B1 sums per label and year equal 10 D1; shares sum to 100 (rounding) [E, by hand].
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

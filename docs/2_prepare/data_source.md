@@ -103,4 +103,4 @@ Case deliverable: *a description of all data sources used*. Organised by the cas
 | E-scooters | 144,337 trips | Out of scope (bike share); excluded in Process |
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

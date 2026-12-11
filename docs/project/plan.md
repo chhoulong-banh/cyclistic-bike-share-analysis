@@ -4,7 +4,7 @@
 
 > **Read this whole plan before doing any work in this repository.** Every role, rule, stage step and standard is here, and only here. Do not rely on memory, earlier chats, other branches or git history: if something is not in this plan, it is not agreed. If anything is unclear or two rules seem to conflict, stop and ask the owner; do not assume.
 
-> **Simulated case study.** Cyclistic, Lily Moreno and the executive team are fictional. The analyst team is played by an AI (Claude); Lily Moreno and the executives are played by a second AI (GPT). The project owner runs all data work and tools, relays every message between the two, and publishes the work.
+> **Case study note.** Cyclistic, Lily Moreno and the executive team are fictional (Google Data Analytics capstone). The work was AI-assisted: Claude drafted the analysis under the project owner's direction, a separate Claude session did QA, and ChatGPT played Lily and the executives as reviewers. The owner ran the data work and tools, made the decisions and published the work. Records below use role names (analyst team, QA, Lily, executives).
 
 ---
 
@@ -86,7 +86,7 @@ Everyone acts as a real employee would in their job. Each AI stays in its role f
 
 ### 2.3 How messages travel
 ```
-Lily / Executives (GPT)  ⇄  Project owner (copy, paste, save)  ⇄  Analyst team (Claude)
+Lily / Executives  ⇄  Project owner (copy, paste, save)  ⇄  Analyst team (Claude)
                                        ⇅
                         Database, Tableau, git (owner runs)
 ```
@@ -276,8 +276,8 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 ## 8. Standards
 **Words.** "Trips labelled casual / member", never "riders" for a count. Stations: "trips starting or ending here". Every percentage names its denominator. Casual figures are shares of **valid casual bike trips**.
 **Tags.** [E] evidence · [A] assumption · [U] unknown, on every assumption.
-**Status labels** on the first line of every document: *Draft* · *Accepted by simulated Lily (GPT), date* · *Approved by the owner, date* · *Superseded by …*.
-**Attribution.** "Accepted by simulated Lily (GPT)", never "approved by Lily". Never "independent" or "human" review for AI reviews. Owner actions recorded as "owner".
+**Status labels** on the first line of every document: *Draft* · *Accepted by Lily, date* · *Approved by the owner, date* · *Superseded by …*.
+**Attribution.** "Accepted by Lily", never "approved by Lily". Never "independent" or "human" review for AI reviews. Owner actions recorded as "owner".
 **Footer** on every deliverable: the simulated-case-study line above, plus the licence credit: *Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
 **Colours** (one meaning each, in every output): casual `#257DE0` · member `#F47230` · everyday-style casual *(shade to be set and checked for contrast)* · pass `#1B6E3A` / fail `#B3261E`, always with the word · ink `#14213D` · soft text `#4A5568`.
 **Verification words.** *Newly computed* (saved script, owner run) · *traced* (matched to saved output) · *checked read-only* (with date).
@@ -397,4 +397,4 @@ Planned time: Ask 1 session · Prepare 1 · Process 1 · Analyse 2 · Share 2–
 - [ ] Presented out loud in ≤ 5 minutes to one real person
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

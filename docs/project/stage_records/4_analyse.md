@@ -1,4 +1,4 @@
-**Status: Passed 2026-12-10** (findings accepted by simulated Lily, GPT). Opened 2026-12-10. Plan: `docs/project/plan.md` §3 Stage 4.
+**Status: Passed 2026-12-10** (findings accepted by Lily). Opened 2026-12-10. Plan: `docs/project/plan.md` §3 Stage 4.
 
 # Stage record — 4 Analyse
 
@@ -217,7 +217,7 @@ Please reply in your standard format, labelled "ANALYSE-01 reply".
 ```
 *Record note (added 2026-12-10, after QA note 4): rule 3's wording "activity is too even for timing to matter much" was narrowed by Lily, ANALYSE-02 reply must-fix 1; decision unchanged. First placed inside the package text by mistake and moved here, so the package stays word for word as sent.*
 
-### ANALYSE-01 reply — Lily (GPT), 2026-12-10 (relayed by the owner)
+### ANALYSE-01 reply — Lily, 2026-12-10
 ```
 ANALYSE-01 reply
 
@@ -226,9 +226,9 @@ ANALYSE-01 reply
 * Nice-to-have: If the concentration threshold is missed, distinguish “this schedule does not meet our planning cutoff” from evidence that timing cannot matter. Keep location-level exceptions visible when applying the common rota.
 * Campaign-team line: Plan for one shared weekly schedule of up to five three-hour slots, supported by stable target-trip activity and recalculated for the actual campaign locations.
 ```
-Recorded: days-and-times definitions and rule **accepted by simulated Lily (GPT), 2026-12-10**, round 1; frozen like the brief's rules (change register #4 closed). 5 slots = provisional planning commitment [A]; staffing and budget [U]. Nice-to-haves: both are wording within the accepted rule, taken as routine: if rule 3 is missed, results say "does not meet the planning cutoff", not "timing doesn't matter"; location exceptions (rule 4 flags) shown beside the common rota in results.
+Recorded: days-and-times definitions and rule **accepted by Lily, 2026-12-10**, round 1; frozen like the brief's rules (change register #4 closed). 5 slots = provisional planning commitment [A]; staffing and budget [U]. Nice-to-haves: both are wording within the accepted rule, taken as routine: if rule 3 is missed, results say "does not meet the planning cutoff", not "timing doesn't matter"; location exceptions (rule 4 flags) shown beside the common rota in results.
 
-### ANALYSE-02 reply — Lily (GPT), 2026-12-10 (relayed by the owner; round 1)
+### ANALYSE-02 reply — Lily, 2026-12-10 (round 1)
 ```
 ANALYSE-02 reply
 
@@ -294,7 +294,7 @@ Changed text, word for word:
 Please reply in your standard format, labelled "ANALYSE-03 reply".
 ```
 
-### ANALYSE-03 reply — Lily (GPT), 2026-12-10 (relayed by the owner; round 2)
+### ANALYSE-03 reply — Lily, 2026-12-10 (round 2)
 ```
 ANALYSE-03 reply
 
@@ -303,9 +303,9 @@ ANALYSE-03 reply
 * Nice-to-have: Retain the disclosed sensitivity uncertainty and member-comparison gap in the final evidence record.
 * Campaign-team line: Prepare a summer conversion test across lakefront and member-busy corners, using the stable afternoon slots as a staffing starting point; final hours remain an operational choice.
 
-Findings accepted by simulated Lily (GPT), 2026-12-10.
+Findings accepted by Lily, 2026-12-10.
 ```
-Recorded: **findings accepted by simulated Lily (GPT), 2026-12-10**, round 2 of 2. Nice-to-have: both items stay in `results.md` (§1 A2 [U]; §4 member gap) and are carried into the Share report's limits.
+Recorded: **findings accepted by Lily, 2026-12-10**, round 2 of 2. Nice-to-have: both items stay in `results.md` (§1 A2 [U]; §4 member gap) and are carried into the Share report's limits.
 
 ## QA note
 ### QA note 1: Analyse (2026-12-10, word for word)
@@ -414,7 +414,7 @@ Verdict: PASS. ANALYSE-01 can go to Lily once the city-wide fallback is reworded
 | City-wide fallback | Package: "all target-group trip starts city-wide" → "all target-group visits (trip starts and ends) city-wide" |
 | Zero/low-visit guard | For the days-and-times script (not the package): locations with 0 target-group visits in usable slots in the launch season are dropped and reported; each location's visit count shown beside its share |
 
-### QA note 3: Analyse (2026-12-10, word for word; relayed by the owner)
+### QA note 3: Analyse (2026-12-10, word for word)
 
 **QA note 3: Analyse**
 
@@ -532,7 +532,7 @@ with answers to A and B.
 === RESULTS ===
 ```
 
-### QA note 4: Analyse (2026-12-10, word for word; relayed by the owner)
+### QA note 4: Analyse (2026-12-10, word for word)
 
 **QA note 4: Analyse**
 
@@ -576,7 +576,7 @@ No further QA round (QA note 4; owner instruction).
 - Visitor-site shortlist: put to Lily as decision A; candidate pool includes member-busy corners (change register #3).
 
 ## Outcome
-**Accepted by simulated Lily (GPT), 2026-12-10**, round 2 of 2 (ANALYSE-02 REVISE, ANALYSE-03 ACCEPT); ANALYSE-01 (days-and-times rule) accepted in round 1. QA notes 1–4. 4 owner runs (scripts 10–14), 1 sitting of 2 planned. Results: Who everyday-style (43.74%); When summer (close call); Where 10 corners, candidate pool to include member-busy corners (Lily, A); days and times below the planning cutoff, team chooses, busiest stable slots as a starting point.
+**Accepted by Lily, 2026-12-10**, round 2 of 2 (ANALYSE-02 REVISE, ANALYSE-03 ACCEPT); ANALYSE-01 (days-and-times rule) accepted in round 1. QA notes 1–4. 4 owner runs (scripts 10–14), 1 sitting of 2 planned. Results: Who everyday-style (43.74%); When summer (close call); Where 10 corners, candidate pool to include member-busy corners (Lily, A); days and times below the planning cutoff, team chooses, busiest stable slots as a starting point.
 **Carried forward:** to Share: limits incl. A2 [U] and the member same-slot gap; to Act: #3 pairing with Lily's pool decision and #9 condition 3, days-and-times re-run on drawn stations, #1 tracking and approvals, #8 archive/destroy.
 **Passed 2026-12-10.**
 

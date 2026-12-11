@@ -110,7 +110,7 @@ The station-name problems start at the publisher: stations are renamed, split in
 | **Where** | **Fit at station level with standard names** | About a third of e-bike trips have no station, so station results lean toward classic-bike riding; 7 merges of probably separate docks at one corner are a judgement [A], including Navy Pier (the busiest) and Wilton Ave & Diversey Pkwy; Where ranks **corners (standard names), not single docks** (to Lily in PROCESS-01); names may differ on the ground (§7) |
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
 
 ## 9. Items carried from the earlier notes (`data_notes.md`, removed 2026-12-10)
 The earlier notes (written 2026-11-30 to 2026-12-06, before this project's brief) were checked line by line. Every open item or decision is placed here or in another current record; nothing was dropped. The old file stays in git history.

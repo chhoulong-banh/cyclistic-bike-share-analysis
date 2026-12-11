@@ -114,8 +114,8 @@ No reply needed. The full data source record is available if you want it.
 
 
 ## QA note
-### QA note 1: Prepare — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed, including the QA session's working notes at the start.)*
+### QA note 1: Prepare — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word, including the QA session's working notes at the start.)*
 > Most headline figures match so far. Next I'll check the sums by script and confirm the sources behind the dates, the "times" field, and the 2.2 GB figure.
 >
 > The course 3 copy is the glossary only, as the stage record says, so I'm checking against its definitions. Now the live licence page and the publisher's file listing.
@@ -186,8 +186,8 @@ No reply needed. The full data source record is available if you want it.
 Backup: `private/backups/2026-12-09/data_source_before_QA1.md`.
 
 
-### QA note 2: Prepare — QA Analyst (separate Claude session), relayed by the owner 2026-12-09
-*(Word for word as relayed, including the QA session's working notes at the start.)*
+### QA note 2: Prepare — QA Analyst (separate Claude session) 2026-12-09
+*(Word for word, including the QA session's working notes at the start.)*
 > The brief differs from the backup only where expected, and the README and change register #6 agree. Next, the data source record itself and the Ask record from ASK-06 onwards.
 > The fixes are all in place. One quick look at the superseded marking in `data_notes.md`, then the note.
 > QA note 2: Prepare

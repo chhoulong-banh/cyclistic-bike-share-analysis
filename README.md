@@ -1,85 +1,182 @@
-# Cyclistic Bike-Share: Who, When and Where to Convert Casual Riders
+# Cyclistic Bike-Share: Turning Casual Riders into Members
 
-**How do casual riders and annual members ride differently, and what does that mean for Lily Moreno's first conversion campaign: who to target first, when to launch, and where to reach riders?**
+**Can we turn more casual riders into annual members? This project looks at how the two groups ride differently, and uses that to recommend who to target, when to launch and where.**
 
-> **Simulated case study.** Cyclistic, Lily Moreno and the executive team are fictional. The analyst team is played by an AI (Claude); Lily Moreno and the executives are played by a second AI (GPT). The project owner runs all data work and tools, relays every message between the two, and publishes the work.
+[Dashboard](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride) · [Report](docs/5_share/report.md) · [Slides](docs/5_share/cyclistic_share_deck.pptx) · [Final recommendations](docs/6_act/recommendations.md)
 
-> **Start here: read [`docs/project/plan.md`](docs/project/plan.md) in full before any work.** It is the only source of roles, rules, stages and standards for this project. If something is not in the plan, it is not agreed; ask the owner instead of assuming.
+## Contents
+[Overview](#overview) · [Key findings](#key-findings) · [Recommendations](#recommendations) · [Outcome](#outcome) · [Data and cleaning](#data-and-cleaning) · [Method](#method) · [Results](#results) · [Limits](#limits) · [How I used AI](#how-i-used-ai) · [How to reproduce](#how-to-reproduce) · [Skills shown](#skills-shown) · [What I learned](#what-i-learned) · [Repository map](#repository-map)
 
-## Summary
+---
 
-Cyclistic wants more annual members. Using 11 million Divvy trips (2024–2025), this project compared how casual riders and members ride and turned the difference into three tested recommendations. About **4 in 10 casual trips (43.74%) already look like member trips**: short, on weekdays, in the daytime. The recommendation is to target those riders first, **launch in summer**, and run a **paired, randomised test** at lakefront and member-busy corners that can show whether the campaign is beneficial, harmful or inconclusive. Rules were agreed with the stakeholder before results; every figure traces to a saved SQL output; an AI analyst team did the work, a separate AI session checked it, and every AI error is logged ([`ai_log.md`](ai_log.md)).
+## Overview
 
-**Deliverables:** [final recommendations](docs/6_act/recommendations.md) · [report](docs/5_share/report.md) · [deck](docs/5_share/cyclistic_share_deck.pptx) · [Tableau dashboard](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride)
+**The company.** Cyclistic is a bike-share company in Chicago with more than 5,800 bikes and 600 docking stations. It's fictional (from the Google Data Analytics capstone), but the trip data is real: Divvy, Chicago's bike-share system.
 
-## Status (the only place current status is kept)
+**The problem.** Riders either pay per trip or per day (**casual riders**) or pay yearly (**members**). The finance team found that members are much more profitable, so the Director of Marketing, **Lily Moreno**, wants a campaign to turn casual riders into members.
 
-| Stage | State |
+**The business task.** Find how casual and member trips differ in 2025 (with 2024 as a check), so Lily can decide:
+- **who** to target first,
+- **when** to launch,
+- **where** to reach riders,
+- and **how to test** whether the campaign works.
+
+**Stakeholders.** Lily Moreno (Director of Marketing) asked the questions and reviewed every stage. The executive team approves the campaign.
+
+**Scope.** Chicago, January 2024 – December 2025, bike trips only.
+
+---
+
+## Key findings
+
+![Weekday trips by start hour](docs/5_share/fig/fig1_weekday_hour.png)
+
+- **About 4 in 10 casual trips already look like member trips:** short (30 minutes or less), on weekdays, in the daytime. 43.7% in 2025, 42.7% in 2024. These riders already use the bikes the way members do.
+- **The two groups ride at different times.** On weekdays, members' trips peak at 8am and 5pm. Casual riders take longer trips, ride more at weekends, and peak mainly at 5pm.
+- **Summer is the best time to launch,** but it was close: in 2024, spring would have been almost as good.
+- **The busiest places for these trips are mostly by the lake and at visitor attractions,** such as Navy Pier, Millennium Park and Shedd Aquarium.
+
+![Top 10 corners](docs/5_share/fig/fig2_corners.png)
+
+## Recommendations
+
+1. **Who:** target casual riders who make short weekday daytime trips.
+2. **When:** launch in summer (June to August).
+3. **Where:** busy lakefront spots, plus busy city spots that members also use.
+
+**Test it fairly instead of guessing.** Pair similar locations, pick one of each pair at random for the campaign, and compare how many people buy a membership. The result says whether the campaign **works**, makes **no clear difference**, or does **harm**. The number of locations is worked out in advance so the test is big enough to give a clear answer.
+
+## Outcome
+- The marketing director confirmed she could **brief her team with this on Monday**.
+- The leadership team **approved developing the summer test**. Spending and launch need a second approval, once tracking, privacy approval and a costed plan are ready.
+
+---
+
+## Data and cleaning
+
+| | |
 |---|---|
-| 1 Ask | ✅ Passed 2026-12-09 (reopened twice; data years kept as 2025/2024 after ASK-06/07; accepted by simulated Lily, GPT) |
-| 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
-| 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
-| 4 Analyse | ✅ Passed 2026-12-10 (findings accepted by simulated Lily, GPT, round 2 of 2; QA notes 1–4; 4 owner runs, 1 sitting) |
-| 5 Share | ✅ Passed 2026-12-12 (Lily accepted; executives accepted Decision A, approval in principle for a summer test; launch and spend carried to Act; QA notes 1–3; owner spot check confirmed) |
-| 6 Act | ✅ Passed 2026-12-12 (final recommendations accepted by simulated Lily, GPT, round 2 closed by the owner; "Monday brief: YES"; QA notes 1–2) |
+| Source | [Divvy public trip data](https://divvy-tripdata.s3.amazonaws.com/index.html), 24 monthly files |
+| Size | 11,413,562 trips (2.3 GB) |
+| Each trip has | start/end time, start/end station, bike type, rider type (casual or member) |
+| Does **not** have | rider ID, age, gender, address or payment details (removed for privacy) |
 
-## How this project is run
+**Cleaning** (in PostgreSQL; every removed trip is counted):
 
-| Role | Played by | Does |
+| Removed | Trips | Why |
+|---|---:|---|
+| E-scooters | 144,337 | Out of scope (bikes only) |
+| Too short or too long | 285,316 | Under 1 minute or over 24 hours: false starts or lost bikes |
+| Duplicates | 211 | Same trip recorded twice |
+| Depot / test trips | 837 | Staff moving bikes, not riders |
+| **Left for analysis** | **10,982,861** | |
+
+I also fixed station names that were spelled differently across the two years, so each station is counted once.
+
+Cleaning removed more casual trips (5.7%) than member trips (2.7%), mostly e-scooters. Even if all of that were added back, the main result (43.7%) would move by at most 4.2 points, so the answer stays the same.
+
+## Method
+
+**Rules first, results second.** Before running any analysis, I agreed each question and its pass/fail rule with the marketing director. That way, the answer couldn't be bent to fit the results:
+
+| Question | Rule agreed in advance | Result |
 |---|---|---|
-| Lily Moreno, Director of Marketing | GPT | Sets the request; reviews and accepts stage outputs |
-| Executive team | GPT | Reviews the final deliverables |
-| Senior Data Analyst · Data Analyst · QA Analyst | Claude (QA in a separate session; QA informed by ISO/IEC 25012 and ISO 19011; not certified) | Method, scripts, checks, deliverables |
-| Project owner | The owner | Runs all SQL and tools; relays every message between roles, unedited; commits and publishes |
+| Who | Target a group if at least **30%** of casual trips look like member trips | 43.7% → **yes** |
+| When | Launch in spring if spring has at least **half** of summer's trips; otherwise summer | 0.46 → **summer** |
+| Where | Corners in the **top 10** in 2025 that are also in the **top 20** in 2024 | **10 corners** |
+| Timing on site | Fix staff hours only if the busiest time slots hold at least **40%** of visits | 34.5% → **team chooses hours** |
 
-**Data:** Divvy trip data, Jan–Dec 2025 (primary) and Jan–Dec 2024 (stability check), provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data is not republished; see the [download page](https://divvy-tripdata.s3.amazonaws.com/index.html).
+*Honesty note: I had looked at some figures from this data in an earlier attempt, before the rules were set. This is disclosed in the brief.*
+
+**Key definition: "everyday-style" trip** = a casual trip on a weekday, starting between 6am and 8pm, lasting 30 minutes or less.
+
+**Checking.** Every rule was also run on 2024 to see whether it held. Every number traces back to a saved SQL output in [`exports/`](exports/).
+
+## Results
+
+| 2025 | Casual | Member |
+|---|---:|---:|
+| Typical trip length (median) | 11.9 min | 8.7 min |
+| Trips at weekends | 37% | 23% |
+| Trips starting 6–9am | 7.4% | 15.7% |
+| Trips that are "everyday-style" | 43.7% | 63.3% |
+| Spring trips as a share of summer | 0.46* | 0.62 |
+| Trips on e-bikes (2024 → 2025) | 52% → 65% | 51% → 63% |
+
+*\*everyday-style casual trips*
+
+## Limits
+- **Trips, not people.** There's no rider ID, so I can't count individual riders or know who they are.
+- **When and where, not why.** The data shows when and where people ride, not their reasons.
+- **Missing stations.** About 3 in 10 e-bike trips have no station recorded, so location results lean toward classic bikes.
+- **Close call on timing.** 2024 would have pointed to spring.
+- **Data age and context.** 2025 data is up to 11 months older than the newest published data, and weather and events aren't separated out.
+
+## How I used AI
+
+I ran this project with AI assistants, each with a fixed role:
+- **Claude** drafted the SQL, analysis and documents under my direction.
+- **A separate Claude session** checked the work like a QA reviewer, using a written checklist.
+- **ChatGPT** played the marketing director and the leadership team, so every stage was reviewed as it would be in a real job.
+
+**The rules the AI had to follow.** The AI wasn't free to improvise. Everything ran under a written project plan that I approved:
+- **One plan, no assumptions.** [`docs/project/plan.md`](docs/project/plan.md) sets every role, step and standard. Anything not in the plan wasn't allowed until I approved it and it was recorded in the [change log](docs/project/change_register.md).
+- **One step at a time.** The AI did one step, then stopped and waited for me before going on.
+- **I ran the data.** I ran every script and tool myself. The analysis scripts were read-only, so they couldn't change the data.
+- **I approved every save.** The AI could not save to the project (commit) without my explicit "yes", and could never publish (push).
+- **Reviewers had briefs and limits.** The stakeholder and QA roles followed written instructions ([`prompts/`](prompts/)). Each review was limited to two rounds, then I made the call.
+- **Everything is on record.** Every review reply is saved word for word in the [stage records](docs/project/stage_records/), and every AI mistake, with who caught it, is in [`ai_log.md`](ai_log.md).
+
+I made the decisions and published the results. Most AI mistakes were wording that claimed more than the data shows; none was a wrong number.
+
+## How to reproduce
+
+1. **Setup:** Python 3.10+, a PostgreSQL database, and `pip install -r requirements.txt`. Copy `.env.example` to `.env` and add your database details. Full guide: [`docs/project/setup.md`](docs/project/setup.md).
+2. **Download** the 24 monthly files (Jan 2024 – Dec 2025) from the [Divvy data page](https://divvy-tripdata.s3.amazonaws.com/index.html).
+3. **Run in order:**
+
+| Step | Scripts |
+|---|---|
+| Set up the database | `scripts/00_setup_db.py` |
+| Check and load raw data | `scripts/01_raw_checks.py`, `02_load_raw.py` |
+| Clean | `scripts/03_clean.py`, `scripts/08_station_name_map.sql` |
+| Check cleaning | `scripts/04`–`07`, `09` (read-only) |
+| Analyse | `scripts/10`–`15` (read-only), via `python scripts/run_sql.py <file>` |
+| Figures and dashboard data | `scripts/16_report_figures.py`, `17_dashboard_data.py` |
+
+## Skills shown
+- **SQL** (PostgreSQL): cleaning, joins, window functions, checks on 11 million rows
+- **Python:** loading data, charts, data preparation for Tableau
+- **Data cleaning and auditing:** every removed row counted and explained
+- **Statistics:** setting rules in advance, checking stability across years, designing a fair (randomised, paired) test
+- **Visualisation:** Tableau dashboard (desktop and phone), report charts, slides
+- **Stakeholder communication:** agreeing questions, presenting limits honestly, revising after review
+- **Working with AI:** directing AI assistants, building a review process, logging AI errors
+
+## What I learned
+- **Agree the rules before seeing results.** It stopped me from picking the answer I liked.
+- **Trip data shows when and where, never who or why.** Most corrections in review were sentences that claimed more than that.
+- **Test, don't assume.** The data can find who to target, but only a fair test shows whether the campaign changes anything.
+- **Next time:** use rider-level data, if available, to count people instead of trips.
 
 ## Repository map
 
-| Path | What | Stage |
-|---|---|---|
-| [`docs/project/plan.md`](docs/project/plan.md) | **Project plan: read first.** Roles, stages, rules, standards, done-definitions | All |
-| [`CLAUDE.md`](CLAUDE.md) | Start-of-session instructions for the AI analyst team (points to the plan) | All |
-| [`docs/project/setup.md`](docs/project/setup.md) | Machine and database setup | All |
-| [`docs/project/change_register.md`](docs/project/change_register.md) | Anything not in the plan: nice-to-haves, hand-offs, changes | All |
-| [`docs/project/stage_records/`](docs/project/stage_records/) | One record per stage: packages and replies word for word, QA note, outcome | All |
-| [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
-| [`docs/3_process/cleaning_audit.md`](docs/3_process/cleaning_audit.md) | Cleaning audit: the case's Process deliverable | Process |
-| [`docs/4_analyse/results.md`](docs/4_analyse/results.md) | Results: rules applied, casual vs member comparison, draft recommendations | Analyse |
-| [`docs/5_share/report.md`](docs/5_share/report.md) | Report: recommendations, findings, limits (≤ 2 pages body) | Share |
-| [`docs/5_share/dashboard_spec.md`](docs/5_share/dashboard_spec.md) | Dashboard specification and click-level Tableau build guide | Share |
-| [`docs/5_share/cyclistic_share_deck.pptx`](docs/5_share/cyclistic_share_deck.pptx) | Deck: 8 slides + appendix, recommendation first (source in `docs/5_share/deck_source/`) | Share |
-| [`docs/6_act/recommendations.md`](docs/6_act/recommendations.md) | Final recommendations: three tested recommendations, alternatives, next steps, hand-offs | Act |
-| [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
-| [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
-| `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
-| `sql/00`–`03` | Schemas, raw tables, station decisions, cleaning rules | Prepare · Process |
-| `sql/checks/01`–`05` | Read-only check queries | Prepare · Process |
-| [`scripts/04_prepare_check.sql`](scripts/04_prepare_check.sql) | Prepare: read-only check that the download and load are complete | Prepare |
-| [`scripts/05_process_check.sql`](scripts/05_process_check.sql) | Process: read-only check of the cleaning, and station-name profiling | Process |
-| [`scripts/06_station_name_evidence.sql`](scripts/06_station_name_evidence.sql) | Process: evidence (location, months) for each station-name merge | Process |
-| [`scripts/07_station_rename_evidence.sql`](scripts/07_station_rename_evidence.sql) | Process: stations renamed at the same dock, and 2024 spelling variants | Process |
-| [`scripts/08_station_name_map.sql`](scripts/08_station_name_map.sql) | Process: station-name mapping and the `analysis.trips` view (writes only to schema `analysis`) | Process |
-| [`scripts/09_process_trace.sql`](scripts/09_process_trace.sql) | Process: random rows traced to raw, removed trips by rider type, judgement-merge tests (read-only) | Process |
-| [`scripts/10_descriptive.sql`](scripts/10_descriptive.sql) | Analyse: descriptive comparison of casual and member trips (case's descriptives) | Analyse |
-| [`scripts/11_who.sql`](scripts/11_who.sql) | Analyse: the Who rule with close-call checks A1 and A2 (read-only) | Analyse |
-| [`scripts/12_when.sql`](scripts/12_when.sql) | Analyse: the When rule for the target group (read-only) | Analyse |
-| [`scripts/13_where.sql`](scripts/13_where.sql) | Analyse: the Where rule, coverage fallback and merged-corner dock split (read-only) | Analyse |
-| [`scripts/14_days_times.sql`](scripts/14_days_times.sql) | Analyse: days and times for on-site promotion, rule from ANALYSE-01 (read-only) | Analyse |
-| [`scripts/15_descriptive_more.sql`](scripts/15_descriptive_more.sql) | Share: trips by hour of day and bike type, casual vs member (read-only) | Share |
-| [`scripts/16_report_figures.py`](scripts/16_report_figures.py) | Share: report figures drawn from saved exports | Share |
-| [`scripts/17_dashboard_data.py`](scripts/17_dashboard_data.py) | Share: small CSV files for the Tableau dashboard, from saved exports | Share |
-| [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
-| [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
-| [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
-| [`prompts/2_prepare.md`](prompts/2_prepare.md) | How the analyst used AI in the Prepare stage (TCREI format) | Prepare |
-| [`prompts/3_process.md`](prompts/3_process.md) | How the analyst used AI in the Process stage (TCREI format) | Process |
-| [`prompts/5_share.md`](prompts/5_share.md) | Share prompt templates (TCREI) | Share |
-| [`prompts/6_act.md`](prompts/6_act.md) | Act prompt templates (TCREI) | Act |
-| [`prompts/qa_checklist.md`](prompts/qa_checklist.md) | QA checklist: check IDs, severity, QA of the QA (from Share onwards) | Share · Act |
-| [`prompts/4_analyse.md`](prompts/4_analyse.md) | How the analyst used AI in the Analyse stage (TCREI format) | Analyse |
-| [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
-| [`ai_log.md`](ai_log.md) | AI usage log | All |
-| `requirements.txt`, `.env.example`, `LICENSE` | Python packages, settings template, licence | All |
+| Folder or file | What's in it |
+|---|---|
+| [`docs/1_ask/`](docs/1_ask/) | Agreed questions, definitions and rules |
+| [`docs/2_prepare/`](docs/2_prepare/) | Data source and completeness checks |
+| [`docs/3_process/`](docs/3_process/) | Cleaning audit |
+| [`docs/4_analyse/`](docs/4_analyse/) | Results for each question |
+| [`docs/5_share/`](docs/5_share/) | Report, slides, dashboard guide |
+| [`docs/6_act/`](docs/6_act/) | Final recommendations |
+| [`scripts/`](scripts/), [`sql/`](sql/) | All code, numbered in run order |
+| [`exports/`](exports/) | Saved output of every script |
+| [`docs/project/`](docs/project/) | Plan, stage records, change log |
+| [`prompts/`](prompts/) | How AI was used at each stage |
+| [`ai_log.md`](ai_log.md) | Every AI-assisted step and error |
 
-Every new file is added here in the same commit.
+---
+
+**Author:** Chhoulong Banh · [LinkedIn](https://www.linkedin.com/in/chhoulongbanh/) · December 2026
+
+**Data licence:** Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago. Raw data isn't republished here.

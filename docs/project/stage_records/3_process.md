@@ -229,7 +229,7 @@ Please reply "OK, corners" or tell us if you'd rather rank single
 docks. Nothing else needs a reply.
 ```
 
-### Reply — Lily (GPT), 2026-12-10
+### Reply — Lily, 2026-12-10
 ```
 OK, corners
 ```

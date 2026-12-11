@@ -238,7 +238,7 @@ The layout is the approved prototype, `docs/5_share/dashboard_prototype.html` (o
    - Weekday hours: `When weekday trips start` and a second line, size 9, grey: `% of each group's weekday trips, by start hour`
    - Day of week: `Trips by day` and a second line, size 9, grey: `% of each group's trips`
 8. **Row 5, footnote:** drag **Text** to the **bottom** of the Vertical container. Type, size 9, grey:
-   `2025 bike trips, Chicago time. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.`
+   `2025 bike trips, Chicago time. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Case study (fictional company).`
 9. **Name the page:** double-click the dashboard tab → `1. How they ride`.
 10. **Compare with the prototype** (page 1): same rows in the same order. **Checks:** hover hour 17 casual **11.0%**; Saturday casual **20.6%**.
 
@@ -278,7 +278,7 @@ Same frame as page 1.
    - When: `Spring vs summer (everyday-style trips)` / `Trips starting March–May vs June–August`
 7. **Row 5a, timing line:** **Text** below the charts, size 10: **Timing on site:** (bold) `the campaign team chooses. Starting point: Mon, Wed, Thu, Fri 3–6pm and Fri 12–3pm.`
 8. **Row 5b, footnote:** **Text** at the bottom, size 9, grey:
-   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 min or less. Member-busy = in the member top 10 (not a trip purpose); visitor-site labels are a judgement. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.`
+   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 min or less. Member-busy = in the member top 10 (not a trip purpose); visitor-site labels are a judgement. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Case study (fictional company).`
 9. **Name the page:** `2. Who, when, where`.
 10. **Compare with the prototype** (page 2). **Checks:** Who 2025 **43.74%**; When 2025 spring **167,988**, summer **364,912**; Where Navy Pier **30,889**.
 
@@ -337,4 +337,4 @@ For each dashboard tab:
 *Timing text note:* the cutoff is compared with the corner average (34.54%), and the all-visits figure (35.12%) is given separately, as Lily asked in ANALYSE-02.
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

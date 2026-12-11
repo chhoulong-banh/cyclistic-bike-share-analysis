@@ -1,8 +1,10 @@
-**Status: Accepted (2026-12-12)** — QA notes 1–2: Act; Lily ACT-01/02 (round 2 closed by the owner, plan §5.3) · Senior Data Analyst (Claude) · plan §3 Stage 6
+**Final** · December 2026 · accepted by the marketing director
+
+> **In plain words:** target casual riders who already ride like members (short weekday daytime trips), launch in summer, and test the campaign fairly: pair similar locations, pick one of each pair at random, and compare how many people buy memberships. The test tells us if the campaign works, does nothing, or does harm. Leadership approved developing it; spending comes after a second approval. The tables below give the detail.
 
 # Final recommendations and hand-offs
 
-**Conclusion.** About 4 in 10 casual trips (43.74% in 2025; 42.73% in 2024) already follow the member trip pattern: short, weekday, daytime. Those riders are the first target. Launch a **summer** test at **lakefront/visitor and member-busy corners**, with corners paired and the campaign corner drawn at random, and estimate the extra memberships the campaign causes. The test estimates the effect of the **combined** campaign (this audience, this season, these corners); it does not separately prove that each choice is the best one. Executives approved this **in principle (Decision A, EXEC-02, 2026-12-12)**; launch and spending need a second approval (Decision B).
+**Conclusion.** About 4 in 10 casual trips (43.74% in 2025; 42.73% in 2024) already follow the member trip pattern: short, weekday, daytime. Those riders are the first target. Launch a **summer** test at **lakefront/visitor and member-busy corners**, with corners paired and the campaign corner drawn at random, and estimate the extra memberships the campaign causes. The test estimates the effect of the **combined** campaign (this audience, this season, these corners); it does not separately prove that each choice is the best one. Leadership approved developing this test (**Decision A**); launching and spending need a second approval (**Decision B**).
 
 All figures trace to `docs/4_analyse/results.md` and `exports/`. Tags: [E] evidence · [A] assumption · [U] unknown.
 
@@ -23,8 +25,8 @@ All figures trace to `docs/4_analyse/results.md` and `exports/`. Tags: [E] evide
 
 | Option | Pros | Cons | Decision |
 |---|---|---|---|
-| **A. Paired random test (chosen, A7)** | Measures the campaign's own effect; honest comparison | Some busy corners are held back from the campaign | Chosen by Lily (ASK-04) |
-| B. Campaign at all 10 shortlisted corners; comparison at quieter corners (A7 option 1) | Most exposure at the busiest corners | Comparison corners differ by design (quieter), so the effect is less comparable and harder to separate from corner differences | Not chosen (Lily, ASK-04) |
+| **A. Paired random test (chosen)** | Measures the campaign's own effect; honest comparison | Some busy corners are held back from the campaign | Chosen by the marketing director |
+| B. Campaign at all 10 shortlisted corners; comparison at quieter corners (the other design offered) | Most exposure at the busiest corners | Comparison corners differ by design (quieter), so the effect is less comparable and harder to separate from corner differences | Not chosen by the marketing director |
 | C. Target leisure-style casual riders | Larger, weekend-heavy group | Their trips look least like members'; lower expected conversion [A] | Not recommended now; a later test |
 | D. Launch in spring | Earlier start; 2024 favoured it | 2025, the deciding year, says summer | Rejected under the agreed rule |
 

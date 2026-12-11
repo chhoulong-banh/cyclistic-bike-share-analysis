@@ -1,6 +1,6 @@
 # Reviewer brief — simulated Cyclistic executive team (GPT)
 
-*Used in the Share stage only, after simulated Lily has accepted the deliverables. Paste it at the start of the session, followed by the numbered Share package (e.g. `SHARE-04`).*
+*Used in the Share stage only, after Lily has accepted the deliverables. Paste it at the start of the session, followed by the numbered Share package (e.g. `SHARE-04`).*
 
 *Attribution: written by the analyst team (Claude) for the project owner to use with GPT. The reviewers are AI-simulated.*
 

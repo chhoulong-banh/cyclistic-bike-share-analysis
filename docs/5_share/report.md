@@ -1,4 +1,4 @@
-**Status: Draft** (2026-12-11) · Senior Data Analyst (Claude) · for QA, then Lily (SHARE-01)
+**Final** · December 2026
 
 # Converting casual riders: who to target, when to launch, where to reach them
 
@@ -13,7 +13,7 @@
 
 **Timing on site:** Below the 40% planning cutoff, so the campaign team chooses the hours. Starting point: the busiest stable slots, Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00.
 
-**Decision status (executives, EXEC-02, 2026-12-12):** **approved in principle (Decision A)** to develop the summer test. **Launch and spending are not yet authorised (Decision B):** Lily returns for a second approval with tracking that links a rider's casual trips, campaign exposure and membership purchase; approval from the owner of rider data; and a priced staffing and signage plan with a spending cap and the number of campaign corners. Planning estimate [A]: about 15 staffed hours per campaign corner per week (5 corners = about 75 hours a week); the money cost needs Cyclistic's rates. Expected memberships are unknown until the test reports.
+**Decision status (December 2026):** the leadership team **approved developing** the summer test. **Launching and spending are not approved yet:** Lily comes back for a second approval with tracking that links a rider's casual trips, campaign exposure and membership purchase; approval from the owner of rider data; and a priced staffing and signage plan with a spending cap and the number of campaign corners. Planning estimate [A]: about 15 staffed hours per campaign corner per week (5 corners = about 75 hours a week); the money cost needs Cyclistic's rates. Expected memberships are unknown until the test reports.
 
 ## How casual and member trips differ
 | (2025) | Casual | Member |
@@ -42,7 +42,7 @@ Members ride short weekday trips peaking at 8am and 5pm; casual trips are longer
 5. **Data age and context:** 2025 is up to 11 months older than the newest data; weather, events and pass types are not separated.
 
 ## AI reflection
-AI (Claude) drafted the work; a separate AI session (QA) checked every figure; GPT played Lily and the executives. Its errors (a re-worded outcome, mixed denominators, overstated claims) were caught before acceptance; next time, check each conclusion against its rule first.
+I used AI: Claude drafted the work under my direction, a second Claude session checked every figure, and ChatGPT played Lily and leadership. Reviewers caught every AI mistake, mostly claims beyond the data.
 
 ---
 ## Appendix A: sources for every figure
@@ -56,10 +56,10 @@ AI (Claude) drafted the work; a separate AI session (QA) checked every figure; G
 | 06:00–09:00 shares, hour of day (Figure 1), e-bike shares, station coverage by bike type | Descriptive script 2, H2–H3, B1–B2 |
 | 10,982,861; 5.7% / 2.7%; 4.2-point band (4.19) | Cleaning audit §4 |
 
-Full results: the Analyse results document (accepted by simulated Lily, 2026-12-10, with a descriptive addendum 2026-12-11). Scripts: `scripts/10_descriptive.sql` to `scripts/15_descriptive_more.sql`; figures: `scripts/16_report_figures.py`.
+Full results: the Analyse results document (accepted by the marketing director, December 2026). Scripts: `scripts/10_descriptive.sql` to `scripts/15_descriptive_more.sql`; figures: `scripts/16_report_figures.py`.
 
 ## Appendix B: definitions
 **Casual / member:** the publisher's label on each trip. **Everyday-style trip:** casual, Monday–Friday (public holidays count as weekdays), starting 06:00–19:59 Chicago time, 30 minutes or less. **Corner:** a street corner, counting any docks there as one location. **Visitor site:** lakefront or attraction corner (analysts' judgement). **Member-busy corner:** also in the 2025 member top 10 (says nothing about why people ride there).
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

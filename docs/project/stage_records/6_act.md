@@ -25,7 +25,7 @@ Decision B items (Lily); change register #1 (tracking, approvals), #3 (pairing; 
 ### Step 6.1 — recommendations drafted (Senior Data Analyst, 2026-12-12)
 `docs/6_act/recommendations.md`. Next: QA (6.2), then ACT-01 to Lily (6.3).
 
-## QA note 1: Act (2026-12-12, word for word; relayed by the owner)
+## QA note 1: Act (2026-12-12, word for word)
 Scope: docs/6_act/recommendations.md; stage record 6; change register #1, #3. No files edited. A4: separate session, same model family.
 
 FINDINGS
@@ -57,10 +57,10 @@ VERDICT: FAIL on item 1. If items 1-2 are fixed with the replacement text word f
 | 6–8 | nit | All taken (69.63% cited; "summer 2025, the 10 corners"; "estimate") |
 
 
-## ACT-01 — package to Lily (sent 2026-12-12 ~01:21, relayed by the owner; round 1 of 2)
+## ACT-01 — package to Lily (sent 2026-12-12 ~01:21, round 1 of 2)
 Text-only: conclusion, three recommendations, alternatives, next steps, Monday question.
 
-## ACT-01 reply — Lily (GPT), 2026-12-12 (word for word)
+## ACT-01 reply — Lily, 2026-12-12 (word for word)
 1. Monday brief: YES. I can explain the audience, summer choice, location strategy and prerequisites. I cannot yet present a settled test size or request launch authorisation.
 2. Verdict: REVISE.
 Must-fix:
@@ -83,7 +83,7 @@ Campaign-team line: Develop the summer test for short weekday daytime casual act
 | Nice-to-have | — | Conclusion: the test estimates the combined campaign's effect, not each choice separately |
 Before-version: `private/3_archive/old_versions/2026-12-12/recommendations_before_act01_reply.md`.
 
-## QA note 2: Act (2026-12-12, delta after ACT-01, word for word; relayed by the owner)
+## QA note 2: Act (2026-12-12, delta after ACT-01, word for word)
 Scope: conclusion; §1 success metric; §2 option B; §3 items 3a and 5; ACT-01 reply; fixes table. No files edited. A4: separate session, same model family.
 
 FINDINGS
@@ -106,7 +106,7 @@ Replacement text applied word for word to §3 items 3a and 5 (items 1–4). No o
 ## ACT-02 — package to Lily (sent 2026-12-12 ~01:30; round 2 of 2)
 Sizing method and order; governing estimate, test, interval and two verdicts; alternative B corrected; combined-campaign note.
 
-## ACT-02 reply — Lily (GPT), 2026-12-12 (word for word)
+## ACT-02 reply — Lily, 2026-12-12 (word for word)
 Verdict: REVISE. The original must-fixes 1–3 are resolved, but the revised verdict rule introduces one material problem.
 
 1. Evidence / usefulness — Direction of effect: A significant two-sided test could show that the campaign reduces conversions. “WORKING” therefore requires a significant positive effect. A significant negative effect indicates harm; a non-significant result is inconclusive.

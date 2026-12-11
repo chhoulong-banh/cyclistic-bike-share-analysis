@@ -1,4 +1,4 @@
-**Status: Accepted by simulated Lily (GPT), 2026-12-09** (ASK-03 round 1; reopened; ASK-04 round 2; closing confirmation ASK-05; data years reopened in ASK-06, then kept as calendar 2025/2024 for capacity reasons, acknowledged in ASK-07). **Scope and decision rules frozen**; changes only by reopening Ask (plan §12). · Senior Data Analyst (Claude).
+**Status: Accepted by Lily, 2026-12-09** (ASK-03 round 1; reopened; ASK-04 round 2; closing confirmation ASK-05; data years reopened in ASK-06, then kept as calendar 2025/2024 for capacity reasons, acknowledged in ASK-07). **Scope and decision rules frozen**; changes only by reopening Ask (plan §12). · Senior Data Analyst (Claude).
 
 # Stakeholder brief — Lily Moreno's first conversion campaign
 
@@ -136,4 +136,4 @@ Campaign stations vs matched stations without the campaign, same period. Success
 **Deferred to Stage 6 (Act), change register #3:** the exact pairing method for the chosen option: how pairs are formed and in what order, ties, unmatched stations, the pool size, the area definition and a minimum distance between paired stations (spillover of signage), and the pre-launch window. Each threshold will carry a reason [A].
 
 ---
-*Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
+*Case study: Cyclistic and its staff are fictional (Google Data Analytics capstone). AI-assisted; see the README. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*
