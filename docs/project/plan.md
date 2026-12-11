@@ -256,7 +256,7 @@ The owner chooses one of: accept on the analyst team's recommendation; or send L
 ## 7. Working rules
 1. **One step per turn.** Each step ends with its output, then the analyst team stops until the owner replies.
 2. **Announce before acting:** which file, what changes, what is replaced.
-3. **Backups** before overwriting any file the owner may have edited, to `private/backups/<date>_<name>`. For Word or PowerPoint files, compare with the last version the analyst team produced and stop if it changed.
+3. **Backups** before overwriting any file the owner may have edited, to `private/3_archive/old_versions/<date>/<name>` (layout in `private/READ_ME_FIRST.md`; amended 2026-12-12, change register #14). For Word or PowerPoint files, compare with the last version the analyst team produced and stop if it changed.
 4. **Commit only on the owner's word; never push.**
 5. **Before every commit:** the commit checklist (§11).
 6. **Database:** existing tables are never altered or dropped; new objects go in schema `analysis`; checks are SELECT only; the owner runs all SQL.
