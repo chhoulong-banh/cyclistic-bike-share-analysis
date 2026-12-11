@@ -1,4 +1,4 @@
-**Status: In progress.** Opened 2026-12-11. Plan: `docs/project/plan.md` §3 Stage 5.
+**Status: Passed 2026-12-12.** Opened 2026-12-11. Plan: `docs/project/plan.md` §3 Stage 5.
 
 # Stage record — 5 Share
 

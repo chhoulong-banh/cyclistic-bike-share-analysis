@@ -6,6 +6,12 @@
 
 > **Start here: read [`docs/project/plan.md`](docs/project/plan.md) in full before any work.** It is the only source of roles, rules, stages and standards for this project. If something is not in the plan, it is not agreed; ask the owner instead of assuming.
 
+## Summary
+
+Cyclistic wants more annual members. Using 11 million Divvy trips (2024–2025), this project compared how casual riders and members ride and turned the difference into three tested recommendations. About **4 in 10 casual trips (43.74%) already look like member trips**: short, on weekdays, in the daytime. The recommendation is to target those riders first, **launch in summer**, and run a **paired, randomised test** at lakefront and member-busy corners that can show whether the campaign is beneficial, harmful or inconclusive. Rules were agreed with the stakeholder before results; every figure traces to a saved SQL output; an AI analyst team did the work, a separate AI session checked it, and every AI error is logged ([`ai_log.md`](ai_log.md)).
+
+**Deliverables:** [final recommendations](docs/6_act/recommendations.md) · [report](docs/5_share/report.md) · [deck](docs/5_share/cyclistic_share_deck.pptx) · [Tableau dashboard](https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride)
+
 ## Status (the only place current status is kept)
 
 | Stage | State |
@@ -15,7 +21,7 @@
 | 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
 | 4 Analyse | ✅ Passed 2026-12-10 (findings accepted by simulated Lily, GPT, round 2 of 2; QA notes 1–4; 4 owner runs, 1 sitting) |
 | 5 Share | ✅ Passed 2026-12-12 (Lily accepted; executives accepted Decision A, approval in principle for a summer test; launch and spend carried to Act; QA notes 1–3; owner spot check confirmed) |
-| 6 Act | ⬜ Not started |
+| 6 Act | ✅ Passed 2026-12-12 (final recommendations accepted by simulated Lily, GPT, round 2 closed by the owner; "Monday brief: YES"; QA notes 1–2) |
 
 ## How this project is run
 
@@ -43,6 +49,7 @@
 | [`docs/5_share/report.md`](docs/5_share/report.md) | Report: recommendations, findings, limits (≤ 2 pages body) | Share |
 | [`docs/5_share/dashboard_spec.md`](docs/5_share/dashboard_spec.md) | Dashboard specification and click-level Tableau build guide | Share |
 | [`docs/5_share/cyclistic_share_deck.pptx`](docs/5_share/cyclistic_share_deck.pptx) | Deck: 8 slides + appendix, recommendation first (source in `docs/5_share/deck_source/`) | Share |
+| [`docs/6_act/recommendations.md`](docs/6_act/recommendations.md) | Final recommendations: three tested recommendations, alternatives, next steps, hand-offs | Act |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
@@ -68,6 +75,7 @@
 | [`prompts/2_prepare.md`](prompts/2_prepare.md) | How the analyst used AI in the Prepare stage (TCREI format) | Prepare |
 | [`prompts/3_process.md`](prompts/3_process.md) | How the analyst used AI in the Process stage (TCREI format) | Process |
 | [`prompts/5_share.md`](prompts/5_share.md) | Share prompt templates (TCREI) | Share |
+| [`prompts/6_act.md`](prompts/6_act.md) | Act prompt templates (TCREI) | Act |
 | [`prompts/qa_checklist.md`](prompts/qa_checklist.md) | QA checklist: check IDs, severity, QA of the QA (from Share onwards) | Share · Act |
 | [`prompts/4_analyse.md`](prompts/4_analyse.md) | How the analyst used AI in the Analyse stage (TCREI format) | Analyse |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |
