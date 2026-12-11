@@ -80,7 +80,7 @@ rows = [[num(r[0]), num(r[1]), num(r[2])] for r in w1]
 write('who_share.csv', ['trip_year', 'casual_trips', 'everyday_trips'], rows)
 expect('who everyday 2025', [r[2] for r in rows if r[0] == 2025][0], 837991)
 
-# 5. Where: the 10 corners (13 P2) with site type; commuter-type = in the 2025 member top 10 (13 P6)
+# 5. Where: the 10 corners (13 P2) with site type; member-busy = in the 2025 member top 10 (13 P6)
 t13 = tables('13_where.txt')
 p2, p6 = t13[1][1:], t13[5][1:]
 member_top = {r[0] for r in p6}
@@ -90,7 +90,7 @@ rows = []
 for r in p2:
     if not r[5].startswith('RECOMMENDED'):
         continue
-    kind = 'commuter-type' if r[0] in member_top else ('visitor site' if r[0] in visitor else 'other')
+    kind = 'member-busy' if r[0] in member_top else ('visitor site' if r[0] in visitor else 'other')
     rows.append([r[0], num(r[1]), int(r[2]), num(r[3]), int(r[4]), kind])
 write('corners.csv', ['corner', 'trips_2025', 'rank_2025', 'trips_2024', 'rank_2024', 'site_type'], rows)
 expect('corners listed', len(rows), 10)

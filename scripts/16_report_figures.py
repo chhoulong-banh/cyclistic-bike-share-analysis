@@ -8,8 +8,8 @@ Outputs:      docs/5_share/fig/fig1_weekday_hour.png, docs/5_share/fig/fig2_corn
 Side effects: writes the two PNG files only
 Requires:     pip install matplotlib
 Colours:      plan §8 (casual #257DE0, member #F47230, ink #14213D, soft #4A5568); site types in figure 2 use their own palette (visitor #7B4FB0,
-              commuter-type #008C7A, other #A6761D), never the casual/member colours,, checked for colour-blind separation and contrast (validator, 2026-12-11)
-Labels:       "visitor site" and "commuter-type" (= in the 2025 member top 10, exports/13_where.txt P6) are analyst
+              member-busy #008C7A, other #A6761D), never the casual/member colours,, checked for colour-blind separation and contrast (validator, 2026-12-11)
+Labels:       "visitor site" and "member-busy" (= in the 2025 member top 10, exports/13_where.txt P6) are analyst
               judgement [A] for the visitor label
 """
 import re, sys, os
@@ -53,12 +53,12 @@ fig,ax=plt.subplots(figsize=(7.2,3.6),dpi=200)
 y=range(len(rows))
 ax.barh(list(y),[r[1] for r in rows],color=['#7B4FB0' if r[0] in visitor else ('#008C7A' if r[0] in commuter else '#A6761D') for r in rows],height=0.62)
 for i,r in enumerate(rows):
-    ax.text(r[1]+300,i,f"{r[1]:,}"+('   visitor site' if r[0] in visitor else ('   commuter-type' if r[0] in commuter else '   other')),va='center',color=INK,fontsize=8)
+    ax.text(r[1]+300,i,f"{r[1]:,}"+('   visitor site' if r[0] in visitor else ('   member-busy' if r[0] in commuter else '   other')),va='center',color=INK,fontsize=8)
 ax.set_yticks(list(y)); ax.set_yticklabels([r[0] for r in rows],color=INK,fontsize=8.5)
 ax.set_xlabel('Everyday-style casual trips starting or ending here, 2025')
 for s in ('top','right'): ax.spines[s].set_visible(False)
 ax.grid(axis='x',color='#EEF1F4',lw=0.8); ax.set_axisbelow(True); ax.set_xlim(0,40000)
 fig.suptitle('7 of the 10 busiest corners for everyday-style casual trips are visitor sites',x=0.01,ha='left',color=INK,fontsize=12,fontweight='bold')
-fig.text(0.01,0.01,'All 10 also in the 2024 top 20. Commuter-type = in the member top 10. Site labels are a judgement. Trips, not riders.',color=SOFT,fontsize=7.5)
+fig.text(0.01,0.01,'All 10 also in the 2024 top 20. Member-busy = in the member top 10 (not a trip purpose). Visitor-site labels are a judgement. Trips, not riders.',color=SOFT,fontsize=7.5)
 fig.tight_layout(rect=(0,0.04,1,1)); os.makedirs(os.path.join(os.path.dirname(__file__),'..','docs','5_share','fig'),exist_ok=True); fig.savefig(os.path.join(os.path.dirname(__file__),'..','docs','5_share','fig','')+'fig2_corners.png'); plt.close(fig)
 print(len(rows), d['member'][8], d['casual'][17])

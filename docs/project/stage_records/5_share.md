@@ -40,7 +40,7 @@
 ## Owner runs, relays and sittings (plan §13; planned: 2–3 sessions)
 | Date | Sitting | Runs | Relays | Note |
 |---|---|---|---|---|
-| 2026-12-11 | 1 | 1 | 1 | Stage opened; required reading; goal check; run 1 (script 15) |
+| 2026-12-11 | 1 | 1 | 3 | Stage opened; required reading; goal check; run 1 (script 15) |
 
 ## Steps
 ### Step 5.0 — stage opened (Senior Data Analyst, 2026-12-11)
@@ -91,7 +91,7 @@ Includes the two plan-required questions (noise; what the definition can't show 
 
 ## Packages and replies
 
-### SHARE-01 — analyst team → Lily (prepared 2026-12-11)
+### SHARE-01 — analyst team → Lily (sent 2026-12-11; round 1)
 Cover note below, followed by `report.md` (without status line and footer) and the ten questions from step 5.4, as of the same date. Full text: `private/backups/2026-12-10/SHARE-01_package.txt`.
 ```
 SHARE-01: report, deck and dashboard plan for your review
@@ -132,6 +132,34 @@ What we'd like from you
 Please reply in your standard format, labelled "SHARE-01 reply".
 === REPORT ===
 ```
+
+### SHARE-01 reply — Lily (GPT), 2026-12-11 (relayed by the owner; round 1)
+```
+SHARE-01 reply
+
+* Verdict: REVISE — I can brief the campaign team on the core recommendations. Three claims need correction before executive circulation; final Share acceptance also awaits the actual deck, figures and dashboard in SHARE-02.
+* Must-fix (ranked):
+   1. Evidence — Rider identity: “Some of these trips are visitors’ short hops” is presented as established. The data identifies activity at visitor sites, not visitors. Likewise, member-busy corners do not establish commuting purpose. These remain hypotheses motivating the test.
+   2. Usefulness / evidence — Cost and expected memberships: Hard question 5 is not adequately answered. A test result plus membership pricing does not establish campaign cost or predict memberships from a wider rollout. I need campaign resource estimates for approval; expected conversions remain unknown before testing.
+   3. Evidence — Channel applicability: “The findings on places and times apply to any channel” is unsupported. Station activity does not establish when or where app, email or paid-media audiences can be reached. Those findings can inform the channel team, subject to its own evidence.
+* Nice-to-have: Keep the distinction between the descriptive ten-corner shortlist and randomly assigned campaign locations explicit in the presentation. Carry forward the disclosed unverified sensitivity and member-comparison gap in the supporting evidence.
+* Campaign-team line: Prepare a summer test targeting short weekday daytime casual trips, comparing lakefront and member-busy settings, with tracking, privacy approval and a staffing budget secured before launch.
+```
+
+### Changes after the SHARE-01 reply (Senior Data Analyst, 2026-12-11; round 1 of 2 used)
+Backups: `private/backups/2026-12-10/*_before_share01_reply`; change list `share01_changes.json`.
+| Item | Change |
+|---|---|
+| Must-fix 1: rider identity | Report limit 1, deck slides 4 and 8: "many of these trips are at visitor sites; who makes them is unknown"; visitors and commuting stated as hypotheses. **"Commuter-type" renamed "member-busy" everywhere** (report, deck, Figure 2, dashboard spec, `corners.csv` via script 17 re-run, definitions: "not a trip purpose") |
+| Must-fix 2: cost and expected memberships | Report ask and deck slide 7: resources to approve, estimate [A]: signage at each campaign corner plus about 15 staffed hours per campaign corner per week (Lily's provisional figure, ANALYSE-01), e.g. 5 campaign corners ≈ 75 staffed hours a week; money cost needs Cyclistic's rates; expected memberships unknown until the test. Question 5 answer rewritten (below). Rule 15: cost stated as staff time and materials |
+| Must-fix 3: channels | Question 6 answer rewritten (below) |
+| Nice-to-have: shortlist vs random assignment | Report Where row; deck slide 6 note and slide 7 step 1 ("pool beyond the 10-corner shortlist") |
+| Nice-to-have: carry the two gaps | Already in results (§1 A2 [U]; §4 member gap); to be listed in SHARE-02 supporting evidence |
+Rechecked: deck rebuilt, validated, slides rendered; report body still 2 pages; script 17 checks passed; repeat-error search clean ("commuter", "visitors' short hops", "any channel").
+
+**Questions 5 and 6, revised:**
+5. **"What will it cost, and how many memberships will it bring?"** Resources, estimated [A]: signage at each campaign corner plus about 15 staffed hours per campaign corner per week (Lily's provisional figure); with 5 campaign corners, about 75 staffed hours a week for the test. Money cost needs Cyclistic's staff and signage rates. Expected memberships are unknown before the test, and a test result alone won't predict a wider rollout.
+6. **"Why only station signage, not email or the app?"** Channel access isn't confirmed; the channel team owns it. Our findings describe station activity only; they can inform the channel team, subject to its own evidence on when and where app, email or paid-media audiences can be reached.
 
 ## QA note
 

@@ -9,11 +9,11 @@
 |---|---|---|---|
 | **1. Who** | Target riders making **everyday-style** casual trips (weekday, starting 06:00–19:59, 30 minutes or less) | 43.74% of 2025 casual trips (2024: 42.73%), above the 30% threshold agreed in advance; the same pattern covers 63% of member trips | Campaign corners vs comparison corners; success = extra casual riders who buy a membership |
 | **2. When** | **Launch in summer** (June–August) | Spring had 0.46 of summer's everyday-style trips in 2025, below the 0.50 agreed for a spring start. Close call: 2024 was 0.5003, just above 0.50 | Run the test in summer; its baseline is the weeks before launch |
-| **3. Where** | Use the **10 busiest stable corners for everyday-style casual trips** as the shortlist; draw campaign and comparison corners at random from a pool that **adds member-busy corners** | All 10 are top 10 in 2025 and top 20 in 2024; 7 are lakefront or visitor sites, so the pool adds commuter-type corners | Compare conversion at visitor-site and commuter-type corners, if the test has enough conversions to tell them apart |
+| **3. Where** | Use the **10 busiest stable corners for everyday-style casual trips** as the shortlist; draw campaign and comparison corners at random from a pool that **adds member-busy corners** | All 10 are top 10 in 2025 and top 20 in 2024; 7 are lakefront or visitor sites, so the pool adds member-busy corners | Compare conversion at visitor-site and member-busy corners, if the test has enough conversions to tell them apart. The 10 are a descriptive shortlist; campaign corners are assigned at random, so some shortlisted corners get no campaign |
 
 **Timing on site:** Below the 40% planning cutoff, so the campaign team chooses the hours. Starting point: the busiest stable slots, Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00.
 
-**What we need from you before launch:** tracking that links a rider's casual trips, campaign exposure and membership purchase; approval from the owner of rider data; staffing and budget for a summer test.
+**What we need from you before launch:** tracking that links a rider's casual trips, campaign exposure and membership purchase; approval from the owner of rider data; staffing and budget for a summer test. **Resources to approve (estimate [A]):** signage at each campaign corner, and about 15 staffed hours per campaign corner per week (your provisional figure); for example, 5 campaign corners = about 75 staffed hours a week for the test. The cost in money needs Cyclistic's staff and signage rates. Expected memberships are unknown until the test reports.
 
 ## How casual and member trips differ
 | (2025) | Casual | Member |
@@ -26,7 +26,7 @@
 
 Member trips are short and peak at 8am and 5pm on weekdays; casual trips are longer, more often at weekends and in summer, with one main peak at 5pm. A large group of casual trips already follows the member pattern: that group is the target.
 
-<p><img src="fig/fig1_weekday_hour.png" width="49%" alt="Line chart: share of weekday trips by start hour, 2025. Member trips peak at 08:00 (8.4%) and 17:00 (11.9%); casual trips rise slightly at 08:00 (4.3%) and peak at 17:00 (11.0%)."> <img src="fig/fig2_corners.png" width="49%" alt="Bar chart: the 10 recommended corners by everyday-style casual trips, 2025, from Navy Pier (30,889) to Dusable Harbor (8,776); 7 visitor sites, 2 commuter-type, 1 other."></p>
+<p><img src="fig/fig1_weekday_hour.png" width="49%" alt="Line chart: share of weekday trips by start hour, 2025. Member trips peak at 08:00 (8.4%) and 17:00 (11.9%); casual trips rise slightly at 08:00 (4.3%) and peak at 17:00 (11.0%)."> <img src="fig/fig2_corners.png" width="49%" alt="Bar chart: the 10 recommended corners by everyday-style casual trips, 2025, from Navy Pier (30,889) to Dusable Harbor (8,776); 7 visitor sites, 2 member-busy, 1 other."></p>
 
 ## The task, the data and how it was prepared
 - **Business task:** find how casual and member trips differ (2025; 2024 as a check) so Lily Moreno can choose who to target, when to launch and where, and how to test it.
@@ -35,7 +35,7 @@ Member trips are short and peak at 8am and 5pm on weekdays; casual trips are lon
 - **Method:** every rule (30%, 0.50, top 10/top 20, 40%) was agreed with Lily before this project's results; the team had seen earlier figures from this data (disclosed in the brief); every figure comes from a saved query, checked by a separate AI session (QA).
 
 ## Limits, most important first
-1. **The target is a trip pattern, not a type of person.** "Everyday-style" describes when and how long a trip is, not whether someone rides regularly; some of these trips are visitors' short hops. The test, not this data, shows who converts.
+1. **The target is a trip pattern, not a type of person.** "Everyday-style" describes when and how long a trip is, not who makes it or how often. Many of these trips start or end at visitor sites; whether they are made by visitors, and whether member-busy corners reflect commuting, are hypotheses, not findings. The test, not this data, shows who converts.
 2. **Trips are not riders.** A share of trips is not a share of people, and activity at a corner is not the number of people a campaign reaches.
 3. **When is a close call:** 2024 would have favoured spring. The rules don't measure random variation; small differences decide by design, and the test measures the effect.
 4. **About 3 in 10 e-bike trips have no station,** and e-bikes are a growing share of riding, so station results lean toward classic-bike riding.
@@ -50,7 +50,7 @@ AI (Claude) drafted the queries, documents and this report; a separate AI sessio
 |---|---|
 | 43.74%, 42.73%, 63% (63.34%) | Who script, W1, W6 |
 | 0.46 (0.460), 0.50 (0.5003), 0.62 (0.623) | When script, N1, N2 (members derived: 780,374 ÷ 1,252,635) |
-| 10 corners, ranks, trips (Figure 2) | Where script, P2; commuter-type = member top 10, P6 |
+| 10 corners, ranks, trips (Figure 2) | Where script, P2; member-busy = member top 10, P6 |
 | Timing slots; 34.54% (corner average) and 35.12% (all visits) vs 40% | Days-and-times script, T2–T3 |
 | Medians, weekend shares | Descriptive script, D1–D2 |
 | 06:00–09:00 shares, hour of day (Figure 1), e-bike shares, station coverage by bike type | Descriptive script 2, H2–H3, B1–B2 |
@@ -59,7 +59,7 @@ AI (Claude) drafted the queries, documents and this report; a separate AI sessio
 Full results: the Analyse results document (accepted by simulated Lily, 2026-12-10, with a descriptive addendum 2026-12-11). Scripts: `scripts/10_descriptive.sql` to `scripts/15_descriptive_more.sql`; figures: `scripts/16_report_figures.py`.
 
 ## Appendix B: definitions
-**Casual / member:** the publisher's label on each trip. **Everyday-style trip:** casual, Monday–Friday (public holidays count as weekdays), starting 06:00–19:59 Chicago time, 30 minutes or less. **Corner:** a street corner, counting any docks there as one location. **Visitor site:** lakefront or attraction corner (analysts' judgement). **Commuter-type corner:** also in the 2025 member top 10.
+**Casual / member:** the publisher's label on each trip. **Everyday-style trip:** casual, Monday–Friday (public holidays count as weekdays), starting 06:00–19:59 Chicago time, 30 minutes or less. **Corner:** a street corner, counting any docks there as one location. **Visitor site:** lakefront or attraction corner (analysts' judgement). **Member-busy corner:** also in the 2025 member top 10 (says nothing about why people ride there).
 
 ---
 *Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

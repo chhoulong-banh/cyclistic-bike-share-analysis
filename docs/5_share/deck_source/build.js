@@ -57,7 +57,7 @@ sub(s, 'Each rule was agreed with Lily before this project\'s results (earlier f
 const recs = [
   ['WHO', '43.7%', 'of casual trips are everyday-style: short, weekday, daytime', 'Target these riders first', HEX.cas],
   ['WHEN', 'Summer', 'Spring had 0.46 of summer\'s trips (bar: 0.50); close call', 'Launch June–August', HEX.dark],
-  ['WHERE', '10', 'busiest stable corners for these trips; 7 are lakefront or visitor sites', 'Test at visitor and commuter corners', HEX.ink],
+  ['WHERE', '10', 'busiest stable corners for these trips; 7 are lakefront or visitor sites', 'Test at visitor and member-busy corners', HEX.ink],
 ];
 recs.forEach((r, i) => {
   const x = 0.6 + i * 4.1;
@@ -102,7 +102,7 @@ s.addText([
 card(s, 7.3, 4.25, 5.4, 2.45, 'catchCard');
 s.addText([
   { text: 'The catch', options: { bold: true, fontSize: 16, color: HEX.ink, breakLine: true } },
-  { text: 'The pattern describes trips, not people: some are visitors\' short hops. Whether these riders buy a membership is what the test measures.', options: { fontSize: 15, color: HEX.soft } },
+  { text: 'The pattern describes trips, not people: many are at visitor sites, but who makes them is unknown. Whether these riders buy a membership is what the test measures.', options: { fontSize: 15, color: HEX.soft } },
 ], { x: 7.55, y: 4.4, w: 4.9, h: 2.15, isTextBox: true, margin: 0, valign: 'top', objectName: 'catchText' });
 s.addNotes('W1: 2025 837,991 of 1,915,675 = 43.74%; 2024 853,920 of 1,998,618 = 42.73%. A1 band 4.19 points (cleaning), share 13.74 points from 30: not a close call. A2 (without round trips) 40.57%, same side; its denominator 1,310,000 is unverified [U]. Members: 63.34% (W6). The 30% line is described in text, not drawn, in this deck.');
 
@@ -130,23 +130,23 @@ sub(s, 'Everyday-style casual trips starting or ending at each corner, 2025; all
 const corners = [['Navy Pier', 30889, 'v'], ['DuSable LSD & Monroe St', 16301, 'v'], ['DuSable LSD & North Blvd', 13057, 'v'], ['Michigan Ave & Oak St', 12733, 'o'], ['Millennium Park', 11310, 'v'], ['Shedd Aquarium', 11044, 'v'], ['Kingsbury St & Kinzie St', 10704, 'c'], ['Theater on the Lake', 10358, 'v'], ['Canal St & Madison St', 9498, 'c'], ['Dusable Harbor', 8776, 'v']].reverse();
 const lab = corners.map(c => c[0]);
 const ser = (k, n) => ({ name: n, labels: lab, values: corners.map(c => (c[2] === k ? c[1] : 0)) });
-s.addChart(pres.charts.BAR, [ser('v', 'Visitor site'), ser('c', 'Commuter-type'), ser('o', 'Other')],
+s.addChart(pres.charts.BAR, [ser('v', 'Visitor site'), ser('c', 'Member-busy'), ser('o', 'Other')],
   { x: 0.6, y: 1.8, w: 8.4, h: 4.95, barDir: 'bar', barGrouping: 'stacked', chartColors: ['7B4FB0', '008C7A', 'A6761D'], showValue: false, valAxisLabelFormatCode: '#,##0', valAxisMinVal: 0, showLegend: true, legendPos: 't', legendFontSize: 13, legendColor: HEX.ink, barGapWidthPct: 40, ...axis, objectName: 'whereChart' });
 card(s, 9.4, 1.8, 3.3, 4.95, 'whereCard');
 s.addText([
   { text: 'What we did', options: { bold: true, fontSize: 16, color: HEX.ink, breakLine: true } },
   { text: 'Kept the agreed rule, and asked Lily. She chose to add member-busy corners to the test pool. Comparing the two kinds of corner is a test question; the test may not have enough conversions to settle it.', options: { fontSize: 15, color: HEX.soft, breakLine: true } },
   { text: ' ', options: { fontSize: 8, breakLine: true } },
-  { text: 'Commuter-type = also in the member top 10. Visitor-site labels are a judgement.', options: { fontSize: 12, color: HEX.soft } },
+  { text: 'Member-busy = also in the member top 10; it says nothing about trip purpose. The 10 are a descriptive shortlist: campaign corners are drawn at random.', options: { fontSize: 12, color: HEX.soft } },
 ], { x: 9.6, y: 1.95, w: 2.9, h: 4.65, isTextBox: true, margin: 0, valign: 'top', objectName: 'whereText' });
-s.addNotes('P2: Navy Pier 30,889 (rank 1 both years); DuSable Lake Shore Dr & Monroe St 16,301; DuSable Lake Shore Dr & North Blvd 13,057; Michigan Ave & Oak St 12,733; Millennium Park 11,310; Shedd Aquarium 11,044; Kingsbury St & Kinzie St 10,704; Theater on the Lake 10,358; Canal St & Madison St 9,498 (2024 rank 14); Dusable Harbor 8,776. Commuter-type from member top 10 (P6). Navy Pier still ranks 1 with its two docks counted separately (P5). Station coverage 79.82% (P1). LSD = Lake Shore Drive.');
+s.addNotes('P2: Navy Pier 30,889 (rank 1 both years); DuSable Lake Shore Dr & Monroe St 16,301; DuSable Lake Shore Dr & North Blvd 13,057; Michigan Ave & Oak St 12,733; Millennium Park 11,310; Shedd Aquarium 11,044; Kingsbury St & Kinzie St 10,704; Theater on the Lake 10,358; Canal St & Madison St 9,498 (2024 rank 14); Dusable Harbor 8,776. Member-busy = in the member top 10 (P6). Navy Pier still ranks 1 with its two docks counted separately (P5). Station coverage 79.82% (P1). LSD = Lake Shore Drive.');
 
 // ---------- 7. The test and the ask ----------
 pres.addSection({ title: 'Next steps' });
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Next steps' });
 s.addText('The ask: approve a summer test and secure three things', { placeholder: 'title' });
 sub(s, 'The test, not the trip data, shows whether the campaign converts riders');
-const steps = [['1', 'Pair corners', 'Pool of busy, stable corners: lakefront and member-busy'], ['2', 'Draw at random', 'In each pair, a random draw picks the campaign corner'], ['3', 'Run in summer', 'Signage and staff; hours chosen by the campaign team'], ['4', 'Measure', 'Extra casual riders who buy a membership, campaign vs comparison']];
+const steps = [['1', 'Pair corners', 'Pool beyond the 10-corner shortlist: lakefront and member-busy'], ['2', 'Draw at random', 'In each pair, a random draw picks the campaign corner'], ['3', 'Run in summer', 'Signage and staff; hours chosen by the campaign team'], ['4', 'Measure', 'Extra casual riders who buy a membership, campaign vs comparison']];
 steps.forEach((st, i) => {
   const x = 0.6 + i * 3.1;
   s.addShape(pres.shapes.OVAL, { x, y: 1.9, w: 0.7, h: 0.7, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: `stepDot${i}` });
@@ -159,7 +159,7 @@ s.addText([
   { text: 'Before launch, Lily needs to secure', options: { bold: true, fontSize: 16, color: HEX.ink, breakLine: true } },
   { text: 'Tracking that links a rider\'s casual trips, campaign exposure and membership purchase', options: { bullet: true, fontSize: 15, color: HEX.soft, breakLine: true } },
   { text: 'Approval from the owner of rider data (analysts receive group totals only)', options: { bullet: true, fontSize: 15, color: HEX.soft, breakLine: true } },
-  { text: 'Staffing and budget for a summer test', options: { bullet: true, fontSize: 15, color: HEX.soft } },
+  { text: 'Staffing and budget: estimate [A] signage plus about 15 staffed hours per campaign corner per week (e.g. 5 corners = 75 hours a week); expected memberships unknown until the test', options: { bullet: true, fontSize: 15, color: HEX.soft } },
 ], { x: 0.85, y: 4.6, w: 11.6, h: 2.0, isTextBox: true, margin: 0, valign: 'top', paraSpaceAfter: 4, objectName: 'needsText' });
 s.addNotes('Test design: brief A6-A7 (Lily chose stronger evaluation first: random draw within pairs); pool includes member-busy corners (ANALYSE-02 A); pairing method built in the final stage (change register #3). Success = campaign minus comparison conversion rate, adjusted for the pre-launch difference. Tracking and approvals: brief §5 unknowns; change register #1.');
 
@@ -167,7 +167,7 @@ s.addNotes('Test design: brief A6-A7 (Lily chose stronger evaluation first: rand
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Next steps' });
 s.addText('What the data can\'t tell us, most important first', { placeholder: 'title' });
 sub(s, 'Each limit is answered by the test or stated, not hidden');
-const lims = [['A trip pattern, not a type of person', 'Some everyday-style trips are visitors. The test shows who converts.'], ['Trips are not riders', 'No rider ID: a share of trips is not a share of people.'], ['When is a close call', '2024 would have favoured spring; the rules don\'t measure random variation.'], ['3 in 10 e-bike trips have no station', 'E-bikes rose to 65% of casual trips, so station results miss a growing share.']];
+const lims = [['A trip pattern, not a type of person', 'Many of these trips are at visitor sites; who makes them is unknown. The test shows who converts.'], ['Trips are not riders', 'No rider ID: a share of trips is not a share of people.'], ['When is a close call', '2024 would have favoured spring; the rules don\'t measure random variation.'], ['3 in 10 e-bike trips have no station', 'E-bikes rose to 65% of casual trips, so station results miss a growing share.']];
 s.addText('Also: the data is up to 11 months older than the newest published data; weather, events and pass types are not separated.', { x: 0.6, y: 6.5, w: 12.1, h: 0.4, fontSize: 14, color: C.text2, italic: true, isTextBox: true, margin: 0, objectName: 'limAlso' });
 lims.forEach((l, i) => {
   const x = 0.6 + (i % 2) * 6.15, y = 1.85 + Math.floor(i / 2) * 2.45;
@@ -182,7 +182,7 @@ s.addNotes('Limits ranked by how much they could change a recommendation. Also: 
 pres.addSection({ title: 'Appendix' });
 s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Appendix' });
 s.addText('Appendix A: definitions', { placeholder: 'title' });
-const defs = [['Casual / member', 'The publisher\'s label on each trip; members pay yearly'], ['Everyday-style trip', 'Casual, Monday–Friday (holidays count as weekdays), starting 06:00–19:59 Chicago time, 30 minutes or less'], ['Corner', 'A street corner, counting any docks there as one location'], ['Visitor site', 'Lakefront or attraction corner (analysts\' judgement)'], ['Commuter-type corner', 'Also in the 2025 member top 10'], ['Timing slot', 'A weekday 3-hour block; share = average of the corners\' shares']];
+const defs = [['Casual / member', 'The publisher\'s label on each trip; members pay yearly'], ['Everyday-style trip', 'Casual, Monday–Friday (holidays count as weekdays), starting 06:00–19:59 Chicago time, 30 minutes or less'], ['Corner', 'A street corner, counting any docks there as one location'], ['Visitor site', 'Lakefront or attraction corner (analysts\' judgement)'], ['Member-busy corner', 'Also in the 2025 member top 10 (not a trip purpose)'], ['Timing slot', 'A weekday 3-hour block; share = average of the corners\' shares']];
 s.addTable([[{ text: 'Term', options: { bold: true, color: 'FFFFFF', fill: { color: HEX.ink } } }, { text: 'Meaning', options: { bold: true, color: 'FFFFFF', fill: { color: HEX.ink } } }], ...defs.map(d => [{ text: d[0], options: { bold: true } }, d[1]])],
   { x: 0.6, y: 1.5, w: 12.1, colW: [3.2, 8.9], fontSize: 15, color: HEX.ink, border: { type: 'solid', pt: 0.75, color: HEX.grid }, rowH: 0.62, objectName: 'defTable' });
 s.addNotes('Definitions from the stakeholder brief §2 and the accepted results.');
