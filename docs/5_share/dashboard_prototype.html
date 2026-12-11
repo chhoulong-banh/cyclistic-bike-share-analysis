@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyclistic: Who, when and where to convert casual riders (prototype)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<style>
+:root{--ink:#14213D;--soft:#4A5568;--line:#E3E8EE;--bg:#F5F7FA;--cas:#257DE0;--mem:#F47230;--dark:#0B4E9B;--grey:#9AA5B1;--vis:#7B4FB0;--mb:#008C7A;--oth:#A6761D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.proto{font-size:12px;color:var(--soft);margin-bottom:8px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:6px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.page{display:none}.page.on{display:block}
+h1{font-size:24px;font-weight:700;margin:4px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.kpi{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kpi .l{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.4px}
+.kpi .v{font-size:28px;font-weight:700;margin:2px 0}
+.kpi .s{font-size:13px;color:var(--soft)}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.col{display:grid;gap:12px}
+.card{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h3{font-size:15px;margin-bottom:2px}
+.card .sub{font-size:12px;color:var(--soft);margin-bottom:8px}
+.cv{position:relative;height:260px}.cv.tall{height:330px}.cv.short{height:180px}
+.key{display:flex;gap:14px;font-size:13px;margin-bottom:6px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px dashed #C9D1DB;border-radius:8px;padding:8px 14px;margin-bottom:12px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}.legend .lt{font-weight:600;color:var(--soft)}.legend .sep{width:1px;height:36px;background:#C9D1DB}.legend .lg{display:flex;flex-direction:column;gap:2px}.legend .li{display:flex;gap:16px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--ink);background:#fff;border-radius:8px;padding:10px 14px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.foot{font-size:11px;color:var(--soft);margin-top:10px}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}h1{font-size:20px}}
+</style></head><body><div class="wrap">
+<div class="proto">PROTOTYPE of the Tableau dashboard (layout and wording to approve before the Tableau build). Legends are separate objects (as in Tableau), not inside the charts: legend title on its own line, items on the line below. Data: exports/dashboard/*.csv.</div>
+<div class="tabs" role="tablist"><button class="on" onclick="show(1,this)">1. How they ride</button><button onclick="show(2,this)">2. Who, when, where</button></div>
+
+<section class="page on" id="p1">
+<h1>Member trips peak at 8am and 5pm; casual trips at 5pm</h1>
+<div class="kpis">
+<div class="kpi"><div class="l">Typical trip</div><div class="v">8.7 vs 11.9 min</div><div class="s">member vs casual (median)</div></div>
+<div class="kpi"><div class="l">Weekend trips</div><div class="v">23% vs 37%</div><div class="s">member vs casual</div></div>
+<div class="kpi"><div class="l">Trips starting 6–9am (all days)</div><div class="v">15.7% vs 7.4%</div><div class="s">member vs casual</div></div>
+</div>
+<div class="legend"><div class="lg"><div class="lt">Rider type</div><div class="li"><span><i style="background:var(--mem)"></i>Member</span><span><i style="background:var(--cas)"></i>Casual</span></div></div></div>
+<div class="grid2">
+<div class="card"><h3>When weekday trips start</h3><div class="sub">% of each group's weekday trips, by start hour</div>
+<div class="cv tall"><canvas id="c1" aria-label="Line chart: member trips peak at 8am (8.4%) and 5pm (11.9%); casual trips peak at 5pm (11.0%)."></canvas></div></div>
+<div class="card"><h3>Trips by day</h3><div class="sub">% of each group's trips</div>
+<div class="cv tall"><canvas id="c2" aria-label="Bar chart: casual trips peak on Saturday (20.6%); member trips are spread across weekdays."></canvas></div></div>
+</div>
+<div class="foot">2025 bike trips, Chicago time. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.</div>
+</section>
+
+<section class="page" id="p2">
+<h1>43.7% of casual trips already look like member trips</h1>
+<div class="kpis">
+<div class="kpi"><div class="l">Who</div><div class="v">43.7%</div><div class="s">of casual trips are everyday-style (threshold 30%)</div></div>
+<div class="kpi"><div class="l">When</div><div class="v">Summer</div><div class="s">spring 0.46 of summer (bar 0.50); 2024: 0.5003</div></div>
+<div class="kpi"><div class="l">Where</div><div class="v">10 corners</div><div class="s">a shortlist; campaign corners drawn at random</div></div>
+</div>
+<div class="legend"><div class="lg"><div class="lt">Site type</div><div class="li"><span><i style="background:var(--vis)"></i>Visitor site</span><span><i style="background:var(--mb)"></i>Member-busy</span><span><i style="background:var(--oth)"></i>Other</span></div></div><span class="sep"></span><div class="lg"><div class="lt">Season</div><div class="li"><span><i style="background:var(--grey)"></i>Spring</span><span><i style="background:var(--dark)"></i>Summer</span></div></div></div>
+<div class="grid2">
+<div class="card"><h3>Top 10 corners for everyday-style trips</h3><div class="sub">Trips starting or ending here, 2025</div>
+<div class="cv tall"><canvas id="c3" aria-label="Bar chart: the 10 corners, Navy Pier 30,889 to Dusable Harbor 8,776; 7 visitor sites, 2 member-busy, 1 other."></canvas></div></div>
+<div class="col">
+<div class="card"><h3>Everyday-style share of casual trips</h3><div class="sub">Dashed line: 30% threshold</div>
+<div class="cv short"><canvas id="c4" aria-label="Bar chart: 42.73% in 2024 and 43.74% in 2025, above 30%."></canvas></div></div>
+<div class="card"><h3>Spring vs summer (everyday-style trips)</h3><div class="sub">Trips starting March–May vs June–August</div>
+<div class="cv short"><canvas id="c5" aria-label="Bar chart: 2025 spring 167,988 vs summer 364,912; 2024 spring 182,257 vs summer 364,274."></canvas></div></div>
+</div></div>
+<div class="note"><b>Timing on site:</b> the campaign team chooses. Starting point: Mon, Wed, Thu, Fri 3–6pm and Fri 12–3pm.</div>
+<div class="foot">Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 min or less. Member-busy = in the member top 10 (not a trip purpose); visitor-site labels are a judgement. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.</div>
+</section>
+</div>
+<script>
+const D={"hours": {"casual": [1.38, 0.79, 0.52, 0.3, 0.33, 0.69, 1.7, 3.21, 4.27, 3.37, 3.46, 4.48, 5.46, 5.6, 5.97, 7.11, 9.15, 11.0, 9.41, 6.95, 4.96, 4.17, 3.34, 2.4], "member": [0.56, 0.31, 0.17, 0.13, 0.22, 1.11, 3.36, 6.75, 8.36, 4.58, 3.28, 3.89, 4.63, 4.46, 4.55, 6.35, 9.95, 11.87, 8.85, 5.98, 4.07, 3.13, 2.17, 1.28]}, "days": {"casual": [16.54, 11.44, 11.32, 11.1, 12.94, 16.0, 20.65], "member": [10.75, 14.16, 15.86, 15.51, 16.22, 14.88, 12.62]}, "who": {"2024": 42.73, "2025": 43.74}, "season": {"2024": {"spring": 182257, "summer": 364274}, "2025": {"spring": 167988, "summer": 364912}}, "corners": [["Navy Pier", 30889, "visitor site", 1], ["DuSable Lake Shore Dr & Monroe St", 16301, "visitor site", 2], ["DuSable Lake Shore Dr & North Blvd", 13057, "visitor site", 3], ["Michigan Ave & Oak St", 12733, "other", 4], ["Millennium Park", 11310, "visitor site", 6], ["Shedd Aquarium", 11044, "visitor site", 5], ["Kingsbury St & Kinzie St", 10704, "member-busy", 7], ["Theater on the Lake", 10358, "visitor site", 8], ["Canal St & Madison St", 9498, "member-busy", 14], ["Dusable Harbor", 8776, "visitor site", 9]]};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+Chart.defaults.font.family='-apple-system,"Segoe UI",Roboto,Arial,sans-serif';Chart.defaults.color='#4A5568';
+const pct=v=>v.toFixed(1)+'%', num=v=>v.toLocaleString('en-US');
+const base=(o={})=>Object.assign({responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},interaction:{mode:'index',intersect:false}},o);
+const grid={color:'#EEF1F4'};
+let made={};
+function p1(){ if(made[1])return; made[1]=1;
+ const hrs=[...Array(24).keys()].map(h=>h===0?'12am':h<12?h+'am':h===12?'12pm':(h-12)+'pm');
+ new Chart(c1,{type:'line',data:{labels:hrs,datasets:[{label:'Member',data:D.hours.member,borderColor:css('--mem'),borderWidth:2.5,pointRadius:0,pointHoverRadius:5},{label:'Casual',data:D.hours.casual,borderColor:css('--cas'),borderWidth:2.5,pointRadius:0,pointHoverRadius:5}]},
+  options:base({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+pct(c.parsed.y)}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true,grid,ticks:{callback:v=>v+'%'}}}})});
+ const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ new Chart(c2,{type:'bar',data:{labels:days,datasets:[{label:'Member',data:D.days.member,backgroundColor:css('--mem'),borderRadius:3},{label:'Casual',data:D.days.casual,backgroundColor:css('--cas'),borderRadius:3}]},
+  options:base({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+pct(c.parsed.y)}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid,ticks:{callback:v=>v+'%'}}}})});
+}
+function p2(){ if(made[2])return; made[2]=1;
+ const col={'visitor site':css('--vis'),'member-busy':css('--mb'),'other':css('--oth')};
+ const C=[...D.corners].sort((a,b)=>b[1]-a[1]);
+ new Chart(c3,{type:'bar',data:{labels:C.map(c=>c[0]),datasets:[{data:C.map(c=>c[1]),backgroundColor:C.map(c=>col[c[2]]),borderRadius:3}]},
+  options:base({indexAxis:'y',interaction:{mode:'nearest',intersect:true},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>num(c.parsed.x)+' trips ('+C[c.dataIndex][2]+'); 2024 rank '+C[c.dataIndex][3]}}},scales:{x:{beginAtZero:true,grid,ticks:{callback:v=>num(v)}},y:{grid:{display:false}}}}),
+  plugins:[{id:'lbl',afterDatasetsDraw(ch){const {ctx}=ch;ctx.save();ctx.font='12px sans-serif';ctx.fillStyle='#14213D';ch.getDatasetMeta(0).data.forEach((b,i)=>{ctx.fillText(num(C[i][1]),b.x+4,b.y+4)});ctx.restore();}}]});
+ new Chart(c4,{type:'bar',data:{labels:['2024','2025'],datasets:[{data:[D.who['2024'],D.who['2025']],backgroundColor:css('--dark'),borderRadius:3,barPercentage:.55}]},
+  options:base({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toFixed(2)+'%'}}},scales:{x:{grid:{display:false}},y:{min:0,max:50,grid,ticks:{callback:v=>v+'%'}}}}),
+  plugins:[{id:'thr',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;const yy=y.getPixelForValue(30);ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#14213D';ctx.beginPath();ctx.moveTo(a.left,yy);ctx.lineTo(a.right,yy);ctx.stroke();ctx.setLineDash([]);ctx.font='12px sans-serif';ctx.fillStyle='#14213D';   ch.getDatasetMeta(0).data.forEach((b,i)=>{ctx.textAlign='center';ctx.fillText(ch.data.datasets[0].data[i].toFixed(2)+'%',b.x,b.y-4)});ctx.restore();}}]});
+ new Chart(c5,{type:'bar',data:{labels:['2024','2025'],datasets:[{label:'Spring',data:[D.season['2024'].spring,D.season['2025'].spring],backgroundColor:css('--grey'),borderRadius:3},{label:'Summer',data:[D.season['2024'].summer,D.season['2025'].summer],backgroundColor:css('--dark'),borderRadius:3}]},
+  options:base({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+num(c.parsed.y)}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid,ticks:{callback:v=>(v/1000)+'k'}}}})});
+}
+function show(n,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById('p'+n).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');n===1?p1():p2();}
+p1();
+</script></body></html>

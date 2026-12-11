@@ -4,6 +4,8 @@
 
 A click-by-click guide for building the dashboard in **Tableau Public (desktop app, Windows)**. You don't need to know Tableau: follow the steps in order and check the number at the end of each sheet. If the check fails, stop and look at the "If something looks wrong" table under that sheet.
 
+**Layout:** the approved prototype is `docs/5_share/dashboard_prototype.html`; open it in a browser beside Tableau.
+
 **Time:** about 1–2 hours in total. You can stop after any Part; Tableau keeps your work when you save.
 
 ## What you're building
@@ -11,7 +13,7 @@ Two pages in one workbook:
 
 | Page | Tab name | Purpose | Charts |
 |---|---|---|---|
-| 1 | `1. How they ride` | How casual and member trips differ (the case's core question) | Weekday trips by start hour · Trips by day of week |
+| 1 | `1. How they ride` | How casual and member trips differ (the case's core question) | Headline · three number tiles · legend · weekday trips by start hour · trips by day |
 | 2 | `2. Who, when, where` | The three findings behind the recommendations | Who: everyday-style share by year · When: spring vs summer · Where: the 10 corners · a text box on timing |
 
 **Names (fixed, don't change later)**
@@ -109,7 +111,7 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 4. Drag `% of trips` to **Rows**. Drag `rider_type` onto **Color**.
 5. **2025 only:** drag `trip_year` to **Filters** → if asked, choose **All values** → **Next** → min **2025**, max **2025** → **OK**.
 6. **Calendar order:** `day_name` pill **▼ → Sort…** → Sort By **Field** → Ascending → Field **day_of_week**, Aggregation **Minimum** → close. Order: Sun … Sat.
-7. Hide repeated labels: right-click the *casual / member* labels under the bars → untick **Show Header**.
+7. Hide the repeated *casual / member* labels (optional): right-click **one of the words "casual" or "member"** directly under the bars (not the day names at the top) → untick **Show Header**. The day names stay. If the day names disappear instead, press **Ctrl+Z** and right-click the other row of labels.
 8. **Check:** casual **Sat 20.6%**, casual **Sun 16.5%**.
 9. Rename the tab: `Day of week`.
 
@@ -123,18 +125,25 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 ---
 
 ## Part F — Sheet "Who" (page 2)
-**Shows:** everyday-style trips as a % of casual trips, 2024 and 2025, against the 30% threshold.
+**Shows:** everyday-style trips as a % of casual trips, 2024 and 2025 (two bars), with the 30% threshold as a line.
 **Data:** `who_share`.
 
-1. New sheet; pick **who_share**.
-2. Calculated field `Everyday-style share`: `SUM([everyday_trips]) / SUM([casual_trips])`. Percentage, 1 decimal… then change to **2 decimals** for this field only (the check needs 43.74%).
-3. Drag `trip_year` to **Columns** (**▼ → Dimension**, **Discrete** if needed). Drag `Everyday-style share` to **Rows**. You get two bars.
-4. Colour: Marks card **Color** → **Edit…** / colour box → `#0B4E9B`.
-5. **Label:** drag `Everyday-style share` onto **Label**.
-6. **30% line:** left pane **Analytics** tab → drag **Reference Line** onto the chart → **Table** → Value: **Constant 0.3** → Label: **Custom** → type `Threshold 30%` → **OK**.
-7. Axis from 0: right-click the left axis → **Edit Axis… → Range: Fixed, start 0, end 0.5** → close.
-8. **Check:** 2025 **43.74%**, 2024 **42.73%**.
-9. Rename: `Who`.
+1. New sheet (bottom bar → **New Worksheet** icon). At the top of the Data pane, click the **who_share** connection.
+2. **Calculated field:** **Analysis → Create Calculated Field…** → name `Everyday-style share` → formula `SUM([everyday_trips]) / SUM([casual_trips])` → **OK**.
+   Format it: right-click `Everyday-style share` in the Data pane → **Default Properties → Number Format… → Percentage → 2 decimal places → OK**.
+3. **Bars:** drag `trip_year` to **Columns**. If the pill is green or says `SUM(trip_year)`: click its **▼ → Dimension** (it turns blue and shows 2024, 2025). Drag `Everyday-style share` to **Rows**. You now see two bars.
+4. **Colour (one colour for both bars):** on the **Marks** card, click the **Color** box (the square icon, not the shelf below it) → **More Colors…** (or the colour palette button) → type `0B4E9B` in the hex/HTML field → **OK**. Both bars turn dark blue. *Nothing needs dragging onto Color: there is only one series.*
+5. **Numbers on the bars:** drag `Everyday-style share` onto **Label** (Marks card). Each bar shows 42.73% and 43.74%.
+6. **The 30% line:** left pane, click the **Analytics** tab (next to **Data**) → drag **Constant Line** onto the chart → drop it on the box for the vertical axis (`Everyday-style share`) → type **0.3** → **Enter**. A line appears at 30%. To show a label: right-click the line → **Edit…** → **Label: Custom** → `30% threshold` → **OK**. To make it dashed: same dialog, **Line** format → dashed.
+7. **Start the axis at 0:** right-click the vertical axis → **Edit Axis…** → under **Range** choose **Fixed** (some versions say **Custom**) → Start **0**, End **0.5** → close the dialog. *If your version has no Fixed/Custom option, skip this step: Tableau starts bar axes at 0 by default.*
+8. **Check:** the bar labels read **2025: 43.74%** and **2024: 42.73%**; the line sits at 30%.
+9. Rename the tab: double-click it → `Who`.
+
+| You see | Fix |
+|---|---|
+| One bar, or a line instead of bars | `trip_year` still green: step 3, **Dimension**; Marks dropdown → **Bar** |
+| Labels show 0.44 | Step 2 format not set |
+| Line at 0.3% | Type `0.3`, not `30` |
 
 ---
 
@@ -157,49 +166,125 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 ---
 
 ## Part H — Sheet "Where" (page 2)
-**Shows:** the 10 recommended corners, ranked by everyday-style casual trips in 2025, coloured by site type.
+**Shows:** the 10 recommended corners, ranked by everyday-style casual trips in 2025, coloured by site type. Everything on this chart is **2025**.
 **Data:** `corners`.
 
-1. New sheet; pick **corners**.
-2. Drag `corner` to **Rows**, `trips_2025` to **Columns** (horizontal bars).
-3. **Sort by value:** `corner` pill **▼ → Sort… → By Field → Descending → trips_2025 (Sum)** → close. Navy Pier at the top.
-4. Drag `site_type` onto **Color**: **visitor site** `#7B4FB0`, **member-busy** `#008C7A`, **other** `#A6761D`. Then drag `site_type` onto **Label** too, so each bar carries its word.
-5. Drag `trips_2025` onto **Label**.
-6. **Tooltip:** drag `rank_2024` onto **Tooltip** (shows the 2024 rank on hover).
-7. **Check:** Navy Pier **30,889**; Canal St & Madison St **9,498** (member-busy); 10 bars.
-8. Rename: `Where`.
+1. New sheet; pick the **corners** connection.
+2. Drag `corner` to **Rows** and `trips_2025` to **Columns**. You get 10 horizontal bars.
+3. **Sort, biggest at the top:** click **▼** on the `corner` pill → **Sort…** → **Sort By: Field** → **Descending** → field **trips_2025**, aggregation **Sum** → close. Navy Pier is now at the top. *(Shortcut: the small sort icon that appears when you hover the bottom axis.)*
+4. **Colour by site type:** drag `site_type` onto **Color**. Then click **▼** on the colour legend (top right) → **Edit Colors…** → click **visitor site** → pick colour → **More Colors / Choose Color** → `7B4FB0` → **OK**; **member-busy** → `008C7A`; **other** → `A6761D` → **OK**.
+5. **Numbers on every bar:** drag `trips_2025` onto **Label**. Tableau may show only Navy Pier's number, because it hides labels it thinks would overlap. Fix: click **Label** (Marks card) → tick **Allow labels to overlap other marks** (and check **Marks to Label: All**). All 10 numbers appear.
+6. *(Removed: a second label crowds the bars. The Site type legend names each colour.)*
+7. **Optional: stability on hover.** Drag `rank_2024` onto **Tooltip**. *Why 2024 here:* a corner only qualified if it was also in the **2024 top 20**, so hovering shows its 2024 rank as the proof that it's stable, not a one-year spike. The bars and labels stay 2025. Skip this step if you prefer.
+8. **Check:** 10 bars; Navy Pier **30,889** at the top; Canal St & Madison St **9,498** (member-busy).
+9. Rename the tab: `Where`.
+
+| You see | Fix |
+|---|---|
+| Only Navy Pier has a number | Step 5: **Allow labels to overlap other marks** |
+| Bars in alphabetical order | Step 3 |
+| All bars one colour | Step 4: `site_type` must be on **Color** |
+| A corner name is cut off | Drag the right edge of the name column wider |
+
+---
+
+## How the dashboard pages are built (read before Parts I and J)
+The layout is the approved prototype, `docs/5_share/dashboard_prototype.html` (open it in a browser and keep it beside Tableau). Each page is a **fixed 1000 × 800** canvas built as **rows, top to bottom**, inside one **Vertical** container:
+
+| Row | Page 1 | Page 2 | Height (about) |
+|---|---|---|---|
+| 1 | Headline (Text) | Headline (Text) | 50 |
+| 2 | Three number tiles (three Text objects in a Horizontal container) | Three number tiles | 90 |
+| 3 | Legend: Rider type (title on top, items in one row below) | Two legends side by side: Site type, Season | 55 |
+| 4 | Two charts side by side: Weekday hours · Day of week | Where (left) · Who above When (right) | the rest |
+| 5 | Footnote (Text) | Timing line (Text), then footnote (Text) | 40 / 30 + 40 |
+
+**Why rows inside one Vertical container:** each legend then sits in its own row across the page, instead of a side column that takes the full 800 px height.
+
+**Three ways to place things** (all under the left **Dashboard** pane):
+- **Objects** (bottom of the pane): *Vertical*, *Horizontal*, *Text*. Drag one onto the page.
+- **Sheets** (top of the pane): drag a sheet onto the page.
+- **While dragging,** a grey shaded area shows where the item will land. Let go only when the grey is where you want it. Wrong place: **Ctrl+Z** and drag again.
+
+**Setting a row's height** (steps marked ⚠ differ between versions; check on your screen): click the item → the **Layout** tab (top of the left pane) → **Size**: type the height. If there is no height box, drag the item's bottom edge up or down on the page.
 
 ---
 
 ## Part I — Dashboard page 1: `1. How they ride`
 1. **New dashboard:** bottom bar → **New Dashboard** icon. Left pane → **Size → Fixed size → Desktop Browser (1000 × 800)**.
-2. Drag **Weekday hours** onto the canvas (top two thirds). Drag **Day of week** into the bottom third.
-3. **Headline** (Objects → **Text**, top edge), size 16, bold:
-   `8.4% of member weekday trips start at 8am; casual 4.3%`
-4. **Chart titles** (double-click each title → Ctrl+A → type):
-   - `Weekday trips by start hour (member trips peak at 8am and 5pm; casual at 5pm)`
-   - `Trips by day of week (37% of casual trips are at weekends, 23% of member)`
-5. **Legend:** click the Weekday hours chart → **▼** on its border → **Legends → Color Legend (rider_type)** → place top right.
-6. **Footnote** (Objects → Text, bottom edge), size 9, one line:
-   `% = share of each rider type's own trips. 2025 bike trips, Chicago time. Trips, not riders. 2024–2025 data, up to 11 months older than the newest published data. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
-7. Name the tab: `1. How they ride`.
-8. **Check on the dashboard:** hour 17 casual 11.0%; Saturday casual 20.6%.
+2. **The frame:** drag **Vertical** (Objects) onto the empty page. It fills the page.
+3. **Row 1, headline:** drag **Text** into the Vertical container. Type `Member trips peak at 8am and 5pm; casual trips at 5pm` → select it → size **18**, **Bold** → **OK**. Height about 50.
+4. **Row 2, number tiles:**
+   a. Drag **Horizontal** (Objects) into the Vertical container, **below** the headline (grey line under the headline).
+   b. Drag **Text** into the Horizontal container. Type three lines, then format each line (select it, then size/colour):
+      - `TYPICAL TRIP` — size 9, grey `#4A5568`
+      - `8.7 vs 11.9 min` — size 20, bold
+      - `member vs casual (median)` — size 9, grey
+   c. Drag a second **Text** into the same Horizontal container, to the **right** of the first; same pattern: `WEEKEND TRIPS` / `23% vs 37%` / `member vs casual`.
+   d. Third **Text**, to the right: `TRIPS STARTING 6–9AM (ALL DAYS)` / `15.7% vs 7.4%` / `member vs casual`.
+   e. Make the three equal: click the Horizontal container's grey border → **▼** → **Distribute Contents Evenly** (⚠ if missing, drag their edges). Height about 90.
+5. **Row 4, charts (do this before the legend):**
+   a. Drag **Horizontal** into the Vertical container, **below** the number tiles.
+   b. Drag the sheet **Weekday hours** into it. Drag **Day of week** into the same Horizontal container, to the **right**.
+   c. Make Weekday hours wider: drag the line between the two charts to about 60% / 40%.
+6. **Row 3, the legend:** Tableau usually adds the **rider_type** legend automatically, often as a column on the right.
+   a. Find the legend (box titled *rider_type* with casual/member). Drag it by its grey top bar and drop it **between the number tiles and the charts**, so the grey area is a thin full-width strip.
+   b. If Tableau added no legend: click the Weekday hours chart → **▼** on its border → **Legends → Color Legend**, then move it as in (a).
+   c. Items in one row under the title: click the legend → **▼** → **Arrange Items → Single Row** (⚠ check the wording on your screen).
+   d. Title: click the legend → **▼** → **Edit Title…** → type `Rider type` → **OK**.
+   e. If a second rider_type legend appeared, click it → **✕**.
+   f. Height about 55.
+7. **Chart titles** (double-click each title on the page → **Ctrl+A** → type → **OK**):
+   - Weekday hours: `When weekday trips start` and a second line, size 9, grey: `% of each group's weekday trips, by start hour`
+   - Day of week: `Trips by day` and a second line, size 9, grey: `% of each group's trips`
+8. **Row 5, footnote:** drag **Text** to the **bottom** of the Vertical container. Type, size 9, grey:
+   `2025 bike trips, Chicago time. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.`
+9. **Name the page:** double-click the dashboard tab → `1. How they ride`.
+10. **Compare with the prototype** (page 1): same rows in the same order. **Checks:** hover hour 17 casual **11.0%**; Saturday casual **20.6%**.
+
+| You see | Fix |
+|---|---|
+| The legend is a tall column on the right | It's outside the Vertical container: drag it into the strip between tiles and charts (step 6a) |
+| The number tiles are stacked, not side by side | They aren't inside the Horizontal container: Ctrl+Z, drop each onto the right edge of the previous tile |
+| Charts landed beside the headline | Ctrl+Z; drop onto the bottom edge of the number-tile row |
+| Text cut off in a tile | Make the row taller, or the number size 18 instead of 20 |
+| Items overlap / float | You held Shift (floating). Ctrl+Z and drag without Shift |
+
+---
 
 ## Part J — Dashboard page 2: `2. Who, when, where`
-1. New dashboard; Size: **Fixed, Desktop Browser (1000 × 800)**.
-2. Layout: **Where** on the left half (full height). **Who** top right; **When** below it.
-3. **Headline** (top), size 16 bold: `43.7% of casual trips already look like member trips`
-4. **Chart titles:**
-   - Who: `Who: everyday-style share of casual trips (threshold 30%)`
-   - When: `When: summer. Spring was 0.46 of summer in 2025 (2024: 0.5003, just above 0.50)`
-   - Where: `Where: the 10 busiest stable corners for everyday-style casual trips; 7 are visitor sites`
-5. **Timing text box** (Objects → Text, bottom right), size 10:
-   `Timing on site: the campaign team chooses. Busiest stable slots: Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00. They hold 34.5% as an average of the corners' shares, below the 40% planning cutoff (35.1% of all visits).`
-6. **Footnote**, size 9:
-   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 minutes or less. Member-busy corner = in the member top 10 (not a trip purpose); visitor-site labels are a judgement. Trips, not riders. 2024–2025 data, up to 11 months older than the newest published data. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
-7. Legends: show the **site_type** legend (from Where) and the **Season** legend (from When).
-8. Name the tab: `2. Who, when, where`.
-9. **Check on the dashboard:** Who 2025 43.74%; When 2025 spring 167,988 and summer 364,912; Where Navy Pier 30,889.
+Same frame as page 1.
+1. **New Dashboard** → **Size: Fixed size → Desktop Browser (1000 × 800)** → drag **Vertical** onto the page.
+2. **Row 1, headline:** **Text** → `43.7% of casual trips already look like member trips` → size **18**, **Bold**.
+3. **Row 2, number tiles:** **Horizontal** below the headline, three **Text** objects inside (same formatting as Part I step 4):
+   - `WHO` / `43.7%` / `of casual trips are everyday-style (threshold 30%)`
+   - `WHEN` / `Summer` / `spring 0.46 of summer (bar 0.50); 2024: 0.5003`
+   - `WHERE` / `10 corners` / `a shortlist; campaign corners drawn at random`
+   Distribute evenly; height about 90.
+4. **Row 4, charts:**
+   a. **Horizontal** below the number tiles.
+   b. Drag **Where** into it (left).
+   c. Drag **Vertical** into the same Horizontal container, to the **right** of Where.
+   d. Drag **Who** into that right-hand Vertical container; then **When** into it, **below** Who.
+   e. Drag the line between Where and the right-hand column to about 55% / 45%.
+5. **Row 3, the two legends:**
+   a. Drag **Horizontal** into the main Vertical container, **between** the number tiles and the charts.
+   b. Find the **site_type** legend (from Where) and drag it into this Horizontal container. Then the **Season** legend (from When), to its right.
+   c. For each: **▼ → Arrange Items → Single Row** (⚠); **▼ → Edit Title…** → `Site type` and `Season`.
+   d. Remove any other legends (click → ✕). Height about 55.
+6. **Chart titles:**
+   - Where: `Top 10 corners for everyday-style trips` / second line, size 9, grey: `Trips starting or ending here, 2025`
+   - Who: `Everyday-style share of casual trips` / `Dashed line: 30% threshold`
+   - When: `Spring vs summer (everyday-style trips)` / `Trips starting March–May vs June–August`
+7. **Row 5a, timing line:** **Text** below the charts, size 10: **Timing on site:** (bold) `the campaign team chooses. Starting point: Mon, Wed, Thu, Fri 3–6pm and Fri 12–3pm.`
+8. **Row 5b, footnote:** **Text** at the bottom, size 9, grey:
+   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 min or less. Member-busy = in the member top 10 (not a trip purpose); visitor-site labels are a judgement. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Data up to 11 months older than the newest published. Simulated case study.`
+9. **Name the page:** `2. Who, when, where`.
+10. **Compare with the prototype** (page 2). **Checks:** Who 2025 **43.74%**; When 2025 spring **167,988**, summer **364,912**; Where Navy Pier **30,889**.
+
+Same troubleshooting table as Part I.
+
+---
 
 ## Part J2 — Text alternatives (accessibility, both pages)
 For each chart on each dashboard: click the chart → **▼** on its border → **Edit Alt Text…** (if your version has it; otherwise add the same sentence to the chart's **Caption**: Worksheet → Show Caption) → type:
