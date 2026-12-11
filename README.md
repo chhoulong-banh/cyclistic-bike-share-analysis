@@ -14,7 +14,7 @@
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
 | 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
 | 4 Analyse | ✅ Passed 2026-12-10 (findings accepted by simulated Lily, GPT, round 2 of 2; QA notes 1–4; 4 owner runs, 1 sitting) |
-| 5 Share | 🔄 In progress (opened 2026-12-11) |
+| 5 Share | ✅ Passed 2026-12-12 (Lily accepted; executives accepted Decision A, approval in principle for a summer test; launch and spend carried to Act; QA notes 1–3; owner spot check confirmed) |
 | 6 Act | ⬜ Not started |
 
 ## How this project is run
@@ -67,6 +67,7 @@
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
 | [`prompts/2_prepare.md`](prompts/2_prepare.md) | How the analyst used AI in the Prepare stage (TCREI format) | Prepare |
 | [`prompts/3_process.md`](prompts/3_process.md) | How the analyst used AI in the Process stage (TCREI format) | Process |
+| [`prompts/5_share.md`](prompts/5_share.md) | Share prompt templates (TCREI) | Share |
 | [`prompts/qa_checklist.md`](prompts/qa_checklist.md) | QA checklist: check IDs, severity, QA of the QA (from Share onwards) | Share · Act |
 | [`prompts/4_analyse.md`](prompts/4_analyse.md) | How the analyst used AI in the Analyse stage (TCREI format) | Analyse |
 | [`prompts/roleplay_setup.md`](prompts/roleplay_setup.md) | How the simulation is run: starting the stakeholder, review packages, QA session | All |

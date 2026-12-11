@@ -41,6 +41,7 @@
 | Date | Sitting | Runs | Relays | Note |
 |---|---|---|---|---|
 | 2026-12-11 | 1 | 1 | 3 | Stage opened; required reading; goal check; run 1 (script 15) |
+| 2026-12-11 to 12 | 2 | about 3 (script 17; Tableau build and two republishes) | about 18 (QA notes 1–3, SHARE-01/02, two closing-question rounds, EXEC-01/02, with replies) | Dashboard built and published; reviews closed. Planned 2–3 sessions: 2 sittings, but relays far above plan |
 
 ## Steps
 ### Step 5.0 — stage opened (Senior Data Analyst, 2026-12-11)
@@ -426,20 +427,39 @@ No new must-fix items.
 ## Material issues
 
 ## Outcome
+**Share passed, 2026-12-12.** Lily accepted the findings and the talk track; the phone view was accepted by Lily as a stated limit; the artifact-review item was closed by the owner (plan §5.3) on QA note 3's check. Executives (EXEC-02) accepted **Decision A**: approval in principle to develop the summer test across lakefront and member-busy corners. **Decision B** (launch and spend) is not authorised until Lily returns with tracking, data-owner approval and a priced plan with a spending cap and corner count: carried to Act.
+Deliverables: `docs/5_share/` report (2 pages), deck (8 + 2 slides), dashboard guide and prototype, published Tableau dashboard (desktop reference view; phone page 2 headline and two DuSable names shortened, stated limit).
+
+### Goal check at close (plan §13)
+1. Still answers §1 (how casual riders and members differ, to convert casual riders)? **Yes**: Who/When/Where plus a test to measure conversion.
+2. Would Lily say yes to the success test today? **Yes** for findings; she could not see the pages (relay limit), so "accepted" covers content, not visuals.
+3. Recommendations stronger or weaker? **Same strength, more honest:** visitors now hypotheses, approval scoped to Decision A.
+4. Process time vs insight? **No — process grew faster.** About 18 relays against a 2–3 session plan, mostly re-sending packages that weren't QA'd or couldn't carry files. Corrective action for Act: every package QA'd before sending; text-only packages from the start; no choices left inside a paste block.
+5. Owner skill built: built and published a two-page Tableau dashboard with a phone layout; checked a QA finding against an export himself.
+
 
 ## Analyst reflection
+- **What went wrong most:** wording, not numbers. 11 AI errors this stage (ai_log 68–78), 5 escaped QA; no figure was wrong in any export. Every material escape was a claim beyond the data (people, purpose, certainty) or a statistic with the wrong unit or scope (the 40% cutoff, three times).
+- **Root cause:** I paraphrased accepted outcomes instead of copying them, and I sent packages (talk track, EXEC-01) without QA because they felt like "just wording".
+- **Tooling lesson:** I wrote a Tableau guide without prototyping it; the owner's real constraints (fixed grid, legend columns) should have been asked first.
+- **Checking lesson:** I declared the phone view working after viewing one page in an emulator. Pages × devices, ticked, and real-device evidence.
+- **Relay lesson:** files never reach GPT through this relay; I should have planned text-only packages from SHARE-01 instead of trying PDF, link and images.
+- **For Act:** QA every package; copy outcome wording verbatim; no alternatives inside a paste block; track Decision B under rule 16.
+
 
 ## Owner notes
+*Asked for on 2026-12-12; owner's words go here.*
+
 
 ## Stage close-out checklist (plan §4)
-- [ ] Course and case deliverables for this stage mapped and met (§3.0)
-- [ ] QA note passed
-- [ ] Review reply saved word for word
-- [ ] Outcome written
-- [ ] Prompt library for the stage written (`prompts/5_share.md`, TCREI format)
-- [ ] AI log up to date
-- [ ] README status and repository map updated
-- [ ] Analyst reflection written
-- [ ] Owner notes asked for
-- [ ] Owner spot check of one QA finding
-- [ ] Commit checklist run (§11)
+- [x] Course and case deliverables for this stage mapped and met (§3.0)
+- [x] QA note passed (QA note 3: pass with nits once items 1–2 cleared; item 2 by owner decision)
+- [x] Review reply saved word for word
+- [x] Outcome written
+- [x] Prompt library for the stage written (`prompts/5_share.md`, TCREI format)
+- [x] AI log up to date
+- [x] README status and repository map updated
+- [x] Analyst reflection written
+- [x] Owner notes asked for
+- [x] Owner spot check of one QA finding: **confirmed** 2026-12-12 (QA note 3: When 2025 167,988 / 364,912 = `exports/12_when.txt` line 6 = dashboard)
+- [x] Commit checklist run (§11)
