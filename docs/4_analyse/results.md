@@ -106,7 +106,7 @@ Each needs, before launch: tracking that links a rider's casual trips, campaign 
 ## Addendum (2026-12-11, Share): two descriptive comparisons for the report and dashboard
 *Added after Lily's acceptance, as planned in Share (stage record 5, carried items). Descriptive only: no rule, finding or recommendation above changes. Source: `exports/15_descriptive_more.txt` (script 15). QA-checked with the Share report; Lily told in the first Share package.*
 
-**Time of day** (share of each label's 2025 trips by start hour; weekdays Mon–Fri) [E, 15 H2]:
+**Time of day** (share of each label's 2025 weekday trips (Mon–Fri) by start hour; denominator = the label's weekday trips) [E, 15 H2]:
 - Trips labelled member have two weekday peaks: **08:00–08:59 (8.36%)** and **17:00–17:59 (11.87%)**, a commuting shape.
 - Trips labelled casual have a small 08:00 rise (4.27%) and one larger afternoon peak at **17:00–17:59 (11.00%)**.
 - By 3-hour block, all days: **06:00–09:00 holds 15.71% of member trips but 7.39% of casual trips** in 2025 (2024: 15.14% vs 7.32%) [E, 15 H3]. Both labels have their largest block at 15:00–18:00 (member 26.89%, casual 26.11%).

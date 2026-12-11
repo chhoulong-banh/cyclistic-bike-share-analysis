@@ -29,7 +29,7 @@ Two pages in one workbook:
 - Every chart has a **check value** from the accepted results. If the check fails, the chart is built wrong.
 - Every number on the page must also be in the results document.
 - **Save with File → Save to Tableau Public (Ctrl+S) only. Never Save As**: a new name creates a new viz and a new link.
-- Colours: **casual `#257DE0`** (blue), **member `#F47230`** (orange). Page 2 adds **everyday-style `#0B4E9B`** (dark blue), **commuter-type `#0B4E9B`**, **visitor site `#257DE0`**, **other `#9AA5B1`** (grey). Every colour also has a word on the chart (legend or label), never colour alone.
+- Colours: **casual `#257DE0`** (blue), **member `#F47230`** (orange). Page 2 adds **everyday-style `#0B4E9B`** (dark blue) and **spring `#9AA5B1`** (grey); site types have their own palette, never the casual/member colours: **visitor site `#7B4FB0`** (purple), **commuter-type `#008C7A`** (teal), **other `#A6761D`** (ochre). Contrast and colour-blind separation of all added shades checked with a palette validator (2026-12-11). This spec is the single source for these added colours until they are added to plan §8. Every colour also has a word on the chart (legend or label), never colour alone.
 
 **Data files** (small summary tables, counts only; made by `scripts/17_dashboard_data.py` from the saved query outputs; no trip-level data):
 | File | What's in it | Used by |
@@ -163,7 +163,7 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 1. New sheet; pick **corners**.
 2. Drag `corner` to **Rows**, `trips_2025` to **Columns** (horizontal bars).
 3. **Sort by value:** `corner` pill **▼ → Sort… → By Field → Descending → trips_2025 (Sum)** → close. Navy Pier at the top.
-4. Drag `site_type` onto **Color**: **visitor site** `#257DE0`, **commuter-type** `#0B4E9B`, **other** `#9AA5B1`.
+4. Drag `site_type` onto **Color**: **visitor site** `#7B4FB0`, **commuter-type** `#008C7A`, **other** `#A6761D`. Then drag `site_type` onto **Label** too, so each bar carries its word.
 5. Drag `trips_2025` onto **Label**.
 6. **Tooltip:** drag `rank_2024` onto **Tooltip** (shows the 2024 rank on hover).
 7. **Check:** Navy Pier **30,889**; Canal St & Madison St **9,498** (commuter-type); 10 bars.
@@ -177,11 +177,11 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 3. **Headline** (Objects → **Text**, top edge), size 16, bold:
    `8.4% of member weekday trips start at 8am; casual 4.3%`
 4. **Chart titles** (double-click each title → Ctrl+A → type):
-   - `Weekday trips by start hour (members commute; casual riders peak at 5pm)`
+   - `Weekday trips by start hour (member trips peak at 8am and 5pm; casual at 5pm)`
    - `Trips by day of week (37% of casual trips are at weekends, 23% of member)`
 5. **Legend:** click the Weekday hours chart → **▼** on its border → **Legends → Color Legend (rider_type)** → place top right.
 6. **Footnote** (Objects → Text, bottom edge), size 9, one line:
-   `% = share of each rider type's own trips. 2025 bike trips, Chicago time. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
+   `% = share of each rider type's own trips. 2025 bike trips, Chicago time. Trips, not riders. 2024–2025 data, up to 11 months older than the newest published data. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
 7. Name the tab: `1. How they ride`.
 8. **Check on the dashboard:** hour 17 casual 11.0%; Saturday casual 20.6%.
 
@@ -191,15 +191,26 @@ The five CSV files are already in `exports\dashboard\` (made by the analyst on 2
 3. **Headline** (top), size 16 bold: `43.7% of casual trips already look like member trips`
 4. **Chart titles:**
    - Who: `Who: everyday-style share of casual trips (threshold 30%)`
-   - When: `When: summer. Spring was 0.46 of summer in 2025 (0.50 in 2024)`
-   - Where: `Where: the 10 busiest stable corners; 7 are visitor sites`
+   - When: `When: summer. Spring was 0.46 of summer in 2025 (2024: 0.5003, just above 0.50)`
+   - Where: `Where: the 10 busiest stable corners for everyday-style casual trips; 7 are visitor sites`
 5. **Timing text box** (Objects → Text, bottom right), size 10:
    `Timing on site: the campaign team chooses. Busiest stable slots: Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00. They hold 34.5% as an average of the corners' shares, below the 40% planning cutoff (35.1% of all visits).`
 6. **Footnote**, size 9:
-   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 minutes or less. Commuter-type corner = in the member top 10; visitor-site labels are a judgement. Trips, not riders. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
+   `Everyday-style = casual trip, Mon–Fri, starting 06:00–19:59, 30 minutes or less. Commuter-type corner = in the member top 10; visitor-site labels are a judgement. Trips, not riders. 2024–2025 data, up to 11 months older than the newest published data. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.`
 7. Legends: show the **site_type** legend (from Where) and the **Season** legend (from When).
 8. Name the tab: `2. Who, when, where`.
 9. **Check on the dashboard:** Who 2025 43.74%; When 2025 spring 167,988 and summer 364,912; Where Navy Pier 30,889.
+
+## Part J2 — Text alternatives (accessibility, both pages)
+For each chart on each dashboard: click the chart → **▼** on its border → **Edit Alt Text…** (if your version has it; otherwise add the same sentence to the chart's **Caption**: Worksheet → Show Caption) → type:
+| Chart | Alt text |
+|---|---|
+| Weekday hours | `Line chart: share of weekday trips by start hour, 2025. Member trips peak at 8am (8.4%) and 5pm (11.9%); casual trips peak at 5pm (11.0%).` |
+| Day of week | `Bar chart: share of trips by day, 2025. Casual trips peak on Saturday (20.6%); member trips are spread across weekdays.` |
+| Who | `Bar chart: everyday-style share of casual trips, 42.73% in 2024 and 43.74% in 2025, against a 30% threshold.` |
+| When | `Bar chart: everyday-style casual trips, spring vs summer. 2025: 167,988 vs 364,912 (0.46). 2024: 182,257 vs 364,274 (0.5003).` |
+| Where | `Bar chart: the 10 corners with most everyday-style casual trips, 2025, from Navy Pier (30,889) to Dusable Harbor (8,776); 7 visitor sites, 2 commuter-type, 1 other.` |
+Every colour on the dashboard also has a word (legend or label), so nothing depends on colour alone.
 
 ## Part K — Phone layout (both pages)
 For each dashboard tab:

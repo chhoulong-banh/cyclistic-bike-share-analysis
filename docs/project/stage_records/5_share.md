@@ -40,7 +40,7 @@
 ## Owner runs, relays and sittings (plan §13; planned: 2–3 sessions)
 | Date | Sitting | Runs | Relays | Note |
 |---|---|---|---|---|
-| 2026-12-11 | 1 | 1 | 0 | Stage opened; required reading; goal check; run 1 (script 15) |
+| 2026-12-11 | 1 | 1 | 1 | Stage opened; required reading; goal check; run 1 (script 15) |
 
 ## Steps
 ### Step 5.0 — stage opened (Senior Data Analyst, 2026-12-11)
@@ -70,9 +70,209 @@ This file. Next: script 15 (Data Analyst), one owner run.
 - **Interpretation stated (plan §9 "only numbers from results.md"):** every number written on the dashboard and every check value is in `results.md`; the charts also plot the other hours and days from the same saved outputs that the results cite.
 - **Caught before showing:** the first draft of the timing text compared "35% of visits" with the 40% cutoff, the denominator mix-up Lily flagged in ANALYSE-02; corrected to the corner average (34.5%) with 35.1% given separately.
 
+### Step 5.1e — deck built (Senior Data Analyst and Data Analyst, 2026-12-11; `docs/5_share/cyclistic_share_deck.pptx`)
+- 8 main slides + 2 appendix: (1) headline; (2) three recommendations and timing; (3) how casual and members ride (native line chart, three stat cards); (4) Who; (5) When (close call); (6) Where (visitor vs commuter-type); (7) the test and what Lily must secure (pitch and call to action); (8) limits ranked; Appendix A definitions, B how the work was done. Exact figures and sources in every slide's notes (plan §9).
+- Native, editable PowerPoint charts; colours per plan §8 (casual blue, member orange only for those meanings: a first draft used orange for the "Where" label, changed). Built with `docs/5_share/deck_source/build.js`.
+- **PPTX checked:** file validation passed; rendered and every slide inspected; fixed: line-chart axis started at −1%, a threshold label overlapping a bar, title alignment on slide 1.
+
+### Step 5.4 (part 1) — verify and defend: the 10 hardest questions (Senior Data Analyst, 2026-12-11)
+Includes the two plan-required questions (noise; what the definition can't show about riders). Each answered from the accepted results or stated as a limit. The 5-minute run-through follows once the dashboard is built.
+
+1. **"2024 said spring. Is a 0.0003 difference real?"** No rule here measures random variation; the rule set in advance lets the newest year decide, and 2025 is clearly below 0.50 (0.460). The close call is disclosed; the test runs in summer and measures the effect.
+2. **"Seven of ten corners are tourist spots. Aren't we targeting visitors?"** Possibly: the target is a trip pattern, and the data has no rider ID. That's why the test pool adds member-busy commuter corners, so the test can compare the two, if it has enough conversions.
+3. **"How many people is 43.7%?"** Unknown: it is a share of trips, not riders. The test measures how many riders convert.
+4. **"Why should we trust the numbers?"** Every figure comes from a saved query; raw trips reconcile to the clean table, every removal counted; a separate AI session (QA) traced every figure; rules were agreed before this project's results (earlier figures seen, disclosed).
+5. **"What will it cost, and how many memberships will it bring?"** The trip data has no prices or revenue, so we can't estimate either. The test's result, with Cyclistic's own pricing, answers it.
+6. **"Why only station signage, not email or the app?"** Channel access isn't confirmed; the channel team owns that (brief scope). The findings on places and times apply to any channel.
+7. **"Why not launch earlier, in spring?"** The agreed rule says summer on 2025 figures; and a spring launch puts the test's baseline period in winter, when fewer casual riders are eligible.
+8. **"The data is a year old."** Yes: 2025 is up to 11 months older than the newest published data, a stated limit; the newer months can be checked before launch.
+9. **"What about e-bike riders without a station?"** About 3 in 10 e-bike trips have no station and e-bikes are growing (65% of casual trips in 2025), so station results lean toward classic bikes; stated as a limit.
+10. **"How will we know it worked?"** Conversion rate at campaign corners minus comparison corners, adjusted for the difference before launch; it needs tracking that links casual trips, exposure and purchase, and the rider-data owner's approval.
+
 ## Packages and replies
 
+### SHARE-01 — analyst team → Lily (prepared 2026-12-11)
+Cover note below, followed by `report.md` (without status line and footer) and the ten questions from step 5.4, as of the same date. Full text: `private/backups/2026-12-10/SHARE-01_package.txt`.
+```
+SHARE-01: report, deck and dashboard plan for your review
+
+Lily, here are the deliverables for your campaign team and the
+executives, built from the findings you accepted in ANALYSE-03. No
+finding, rule or figure has changed. Our QA Analyst checked every
+figure and wording; their fixes are made (QA notes 1-2: Share).
+
+What's included
+1. The report (2 pages + appendices), in full below.
+2. The deck: 8 slides + 2 appendix slides, recommendation first:
+   (1) 4 in 10 casual trips already look like member trips
+   (2) Three recommendations (Who 43.7%, When summer, Where 10
+       corners) and the timing note
+   (3) Member trips peak at 8am and 5pm; casual at 5pm
+   (4) Who: 43.7% of casual trips already look like member trips
+   (5) When: launch in summer, a close call across years
+   (6) Where: 7 of the 10 top corners are visitor sites
+   (7) The ask: approve a summer test and secure three things
+   (8) What the data can't tell us, most important first
+   Appendix: definitions; how the work was done.
+3. The dashboard plan (Tableau, 2 pages): page 1 how casual and
+   member trips differ (hour of day, day of week); page 2 Who, When,
+   Where and timing. Our team will build it next; screenshots follow
+   in SHARE-02, before the executives see anything.
+4. Ten hard questions the executives may ask, with our answers.
+
+One new descriptive finding since ANALYSE-03 (no finding changed):
+e-bikes rose from about 52% to 65% of casual trips in one year, and
+about 3 in 10 e-bike trips have no station, so station-based results
+miss a growing part of riding. It is added to the limits.
+
+What we'd like from you
+- Can you brief your team and take this to the executives?
+- Is anything claimed that the data doesn't show?
+
+Please reply in your standard format, labelled "SHARE-01 reply".
+=== REPORT ===
+```
+
 ## QA note
+
+### QA note 1: Share (2026-12-11, word for word; relayed by the owner)
+
+QA note 1: Share
+
+Read: plan (in full; amendments since my last read: rules 14, 16, step 5.4, QA checklist, goal check), stage record 5, prompts/qa_checklist.md, results.md (addendum) and exports/15, report.md and both figures (viewed), the deck (all 10 slides' text, chart data and notes, extracted from the .pptx; not rendered by me), dashboard_spec.md, exports/dashboard/*.csv, scripts 16 and 17 (headers and checks). I edited no files. Independence (A4): separate session, same model family as the analysts.
+
+CHECKED
+- D1 Accuracy: pass. Addendum vs 15 H2, H3, B1, B2: member weekday 08:00 8.36% and 17:00 11.87%; casual 4.27% and 11.00%; 06:00-09:00 block 15.71% vs 7.39% (2024 15.14% vs 7.32%); 15:00-18:00 26.89% and 26.11%; e-bike shares 51.72% -> 65.13% and 51.20% -> 63.41%; medians 16.28 / 10.24 and 9.21 / 8.50; e-bike start-station coverage 69.63% and 67.58%. Report table, recommendation rows and Appendix A; deck notes on all 10 slides; deck line-chart series = 15 H2 to 4 decimals; Who columns 0.4273 / 0.4374; When bars 182,257 / 364,274 / 167,988 / 364,912; Where bars = 13 P2.
+- D2 Reconciliation: pass. H2 weekday totals 1,203,161 and 2,669,341 = Mon-Fri sums of 10 D2; dashboard CSVs equal the exports (corners = 13 P2; day_of_week = 10 D2; hour_weekday = 15 H2; month = 12 N2; who_share = 11 W1); script 17 stops on any mismatch. Dashboard check values recomputed from the CSVs: Sat casual 395,581 / 1,915,675 = 20.6%; hour 17 casual 132,326 / 1,203,161 = 11.0%, member 11.9%; hour 8 member 8.4%, casual 4.3%.
+- D3 Completeness: pass (station coverage and e-bike growth stated as a limit).
+- D6 Credibility: licence credit footer on report, spec and dashboard footnotes: pass (see R3 for the data description).
+- D8 Traceability: pass (report Appendix A; deck notes; spec check-value table).
+- D12 Course and case items: report covers the six case deliverables, opens with the three recommendations and the ask, defines terms (Appendix B), keeps file names out of the body, ranks limits, and ends with an AI reflection. Deck: 8 main slides + 2 appendix, recommendation first. Dashboard: 2 pages, a check value per chart, headlines number + fact within 12 words (page 1: 10 words; page 2: 9). Exception: accessibility (R6).
+- Not run: rendering of the report (page count) and of the deck; the analyst's record says both were rendered and checked.
+
+FAILED
+M1. Disclosure overstated (D11; MATERIAL). Report "Method: every rule ... was agreed with Lily before results were seen"; deck slide 2 subtitle "agreed with Lily before any result was seen"; slide 10 "Rules first ... before results were seen". Brief §5, accepted by Lily: every rule was set by a team that had seen earlier figures on what it tests. These are the executive deliverables; plan success test 2 is "nothing claimed that the data does not show". Fix: "agreed with Lily before this project's results; the team had seen earlier figures from this data (disclosed in the brief)".
+
+M2. Timing outcome reworded again (D9; MATERIAL). Report "Timing on site: activity is spread across the week, so staff hours are the campaign team's choice" gives as the reason the reading Lily struck in ANALYSE-02 (must-fix 1). Deck slide 2 "weekday afternoons are a starting point" brings back Tuesday (QA note 3, item 2) and drops Friday 12:00-15:00. Fix, both: "Below the 40% planning cutoff, so the campaign team chooses the hours. Starting point: the busiest stable slots, Mon, Wed, Thu, Fri 15:00-18:00 and Fri 12:00-15:00."
+
+M3. Claims about people and conversion that trip data can't show (D10; MATERIAL).
+  - Deck slide 4: "These casual riders already use the bikes the way members do" (results, after QA note 3 item 4: "shares the main member trip pattern; whether these riders convert is for the test").
+  - Deck slide 6 "so the test shows which kind of corner converts", and report Where row "Compare conversion at visitor-site and commuter-type corners": Lily's caveat is dropped (ANALYSE-02 A: the test may not have enough conversions to compare the settings conclusively).
+  - Figure 1 and deck slide 3 title "Members commute; casual riders ride in the afternoon"; report "Members ride short, regular trips". "Commute" and "regular" are about people; the data shows trip timing. Fix, e.g. "Member trips peak at 8am and 5pm; casual trips peak once, at 5pm".
+
+M4. Data-age limit missing from the deck slides and the dashboard (D5; MATERIAL: a stated limit). Brief §5 (ASK-07, acknowledged by Lily): the age of the data is "stated as a limit in every deliverable". The report has it (limit 5); the deck has it only in slide 8's notes; the dashboard spec has no line for it. Fix: one line on deck slide 8, and in the page 2 footnote of the dashboard.
+
+R1. Close call hidden by rounding (D7; routine). Report "Close call: 2024 was 0.50" and the dashboard When title "(0.50 in 2024)": at the threshold, 0.50 doesn't show which side 2024 fell on. Use "0.5003, just above 0.50" (deck slide 5 already says "by 0.0003").
+
+R2. Cleaning band compared with the wrong figure (plan rule 14; routine). Report "Removals (5.7% of casual, 2.7% of member trips) could move the 43.74% by at most 4.2 points". The band is defined on 2025 data-quality removals (83,785 of 1,999,460 = 4.19%), excluding e-scooters, not on the 5.7%. Fix: "Data-quality removals in 2025 (4.2% of casual trips) could move ... by at most 4.2 points"; keep 5.7% / 2.7% as a separate fact.
+
+R3. "Every Divvy bike trip ... (11.4 million)" (D6/D10; routine). Report and deck slide 10. 11.4 million is the raw count, including 144,337 e-scooter trips, and it is the publisher's released set, a processed selection (data source record §2). Fix: "11.4 million trips released by the publisher (bikes and e-scooters), 2024-2025".
+
+R4. Colours with two meanings (plan §8; routine). #257DE0 is casual and also "visitor site"; #0B4E9B is everyday-style and also "commuter-type"; grey is spring and also "other" (dashboard spec; report Figure 2). In Figure 2 the grey bar (Michigan Ave & Oak St) has no word, so its meaning is carried by colour alone. Fix: a separate palette for site types, and the word "other" on the bar.
+
+R5. "Busiest corners" without saying for whom (D10; routine). Figure 2 title, deck slide 6 title, dashboard Where title. They are the busiest for everyday-style casual trips; the member top 10 is different (13 P6). Fix: "busiest for everyday-style casual trips".
+
+R6. Accessibility promised but not specified (D12; routine). The stage mapping says the spec has "a text alternative per chart" and "contrast checked"; it has neither. Fix: a text-alternative line per sheet (Tableau: Alt text on each dashboard object) and a contrast line for the new shades.
+
+R7. "Separate reviewer ... traced each" (A4/D10; routine). Deck slides 2 and 10, report Method. Plan §8 never lets an AI review read as human or independent. Fix: "checked by a separate AI session (QA)".
+
+R8. Deck slide 4 subtitle "starting 6am-8pm" (D4; routine). The definition is 06:00-19:59. Fix: "starting 6:00am-7:59pm".
+
+NOT BLOCKING
+- Dashboard page 2 headline "43.7%" rounds 43.74% from results; acceptable. If plan §9 "only numbers from results.md" is read literally, use 43.74%.
+- Addendum heading "share of each label's 2025 trips by start hour; weekdays Mon-Fri": the denominator is the label's weekday trips (15 H2); say so.
+- Pattern for the AI log (plan §10; checklist §3): M2 and M3 repeat errors fixed in Analyse (Tuesday; "look like members"). They were caught here before Lily, so they are not escaped defects, but the same wording came back in new documents. Suggest: before any deliverable is shown, search it for the outcome and claim sentences QA fixed in earlier stages.
+
+VERDICT: FIX FIRST
+- M1-M4 are material: wording only, but they change what the executives would conclude, and M4 restores a limit promised to Lily.
+- R1-R8 are routine.
+- No figure changes. Re-check: changed sentences only, in one short QA round (recommended, because M2 and M3 are repeats), then SHARE-01 to Lily.
+
+### Fixes made after QA note 1: Share (Senior Data Analyst, 2026-12-11)
+No figure changed. Files: `report.md`, `scripts/16_report_figures.py` (figures redrawn), deck `build.js` (rebuilt; validation passed; slides rendered and inspected: two titles that wrapped onto the subtitle were shortened), `dashboard_spec.md`. Report body still 2 A4 pages (rendered). Also: report Figure 1 alt text "Member trips peak…" (M3); results addendum heading names its weekday denominator (not blocking).
+Each row is a changed sentence, in order; where a sentence was changed twice, the later row is final.
+
+| QA item | Severity | Where | New text (changed sentence) |
+|---|---|---|---|
+| M1, R7 | material | report | - **Method:** every rule (30%, 0.50, top 10/top 20, 40%) was agreed with Lily before this project's results; the team had seen earlier figures from this data (disclosed in the brief); every figure comes from a saved query, checked by a separate AI session (QA). |
+| M1, R7 | material | deck | 'Each rule was agreed with Lily before this project's results (earlier figures seen, disclosed); every figure checked by a separate AI session (QA)' |
+| M1 | material | deck | ['Rules first', 'Thresholds (30%, 0.50, top 10/top 20, 40%) agreed with Lily before this project's results; the team had seen earlier figures from this data (disclosed in the brief)'] |
+| R7 | routine | deck | ['Checks', 'Every figure from a saved query; a separate AI session (QA) traced each; AI errors caught are logged'] |
+| M2 | material | report | **Timing on site:** Below the 40% planning cutoff, so the campaign team chooses the hours. Starting point: the busiest stable slots, Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00. |
+| M2 | material | deck | 'Timing on site: Below the 40% planning cutoff, so the campaign team chooses the hours. Starting point: the busiest stable slots, Mon, Wed, Thu, Fri 15:00–18:00 and Fri 12:00–15:00.' |
+| M3 | material | deck | Everyday-style casual trips share the main member trip pattern: it covers 63% of member trips. Whether these riders convert is for the test. |
+| M3 | material | deck | She chose to add member-busy corners to the test pool. Comparing the two kinds of corner is a test question; the test may not have enough conversions to settle it. |
+| M3 | material | report | / Compare conversion at visitor-site and commuter-type corners, if the test has enough conversions to tell them apart / |
+| M3 | material | deck | 'Member trips peak at 8am and 5pm; casual trips peak once, at 5pm' |
+| M3 | material | report figures (script 16) | 'Member trips peak at 8am and 5pm; casual trips peak once, at 5pm' |
+| M3 | material | report | Member trips are short and peak at 8am and 5pm on weekdays; casual trips are longer, more often at weekends and in summer, with one main peak at 5pm. |
+| M3 | material | dashboard spec | `Weekday trips by start hour (member trips peak at 8am and 5pm; casual at 5pm)` |
+| M4 | material | deck | ['3 in 10 e-bike trips have no station', 'E-bikes rose to 65% of casual trips, so station results miss a growing share.']]; 'Also: the data is up to 11 months older than the newest published data; weather, events and pass types are not separated.' |
+| M4 | material | dashboard spec | Trips, not riders. 2024–2025 data, up to 11 months older than the newest published data. Data: Divvy trip data, Lyft Bikes and Scooters, LLC (Divvy Data License Agreement); City of Chicago. Simulated case study.` 7. |
+| R1 | routine | report | Close call: 2024 was 0.5003, just above 0.50 / |
+| R1 | routine | dashboard spec | `When: summer. Spring was 0.46 of summer in 2025 (2024: 0.5003, just above 0.50)` |
+| R2 | routine | report | Cleaning removed 5.7% of casual and 2.7% of member trips. Data-quality removals in 2025 (4.2% of casual trips) could move the 43.74% by at most 4.2 points: not enough to change the answer. |
+| R3 | routine | report | - **Data:** 11.4 million trips released by the publisher (bikes and e-scooters), Chicago, 2024–2025, under the Divvy Data License Agreement. |
+| R3 | routine | deck | ['Data', '11.4 million trips released by the publisher (bikes and e-scooters), Chicago, 2024–2025; 10,982,861 bike trips after cleaning'] |
+| R4 | routine | report figures (script 16) | color=['#7B4FB0' if r[0] in visitor else ('#008C7A' if r[0] in commuter else '#A6761D') for r in rows] |
+| R4 | routine | report figures (script 16) | '   visitor site' if r[0] in visitor else ('   commuter-type' if r[0] in commuter else '   other' |
+| R4 | routine | report figures (script 16) | site types in figure 2 use their own palette (visitor #7B4FB0,               commuter-type #008C7A, other #A6761D), never the casual/member colours |
+| R4 | routine | deck | [ser('v', 'Visitor site'), ser('c', 'Commuter-type'), ser('o', 'Other')],   { x: 0.6, y: 1.8, w: 8.4, h: 4.95, barDir: 'bar', barGrouping: 'stacked', chartColors: ['7B4FB0', '008C7A', 'A6761D'] |
+| R4, R6 | routine | dashboard spec | Page 2 adds **everyday-style `#0B4E9B`** (dark blue) and **spring `#9AA5B1`** (grey); site types have their own palette, never the casual/member colours: **visitor site `#7B4FB0`** (purple), **commuter-type `#008C7A`** (teal), **other `#A6761D`** (ochre). Contrast and colour-blind separation of all added shades checked with a palette validator (2026-12-11). |
+| R4 | routine | dashboard spec | 4. Drag `site_type` onto **Color**: **visitor site** `#7B4FB0`, **commuter-type** `#008C7A`, **other** `#A6761D`. Then drag `site_type` onto **Label** too, so each bar carries its word. |
+| R5 | routine | report figures (script 16) | '7 of the 10 busiest corners for everyday-style casual trips are visitor sites' |
+| R5 | routine | deck | 'Where: 7 of 10 top corners for everyday-style trips are visitor sites' |
+| R5 | routine | dashboard spec | `Where: the 10 busiest stable corners for everyday-style casual trips; 7 are visitor sites` |
+| R5 | routine | deck | ['WHERE', '10', 'busiest stable corners for these trips; 7 are lakefront or visitor sites' |
+| R5 | routine | report | Use the **10 busiest stable corners for everyday-style casual trips** as the shortlist |
+| R8 | routine | deck | weekday, starting 6:00am–7:59pm, 30 minutes or less |
+| R6 | routine | dashboard spec | Part J2: alt text per chart; colour words; contrast line in the Rules |
+| M3 (shortened to fit one line) | material | deck | 'Member trips peak at 8am and 5pm; casual at 5pm' |
+| R5 (title shortened to fit; subtitle names everyday-style casual trips) | routine | deck | 'Where: 7 of the 10 top corners are visitor sites' |
+| M2 (case) | material | deck | 'Timing on site: below the 40% |
+
+**Not blocking:**
+- 43.7% headline kept (rounds 43.74%, which is in results).
+- Repeat-error pattern accepted: before any deliverable is shown, search it for the outcome and claim sentences QA fixed in earlier stages (done for this fix: "weekday afternoons", "the way members do", "before results were seen", "separate reviewer", "activity is spread", "commute", "regular": none left, except "commuter-type" as a defined corner label).
+
+### QA note 2: Share (2026-12-11, word for word; relayed by the owner)
+
+QA note 2: Share
+
+Read: every changed sentence in the fixes table, in the files themselves: report.md and dashboard_spec.md (searched line by line), the rebuilt deck (all slide text, notes and chart colours, extracted again), both redrawn figures (viewed). I edited no files.
+
+RESOLVED (check IDs)
+- M1 (D11): report Method and deck slides 2 and 10: "agreed with Lily before this project's results; the team had seen earlier figures from this data (disclosed in the brief)". Matches brief §5.
+- M2 (D9): report and slide 2 give the accepted outcome in the same words: below the 40% planning cutoff, so the campaign team chooses the hours. Slots exactly Mon, Wed, Thu, Fri 15:00-18:00 and Fri 12:00-15:00; no Tuesday. Dashboard timing text compares the 34.5% corner average with the cutoff; 35.1% given separately.
+- M3 (D10): slide 4 "share the main member trip pattern ... whether these riders convert is for the test"; Lily's caveat on comparing corner types kept on slide 6 and in the report Where row; "commute" and "regular" replaced by peak times (report text, Figure 1, slide 3, dashboard title, alt text).
+- M4 (D5): data age on deck slide 8 itself and in both dashboard footnotes (report already had it).
+- R1 (D7): report and dashboard When title "0.5003, just above 0.50"; slide 5 keeps "by 0.0003".
+- R2 (plan rule 14): band now compared with the 2025 data-quality removals (83,785 / 1,999,460 = 4.2% of casual trips); 5.7% / 2.7% a separate sentence.
+- R3 (D6): report and slide 10 "11.4 million trips released by the publisher (bikes and e-scooters)".
+- R4 (plan §8): site types have their own palette (purple, teal, ochre) in Figure 2, the slide 6 chart and the spec; every Figure 2 bar carries its word, "other" included; casual and member colours only on the slide 3 chart.
+- R5 (D10): Figure 2 and the dashboard Where title name everyday-style casual trips; the shortened slide 6 title is qualified by its subtitle.
+- R6 (D12): Part J2 alt text per chart (caption fallback) and a contrast line; alt-text figures match the results.
+- R7 (A4): "a separate AI session (QA)" in the report and slides 2 and 10; "traced each" holds for these deliverables (QA note 1 traced every figure in them).
+- R8 (D4): slide 4 "starting 6:00am-7:59pm".
+- No figure changed in any file checked.
+
+NOT RESOLVED OR NEW
+1. Figure 1 title "casual trips peak once, at 5pm" (D10; routine, new). The figure's own annotation shows a small 8am rise (4.27% at 08:00 vs 3.21% at 07:00 and 3.37% at 09:00, 15 H2), so "once" overstates; the report body already says "one main peak". Fix in script 16: "casual trips have one main peak, at 5pm"; redraw. Slide 3's "casual at 5pm" is fine.
+
+NOT BLOCKING
+- #0B4E9B is the everyday-style colour and also marks the summer bars (slide 5, dashboard sheet G). The bars are everyday-style trips, so it holds one meaning, but the legend there says "Summer". Strict plan §8: a separate shade for the season.
+- The new site-type colours aren't in plan §8's colour line: add them at the next plan: commit, or name the spec as the single source.
+- Report and deck headlines keep "already look like member trips": a trip-pattern claim, explained on slide 4; acceptable.
+
+VERDICT: PASS. The new item is one word in a figure title: fix and record it; no further QA round. Then SHARE-01 to Lily.
+
+### Fixes and decisions after QA note 2: Share (Senior Data Analyst, 2026-12-11)
+| Item | Severity | Fix or decision |
+|---|---|---|
+| 1 Figure 1 title "peak once" | routine | Script 16: "Member trips peak at 8am and 5pm; casual trips have one main peak, at 5pm" (title size 11 so it fits); Figure 1 redrawn and viewed |
+| Not blocking: summer bars in #0B4E9B | — | **Decision: keep.** The bars are everyday-style trips, the meaning that colour carries; spring is grey; the legend words "Spring/Summer" name the split. No new shade (no new colour rules in Share) |
+| Not blocking: site-type colours not in plan §8 | — | **Decision: the dashboard spec (Rules) is the single source** for the added colours (everyday-style, spring, site types) until the next `plan:` commit, when they are added to plan §8 (noted for Act) |
+| Not blocking: "already look like member trips" | — | Kept (QA: acceptable) |
 
 ## Routine fixes
 
