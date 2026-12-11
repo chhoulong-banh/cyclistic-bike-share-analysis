@@ -103,5 +103,20 @@ Each needs, before launch: tracking that links a rider's casual trips, campaign 
 | Trends and relationships? | §2, §4, §5 (casual vs member; season; time of day) |
 | How do the insights answer the business question? | Summary table; §8 |
 
+## Addendum (2026-12-11, Share): two descriptive comparisons for the report and dashboard
+*Added after Lily's acceptance, as planned in Share (stage record 5, carried items). Descriptive only: no rule, finding or recommendation above changes. Source: `exports/15_descriptive_more.txt` (script 15). QA-checked with the Share report; Lily told in the first Share package.*
+
+**Time of day** (share of each label's 2025 trips by start hour; weekdays Mon–Fri) [E, 15 H2]:
+- Trips labelled member have two weekday peaks: **08:00–08:59 (8.36%)** and **17:00–17:59 (11.87%)**, a commuting shape.
+- Trips labelled casual have a small 08:00 rise (4.27%) and one larger afternoon peak at **17:00–17:59 (11.00%)**.
+- By 3-hour block, all days: **06:00–09:00 holds 15.71% of member trips but 7.39% of casual trips** in 2025 (2024: 15.14% vs 7.32%) [E, 15 H3]. Both labels have their largest block at 15:00–18:00 (member 26.89%, casual 26.11%).
+
+**Bike type** [E, 15 B1, B2]:
+- Electric bikes took a larger share of trips in 2025 than in 2024 for both labels: casual **51.72% → 65.13%**, member **51.20% → 63.41%**.
+- Casual trips on classic bikes are longer (median 16.28 min in 2025) than casual e-bike trips (10.24 min); for members the gap is small (9.21 vs 8.50).
+- Every classic-bike trip has a start station; e-bike trips have one 69.63% (casual) and 67.58% (member) of the time in 2025. **So station-based results (Where, days and times) miss about 3 in 10 e-bike trips, and e-bikes are a growing share of riding** [derived from B1–B2]. This strengthens limit 4 (§7).
+
+**Checks:** H1 and H3 trips sum to 10 D1 for each label and year; H2 weekday totals (1,203,161 casual; 2,669,341 member) equal the Monday–Friday sums in 10 D2; B1 sums per label and year equal 10 D1; shares sum to 100 (rounding) [E, by hand].
+
 ---
 *Simulated case study. Analysis and deliverables by an AI analyst team (Claude); business review by AI-simulated stakeholders (GPT); data runs, tool work, relaying between roles and publishing by the project owner. Data: Divvy trip data, provided by Lyft Bikes and Scooters, LLC under the Divvy Data License Agreement; data owner City of Chicago.*

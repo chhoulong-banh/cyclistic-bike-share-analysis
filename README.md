@@ -14,7 +14,7 @@
 | 2 Prepare | ✅ Passed 2026-12-09 (data reused, checked read-only; QA passed; Lily informed in PREPARE-01) |
 | 3 Process | ✅ Passed (2026-12-10): cleaning verified; station names standardised; cleaning audit passed QA; analyses use `analysis.trips` |
 | 4 Analyse | ✅ Passed 2026-12-10 (findings accepted by simulated Lily, GPT, round 2 of 2; QA notes 1–4; 4 owner runs, 1 sitting) |
-| 5 Share | ⬜ Not started |
+| 5 Share | 🔄 In progress (opened 2026-12-11) |
 | 6 Act | ⬜ Not started |
 
 ## How this project is run
@@ -56,6 +56,7 @@
 | [`scripts/12_when.sql`](scripts/12_when.sql) | Analyse: the When rule for the target group (read-only) | Analyse |
 | [`scripts/13_where.sql`](scripts/13_where.sql) | Analyse: the Where rule, coverage fallback and merged-corner dock split (read-only) | Analyse |
 | [`scripts/14_days_times.sql`](scripts/14_days_times.sql) | Analyse: days and times for on-site promotion, rule from ANALYSE-01 (read-only) | Analyse |
+| [`scripts/15_descriptive_more.sql`](scripts/15_descriptive_more.sql) | Share: trips by hour of day and bike type, casual vs member (read-only) | Share |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |
