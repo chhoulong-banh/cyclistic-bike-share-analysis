@@ -19,12 +19,12 @@ Two pages in one workbook:
 **Names (fixed, don't change later)**
 | What | Name |
 |---|---|
-| Workbook (Tableau Public title) | `Cyclistic: Who, when and where to convert casual riders` |
+| Workbook (Tableau Public title) | `Cyclistic: Casual riders vs members` |
 | Page 1 tab | `1. How they ride` |
 | Page 2 tab | `2. Who, when, where` |
 | Sheets (hidden when published) | Weekday hours · Day of week · Who · When · Where |
 
-*This is a new workbook. Your earlier one (`Cyclistic: Casual riders vs members`) stays as it is; don't overwrite it.*
+*Owner decision (2026-12-11): the dashboard is published into the existing workbook `Cyclistic: Casual riders vs members`, keeping its link.*
 
 **Rules (from the project plan)**
 - Every share is **calculated in Tableau from the trip counts**, never typed in.
@@ -309,7 +309,7 @@ For each dashboard tab:
 ## Part L — Publish
 1. **Page order:** drag `1. How they ride` to the left of `2. Who, when, where`.
 2. **Hide the sheets:** right-click each of the 5 sheet tabs → **Hide Sheet**.
-3. **File → Save to Tableau Public As…** (first time only) → sign in → name exactly `Cyclistic: Who, when and where to convert casual riders` → **Save**. From then on, use **Ctrl+S** only.
+3. **File → Save to Tableau Public As…** (first time only) → sign in → name exactly `Cyclistic: Casual riders vs members` → **Save**. From then on, use **Ctrl+S** only.
 4. On the viz page in your browser → **⚙ Edit Details** → turn on **Show Sheets as Tabs** → **Save**.
 5. **Check on a real phone:** both tabs show; tap hour 17 on page 1 (casual 11.0%); page 2 headline reads 43.7%.
 6. Send the analyst: the link (without `?publish=yes`), and four screenshots (each page on desktop and on the phone).

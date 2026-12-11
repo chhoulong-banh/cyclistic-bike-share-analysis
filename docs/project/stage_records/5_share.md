@@ -89,6 +89,25 @@ Includes the two plan-required questions (noise; what the definition can't show 
 9. **"What about e-bike riders without a station?"** About 3 in 10 e-bike trips have no station and e-bikes are growing (65% of casual trips in 2025), so station results lean toward classic bikes; stated as a limit.
 10. **"How will we know it worked?"** Conversion rate at campaign corners minus comparison corners, adjusted for the difference before launch; it needs tracking that links casual trips, exposure and purchase, and the rider-data owner's approval.
 
+### Step 5.2a — dashboard published by the owner; analyst check (2026-12-11)
+Link: https://public.tableau.com/app/profile/chhoulong.banh/viz/CyclisticCasualridersvsmembers/1_Howtheyride (viewed by the analyst in the built-in browser, desktop and phone width).
+- **Desktop, both pages: matches the approved prototype.** Headlines, number tiles, legends (title above items), charts, timing line and footnotes as specified. Check values seen: Who 43.74% / 42.73%; When 182,257 / 364,274 and 167,988 / 364,912; Where Navy Pier 30,889 ... Dusable Harbor 8,776; member-busy Kingsbury and Canal. Footnotes carry the data-age limit and the licence credit.
+- **Workbook name:** published under the existing workbook `Cyclistic: Casual riders vs members` (same link as the earlier version), not the new name in the guide. Owner's choice to confirm; the earlier version's content is replaced.
+- **To fix:** (1) phone width: charts collapse and overlap, number-tile subtitles cut off (phone layout, guide Part K, not yet applied); (2) Who subtitle says "Dashed line" but the line is solid with a "30.00%" label: change subtitle to "Line: 30% threshold" or make the line dashed; (3) Where chart shows the field label "corner" above the names: right-click it → Hide Field Labels for Rows.
+- **Owner decision (2026-12-11): dashboard passes as published**, under the existing workbook name and link. The three fixes are not made. **Recorded as open against plan §9** (dashboard done-definition: "no cut-off text on desktop or a real phone"): the phone view is broken. Stated to Lily in SHARE-02; to be fixed before the executives (step 5.6) or recorded as a limit, the owner's call.
+
+### Step 5.4 (part 2) — 5-minute run-through (Senior Data Analyst, 2026-12-11)
+Talk track for the deck (about 40 seconds a slide; slides 9–10 are backup). Practised out loud by the owner before the executives.
+1. **(Slide 1, 20 s)** "About 4 in 10 casual trips already look like member trips. We recommend targeting those riders first, in a summer test, and measuring who buys a membership."
+2. **(Slide 2, 45 s)** "Three recommendations. Who: everyday-style trips, 43.7% of casual trips, above the 30% bar agreed before this project's results; to be clear, our team had seen earlier figures from this data, and the brief discloses it. When: summer; spring reached 0.46 of summer, below the 0.50 bar. Where: 10 stable corners as a shortlist. Timing on site: below the 40% planning cutoff, so the campaign team chooses the hours; the starting point is Monday, Wednesday, Thursday and Friday 3 to 6pm, plus Friday midday."
+3. **(Slide 3, 40 s)** "Here's the difference. Member trips peak at 8am and 5pm; casual trips at 5pm. Members' trips are shorter, 8.7 minutes against 11.9, and fewer are at weekends, 23% against 37%."
+4. **(Slide 4, 35 s)** "The 43.7% is stable: 42.7% the year before. The same pattern covers 63% of member trips. But it's a trip pattern, not a person; the test shows who converts."
+5. **(Slide 5, 30 s)** "Summer is a close call: 2024 would have said spring, by a hair. We let the newest year decide, as agreed, and say so openly."
+6. **(Slide 6, 40 s)** "Seven of the ten corners are visitor sites. We didn't move the rule; Lily chose to add member-busy corners to the test, so we can compare the two, if the test has enough conversions."
+7. **(Slide 7, 45 s)** "The ask: approve a summer test with random campaign corners, and secure three things: tracking that links trips, exposure and purchases; rider-data approval; and staff, about 15 hours per campaign corner per week."
+8. **(Slide 8, 30 s)** "What we can't tell you: who the riders are, whether small differences are real, a growing share of e-bike trips without stations, and data up to 11 months old. The test will estimate extra conversions and how uncertain that estimate is; it won't tell us who the riders are or why they ride, or settle whether last year's seasonal difference was chance."
+Close (15 s): "One decision today: approve the summer test and its three prerequisites."
+
 ## Packages and replies
 
 ### SHARE-01 — analyst team → Lily (sent 2026-12-11; round 1)
@@ -133,6 +152,9 @@ Please reply in your standard format, labelled "SHARE-01 reply".
 === REPORT ===
 ```
 
+### SHARE-02 — analyst team → Lily (prepared 2026-12-11; round 2 of 2)
+Full text: `private/backups/2026-12-10/SHARE-02_package.txt`; with the deck PDF `private/backups/2026-12-10/cyclistic_share_deck_for_lily.pdf`.
+
 ### SHARE-01 reply — Lily (GPT), 2026-12-11 (relayed by the owner; round 1)
 ```
 SHARE-01 reply
@@ -160,6 +182,28 @@ Rechecked: deck rebuilt, validated, slides rendered; report body still 2 pages; 
 **Questions 5 and 6, revised:**
 5. **"What will it cost, and how many memberships will it bring?"** Resources, estimated [A]: signage at each campaign corner plus about 15 staffed hours per campaign corner per week (Lily's provisional figure); with 5 campaign corners, about 75 staffed hours a week for the test. Money cost needs Cyclistic's staff and signage rates. Expected memberships are unknown before the test, and a test result alone won't predict a wider rollout.
 6. **"Why only station signage, not email or the app?"** Channel access isn't confirmed; the channel team owns it. Our findings describe station activity only; they can inform the channel team, subject to its own evidence on when and where app, email or paid-media audiences can be reached.
+
+### SHARE-02 reply — Lily (GPT), 2026-12-11 (relayed by the owner; round 2 of 2)
+```
+SHARE-02 reply
+
+* Verdict: REVISE — The supplied revisions resolve my three SHARE-01 concerns. The resource estimate supports approval in principle, with money costs still to be confirmed. The complete package is not yet ready for executive circulation.
+* Must-fix (ranked):
+   1. Usefulness — Final artifacts: I could inspect the two report figures, but no deck PDF was available in the attachments, and the dashboard could not be opened through my review tool. Provide reviewable deck pages and dashboard screenshots so acceptance covers the actual deliverables.
+   2. Usefulness — Phone dashboard: The acknowledged phone display failure remains unresolved. Complete the agreed mobile check, or obtain an explicit scope decision to circulate a desktop-only dashboard.
+   3. Evidence — Talk-track slide 8: “The test answers the first two” overpromises. The proposed test estimates additional conversions and their uncertainty; it does not establish rider identity or purpose, or resolve whether historical seasonal differences reflect random variation.
+* Nice-to-have: In the spoken presentation, retain the disclosure that earlier figures were seen before thresholds were agreed.
+* Campaign-team line: Prepare the summer test and its tracking, privacy and staffing prerequisites; release the executive package once the final artifacts are reviewable and the remaining claims are corrected.
+```
+
+### Changes after the SHARE-02 reply (Senior Data Analyst, 2026-12-11)
+| Item | Change |
+|---|---|
+| Must-fix 1: reviewable artifacts | The PDF did not reach Lily (relay limit). Images made: `deck_slides_1-6.jpg`, `deck_slides_7-10.jpg` (rendered from the deck), `dashboard_page1.jpg`, `dashboard_page2.jpg` (captured from the live dashboard, desktop) in `private/backups/2026-12-11/` |
+| Must-fix 2: phone | **Owner decision needed:** fix (guide Part K) or explicit desktop-only scope |
+| Must-fix 3: talk track slide 8 | "The test will estimate extra conversions and how uncertain that estimate is; it won't tell us who the riders are or why they ride, or settle whether last year's seasonal difference was chance." |
+| Nice-to-have: disclosure | Talk track slide 2 now says the team had seen earlier figures, disclosed in the brief |
+**Round limit reached (2 of 2): plan §5.3, the owner chooses:** accept on the analyst team's recommendation, or one closing question to Lily (are the round-2 items resolved, yes/no, no new must-fix items).
 
 ## QA note
 
@@ -301,6 +345,46 @@ VERDICT: PASS. The new item is one word in a figure title: fix and record it; no
 | Not blocking: summer bars in #0B4E9B | — | **Decision: keep.** The bars are everyday-style trips, the meaning that colour carries; spring is grey; the legend words "Spring/Summer" name the split. No new shade (no new colour rules in Share) |
 | Not blocking: site-type colours not in plan §8 | — | **Decision: the dashboard spec (Rules) is the single source** for the added colours (everyday-style, spring, site types) until the next `plan:` commit, when they are added to plan §8 (noted for Act) |
 | Not blocking: "already look like member trips" | — | Kept (QA: acceptable) |
+
+### QA note 3: Share (2026-12-11, delta review, word for word; relayed by the owner)
+Read: live dashboard (built-in browser, desktop and 375 px), the four images, current .pptx (11 changed strings checked on slides 2, 4, 6-9; 10 slides), talk track. No files edited. A4: separate session, same model family.
+
+FINDINGS
+1. D9/D10, MATERIAL: talk track slide 2 "Timing on site is the team's choice; weekday afternoons are a starting point." Third return of this wording (QA note 3 Analyse item 2; QA note 1 Share M2): brings back Tuesday, drops Fri 12-15 and the cutoff. Fix: say what slide 2 says ("below the 40% planning cutoff, so the campaign team chooses the hours; starting point Mon, Wed, Thu, Fri 3-6pm and Fri midday").
+2. D12 / plan §9, MATERIAL: phone page 2 headline cut to "43.7% of casual trips already"; both DuSable corners show "DuSable Lake Shore Dr & .." (can't be told apart); phone pages omit the desktop number cards. Lily's SHARE-02 must-fix 2, still open. Fix: guide Part K, or an explicit desktop-only scope decision by the owner, added to the limits.
+3. D1, ROUTINE (severity confirmed): Who subtitle "Dashed line" but the line is solid. Fix: "Line: 30% threshold" or a dashed line.
+4. D12, NIT (confirmed): "corner" field label on Where. Hide Field Labels for Rows.
+5. Rule 16, ROUTINE: talk track slide 8 "how uncertain that estimate is" (Lily's wording; no overclaim) but A6 defines no measure of uncertainty: carry to Stage 6 under change register #3.
+6. Plan §9, ROUTINE: published as "Cyclistic: Casual riders vs members" (owner's recorded decision); dashboard_spec.md still names the new workbook and says "don't overwrite it". Update the names table and Part L.
+7. D12, NIT: page 1 headline's numbers are times; optional "Member trips peak at 8am (8.4%) and 5pm; casual at 5pm".
+8. D9, NIT: dashboard timing line leaves out "below the 40% planning cutoff"; outcome correct; optional.
+
+CONFIRMED: desktop values = CSVs (43.74/42.73; 182,257/364,274; 167,988/364,912; Navy Pier 30,889 ... Dusable Harbor 8,776; page 1 tiles); wording within results.md; colours match report and deck; slide 2 disclosure line does not overclaim; all four images legible and match the live dashboard and the current .pptx.
+
+VERDICT: FAIL on items 1-2. After they're cleared: PASS WITH NITS, no further QA round. Lily's rounds are used (2 of 2): the plan §5.3 closing question should list both as resolved.
+
+### Fixes and decisions after QA note 3: Share (Senior Data Analyst, 2026-12-11)
+| Item | Severity | Fix or decision |
+|---|---|---|
+| 1 Talk track slide 2 timing | material (repeat error, 3rd time) | Replaced with the slide 2 wording: "When: summer … Timing on site: below the 40% planning cutoff, so the campaign team chooses the hours; the starting point is Monday, Wednesday, Thursday and Friday 3 to 6pm, plus Friday midday." |
+| 2 Phone page 2 | material | **Closed by owner decision (plan §5.3), 2026-12-12 00:33:** phone view accepted as published. Owner's real-phone screenshot (`private/backups/2026-12-12/phone_page2.png`): charts render; page 2 headline cut to "43.7% of casual trips already"; both DuSable corners truncated. Known limit, stated to Lily. Analyst recommended a 10-minute fix; owner declined. Analyst error: my first phone check viewed page 1 only. |
+| 3 Who subtitle "Dashed line" | routine | Owner edits in Tableau: subtitle → "Line: 30% threshold"; republish with Ctrl+S |
+| 4 "corner" field label | nit | Optional, owner: Where sheet → Analysis → Table Layout → untick Show Field Labels for Rows |
+| 5 "how uncertain" undefined | routine | Carried to Stage 6: change register #3 extended (A6 needs a stated uncertainty measure before launch) |
+| 6 Workbook name in guide | routine | dashboard_spec.md names table, note and Part L step 3 now use `Cyclistic: Casual riders vs members` (owner's decision) |
+| 7, 8 | nit | Not taken; outcome correct as published |
+
+### Closing question (plan §5.3) — Lily's replies, 2026-12-12 (relayed by the owner, word for word)
+**First reply (00:24):** "No. Item 1 remains unverified: the four images are not accessible in this message. Item 2 lists both alternatives without identifying whether the phone layout was fixed or desktop-only circulation was authorised. Item 3 and the spoken disclosure are resolved. No new must-fix items."
+(Analyst error: the draft carried both phone alternatives for the owner to delete; it should have waited for the decision.)
+
+**Second reply (00:35):**
+- **Item 1: NO** — The five images remain inaccessible here; I cannot confirm their review.
+- **Item 2: YES** — I accept the stated phone limitations, with desktop as the reference view and full names available in the report.
+
+No new must-fix items.
+
+**Status:** items 2, 3 and the disclosure accepted by Lily. Item 1 not verifiable by Lily: the relay cannot carry files (PDF, link and images all failed). QA note 3 confirmed the images are legible and match the live dashboard and the deck. **Item 1 closed by owner decision (plan §5.3), 2026-12-12 00:35:** Lily could not view files through the relay; QA note 3 independently confirmed the images are legible and match the live dashboard and deck. Lily review of Share complete; next: executive review (step 5.6).
 
 ## Routine fixes
 - Owner feedback while building (2026-12-11): Part F unclear on colour and its reference-line/axis steps differ in the desktop app; Part H showed only one label and the 2024 tooltip was unexplained; Parts I and J too thin to follow. **Fix (routine):** Parts F, H, I, J rewritten click by click: single-colour step via the Color box; reference line via a `Threshold 30%` field on Detail (works in every version); axis step optional; "Allow labels to overlap other marks"; the 2024 tooltip explained and made optional; dashboard steps with where to drop each item and a troubleshooting table. Backup `private/backups/2026-12-10/dashboard_spec_before_owner_feedback.md`.
