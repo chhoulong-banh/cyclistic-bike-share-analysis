@@ -56,6 +56,20 @@ This file. Next: script 15 (Data Analyst), one owner run.
 - **Rule 15 (owner effort):** the addendum is QA-checked together with the report, and Lily is told in the first Share package, not in a separate relay. Saves 2 relays.
 - Count: 1 run, 0 relays, sitting 1.
 
+### Step 5.1c — report drafted (Senior Data Analyst, 2026-12-11; `docs/5_share/report.md`)
+- **Headline story (written first):** about 4 in 10 casual trips already look like member trips; target those riders in a summer test at two kinds of busy corner and measure who buys a membership.
+- Opens with the three recommendations, the timing note and the ask; then casual vs member comparison (table and two figures), task/data/cleaning/method, limits ranked (definition limit first), AI reflection; Appendix A sources for every figure, Appendix B definitions. **Body fits 2 A4 pages** (rendered with 11 pt text; checked 2026-12-11).
+- **Figures** (`scripts/16_report_figures.py`, drawn from exports 15 H2 and 13 P2/P6; no database access): run by the analyst on copies of the exports, output byte-identical on re-run; the owner can re-run it with one command (optional). Colours: plan §8; two added shades validated for colour-blind separation and contrast. Figure 2's first draft marked Michigan Ave & Oak St as commuter-type (wrong: not in the member top 10); fixed before showing.
+- **Rule 14 check:** every figure matched to results and exports; rounded figures shown with their exact values in Appendix A; "one main afternoon peak" (casual has a small 08:00 rise, 15 H2).
+- Case's six report deliverables: business task, data sources, cleaning, analysis summary, visualizations and key findings, three recommendations: all present.
+
+### Step 5.1d — dashboard specification and data script (Senior Data Analyst and Data Analyst, 2026-12-11)
+- Owner chose option 1 (owner builds in Tableau from a click-level guide), with the earlier version's Tableau build guide (branch `v2-junior-to-senior-ai`, `docs/tableau_build_guide.md`) as the format sample. Read for format only; its numbers and design are not reused.
+- `docs/5_share/dashboard_spec.md`: two pages (`1. How they ride`; `2. Who, when, where`), 5 sheets, click-level steps, a check value per chart from `results.md`, headlines (number + fact, ≤ 12 words), footnotes with the licence credit, phone layout, publishing (new workbook name; the owner's earlier viz is kept).
+- `scripts/17_dashboard_data.py`: five small CSV files (counts only) from the saved exports; stops if any total differs from results (rule 14). Tested here on copies of the exports: all checks passed. Run by the analyst in the repo folder on 2026-12-11 after the owner found the files missing (all checks passed; no database, exports only); guide Part B updated to say the files already exist.
+- **Interpretation stated (plan §9 "only numbers from results.md"):** every number written on the dashboard and every check value is in `results.md`; the charts also plot the other hours and days from the same saved outputs that the results cite.
+- **Caught before showing:** the first draft of the timing text compared "35% of visits" with the 40% cutoff, the denominator mix-up Lily flagged in ANALYSE-02; corrected to the corner average (34.5%) with 35.1% given separately.
+
 ## Packages and replies
 
 ## QA note

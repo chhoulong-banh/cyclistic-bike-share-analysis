@@ -40,6 +40,8 @@
 | [`docs/1_ask/stakeholder_brief.md`](docs/1_ask/stakeholder_brief.md) | Stakeholder brief: decision, definitions, decision rules | Ask |
 | [`docs/3_process/cleaning_audit.md`](docs/3_process/cleaning_audit.md) | Cleaning audit: the case's Process deliverable | Process |
 | [`docs/4_analyse/results.md`](docs/4_analyse/results.md) | Results: rules applied, casual vs member comparison, draft recommendations | Analyse |
+| [`docs/5_share/report.md`](docs/5_share/report.md) | Report: recommendations, findings, limits (≤ 2 pages body) | Share |
+| [`docs/5_share/dashboard_spec.md`](docs/5_share/dashboard_spec.md) | Dashboard specification and click-level Tableau build guide | Share |
 | [`docs/2_prepare/raw_checks_results.md`](docs/2_prepare/raw_checks_results.md) | Raw-check output (R1–R10) | Prepare |
 | [`docs/2_prepare/data_source.md`](docs/2_prepare/data_source.md) | Data source record: the case's Prepare deliverable | Prepare |
 | `scripts/00_setup_db.py`, `01_raw_checks.py`, `02_load_raw.py`, `03_clean.py`, `db.py`, `run_sql.py` | Setup, raw checks, load, cleaning, database helpers | Prepare · Process |
@@ -57,6 +59,8 @@
 | [`scripts/13_where.sql`](scripts/13_where.sql) | Analyse: the Where rule, coverage fallback and merged-corner dock split (read-only) | Analyse |
 | [`scripts/14_days_times.sql`](scripts/14_days_times.sql) | Analyse: days and times for on-site promotion, rule from ANALYSE-01 (read-only) | Analyse |
 | [`scripts/15_descriptive_more.sql`](scripts/15_descriptive_more.sql) | Share: trips by hour of day and bike type, casual vs member (read-only) | Share |
+| [`scripts/16_report_figures.py`](scripts/16_report_figures.py) | Share: report figures drawn from saved exports | Share |
+| [`scripts/17_dashboard_data.py`](scripts/17_dashboard_data.py) | Share: small CSV files for the Tableau dashboard, from saved exports | Share |
 | [`exports/`](exports/) | Saved outputs of the numbered scripts, run by the owner | All |
 | [`prompts/reviewer_lily.md`](prompts/reviewer_lily.md), [`reviewer_execs.md`](prompts/reviewer_execs.md) | Briefs for the GPT reviewers | All |
 | [`prompts/1_ask.md`](prompts/1_ask.md) | How the analyst used AI in the Ask stage (TCREI format) | Ask |

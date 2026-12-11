@@ -16,6 +16,7 @@ venv/
 # Exception: small aggregate exports (counts and medians only, no trip rows;
 # allowed by the data licence). Made by the numbered analysis scripts.
 !exports/*.csv
+!exports/dashboard/*.csv
 
 # --- Sensitive Information ---
 .env
